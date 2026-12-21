@@ -1,0 +1,53 @@
+![Ultron and Jarvis v3.1 with a red and cyan voice waveform](assets/voice.svg)
+
+# Ultron and Jarvis v3.1
+
+Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
+
+[Setup](#setup) · [Optional services](#optional-services) · [Build and test](#build-and-test) · [Credits](#credits)
+
+## Setup
+
+1. **Choose the Worker.** Use `index.mjs` as the entry point. The bundled `wrangler.toml` targets `ultron-professor`. Change the name before deploying to a separate Worker.
+2. **Configure Cloudflare.** Bind Workers AI as `AI` and add `ULTRON_PASSWORD` as a secret in the Cloudflare dashboard. Preserve existing secrets when updating a Worker.
+3. **Deploy and sign in.** Deploy the Worker, open its HTTPS address, and enter your password. Allow microphone access and keep the tab visible while speaking.
+
+### What the browser sends
+
+The browser handles microphone capture, audio playback and local commands. The camera is optional. When **Live vision** is active, the browser sends one resized camera frame with each voice question.
+
+## Optional services
+
+Keep secrets in Cloudflare. Enable only the services you plan to use.
+
+| Feature | Cloudflare settings |
+| --- | --- |
+| Gemini fallback and multilingual Charon speech | `GEMINI_API_KEY` and an optional second key, `GEMINI_API_KEY_2`, for authentication failures. Service limits apply. |
+| Jarvis chat | `ORCAROUTER_API_KEY` |
+| NVIDIA for Ultron | `NVIDIA_API_KEY`. Requires an explicit request and session consent under **Data sharing**. |
+| Weather | `OPENWEATHER_API_KEY` |
+| Movie details | `TMDB_API_KEY` |
+
+### Saved notes and backups
+
+**Shared access matters.** People who use the same password share the notes for each assistant.
+
+- **Supabase** — Review `ultron-memory.sql` and run it once in a new Supabase project. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
+- **IDrive e2 backups** — Set `IDRIVE_E2_ACCESS_KEY_ID`, `IDRIVE_E2_SECRET_ACCESS_KEY`, `IDRIVE_E2_BUCKET` and `IDRIVE_E2_REGION`.
+
+## Build and test
+
+Use **Python 3** and **Node.js 24**. Edit `worker.mjs` and `ui.html`, then run these commands from the project directory.
+
+```bash
+python3 build.py
+for test in test*.mjs; do node "$test" || exit 1; done
+```
+
+The build embeds `ultron-hud.webp` and `aws4fetch.js` in `index.mjs`. Tests use dummy credentials and simulated services. Deployment is a separate step. The project archive contains no production credentials or user data.
+
+## Credits
+
+The web port draws inspiration from [AbuZar-Ansarii/Ultron](https://github.com/AbuZar-Ansarii/Ultron). See the application credits and `aws4fetch.LICENSE`.
+
+Open Library provides book metadata. OpenWeather provides weather data. This product uses the TMDB API but is not endorsed or certified by TMDB.
