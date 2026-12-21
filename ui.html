@@ -1,0 +1,929 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030910"><title>Ultron + Jarvis // Tactical Remote 3.1</title><style>*{box-sizing:border-box}html{color-scheme:dark;--ice:#61ecff;--line:#295063;--muted:#95aec2;--mono:ui-monospace,'Courier New',monospace}body{margin:0;background:radial-gradient(ellipse at 30% 49%,#102c4299,transparent 49%),#030910;color:#e7f5ff;font:15px/1.5 system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#79cfff08 1px,transparent 1px),linear-gradient(90deg,#79cfff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 95%);pointer-events:none}
+main{position:relative;width:min(94%,1440px);margin:auto;min-height:100svh;display:grid;grid-template-columns:54% 46%;grid-template-rows:auto 1fr auto auto;align-items:center;padding:0 2vw;--signal:var(--ice)}
+#app{--neon:255,48,66;--ice:rgb(var(--neon));--signal:var(--ice);--line:rgba(var(--neon),.32);--glow:rgba(var(--neon),.18)}
+#app[data-assistant=jarvis]{--neon:39,147,255}
+#app:has(#orb[data-state=recording]){--neon:33,242,147}
+header,footer,nav{grid-column:1/-1}header,footer,.row,.actions,.control-row,.brand,.tag,.meta,.strip{display:flex;gap:14px;align-items:center}header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}header{grid-row:1}header:after,footer:before{content:"";position:absolute;bottom:-1px;height:2px;width:76px;background:var(--ice);box-shadow:0 0 12px #00ceff88}header,footer{position:relative}footer:before{top:-1px;right:0}footer{grid-row:4;border-bottom:none;border-top:1px solid var(--line);padding:17px 0;color:var(--muted)}
+.brand,.tag,footer,.meta,.mark,nav small,.strip,.tick{font:600 11px/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase}.brand{font-size:13px;letter-spacing:.2em}.brand svg{width:39px;height:41px;color:var(--ice);filter:drop-shadow(0 0 7px #00c8ff55)}.meta,.tag,a,.strip{color:var(--ice)}.meta i,.tag i{width:6px;height:6px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%}.meta time{color:#c1d7e7;border-left:1px solid var(--line);padding-left:17px;font-variant-numeric:tabular-nums}a{text-decoration:none}
+.hero{grid-column:1;grid-row:2;position:relative;aspect-ratio:1;width:min(100%,73svh);margin:16px auto;isolation:isolate;background:radial-gradient(closest-side,#1ca6c426,transparent);color:var(--signal)}.hero img,.hero canvas,.scope,.beam{position:absolute;pointer-events:none}.hero img{height:99%;width:80%;left:10%;top:1%;object-fit:contain;mix-blend-mode:screen;mask-image:linear-gradient(0deg,transparent 1%,#000 22% 96%,transparent),linear-gradient(90deg,transparent,#000 10% 83%,transparent);mask-composite:intersect}
+.scope{inset:7%;border-radius:50%;border:1px solid #60caff35;box-shadow:0 0 0 15px #59cfff06,0 0 0 16px #59cfff1c,inset 0 0 65px #1895c513}.scope:before,.scope:after{content:"";position:absolute;inset:-3%;border-radius:50%;background:repeating-conic-gradient(currentColor 0 .25deg,transparent .25deg 2deg);mask:radial-gradient(closest-side,transparent 97%,black 97.4%);opacity:.58}.scope:after{inset:3%;background:conic-gradient(transparent 12%,currentColor 12% 18%,transparent 18% 40%,currentColor 40% 41%,transparent 41% 61%,currentColor 61% 71%,transparent 71% 93%,currentColor 93% 96%,transparent 96%);mask:radial-gradient(closest-side,transparent 98.8%,black 99%);animation:orbit 45s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}.beam{left:18%;width:64%;height:10%;background:linear-gradient(transparent,#4ceaff15);border-bottom:1px solid #67eaff7d;mask-image:linear-gradient(90deg,transparent,black,transparent);animation:sweep 7s ease-in-out infinite}@keyframes sweep{0%,100%{top:10%;opacity:0}45%{opacity:.85}85%{top:75%;opacity:0}}canvas{inset:0;width:100%;height:100%}.mark{position:absolute;font-size:10px;text-shadow:0 1px 3px #000;display:flex;align-items:center;gap:7px}.mark:before{content:"";height:1px;width:32px;background:currentColor}.mark.a{right:0;top:31%}.mark.b{left:0;bottom:22%;flex-direction:row-reverse}.reticle{position:absolute;top:30%;left:39%;width:22%;height:16%;background:linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) bottom right,linear-gradient(currentColor,currentColor) top right,linear-gradient(currentColor,currentColor) bottom left;background-size:10px 1px;background-repeat:no-repeat;opacity:.8}.reticle:after{content:"";position:absolute;inset:0;background:inherit;background-size:1px 10px}
+.console{grid-row:2;grid-column:2;width:min(92%,460px);justify-self:center;padding:30px 0}.tag{gap:10px}.tag:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#32889d,transparent)}
+h1,h2,p{margin:0}h1{font:950 clamp(50px,6.5vw,98px)/1.16 Arial,sans-serif;letter-spacing:.047em;transform:scaleX(1.06);transform-origin:left;background:linear-gradient(#f9ffff 20%,#cae4f6 50%,#769ab5 54%,#edfaff 83%);background-clip:text;color:transparent;margin:7px 0 14px}h2{font-size:23px;letter-spacing:-.03em}.cut{height:4px;background:linear-gradient(90deg,#ff504b 0 16%,transparent 16% 17%,#ff504b 17% 18%,transparent 18% 19%,#ff504b 19% 20%,transparent 20% 22%,#204353 22%);margin-bottom:29px}
+dialog{width:min(92vw,480px);max-height:89svh;overflow:auto;background:#08141f;border:1px solid var(--line);color:#eef8ff;padding:27px;box-shadow:0 10px 65px #000a}dialog::backdrop{background:#01050bd9;backdrop-filter:blur(5px)}
+#dialog[open]:has(#signOut[hidden]){position:static;margin:0;padding:0;width:100%;max-height:none;background:transparent;border:none;box-shadow:none;overflow:visible}
+#dialog:has(#signOut[hidden]) :is(.prefs,#testVoice),#dialog:has(#signOut:not([hidden])) :is(.login,.pw),main:has(#signOut[hidden]) :is(.actions,nav,#voicePanel),main:has(#signOut:not([hidden])) .locked{display:none}
+#dialog:has(#signOut[hidden]) .row{margin-bottom:0}.login{display:flex;align-items:center;gap:10px}.login svg{color:var(--ice)}p,.muted,#status{color:#acc1d3;line-height:1.55;font-size:14px;margin:10px 0 16px}label,summary{display:block;font-size:14px;font-weight:600;margin:16px 0 8px}summary{cursor:pointer;color:var(--ice)}input,select,button{border:1px solid #345368;color:#e6f7ff;background:#091a27;font:600 14px system-ui;min-height:46px;padding:12px 16px;border-radius:3px;max-width:100%}input,select{display:block;width:100%;margin-top:8px;background:#040d16;font-size:16px}input::placeholder{color:#7893aa;font-weight:400}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#123549;border-color:var(--ice)}:focus-visible{outline:2px solid var(--ice);outline-offset:2px}.row,.control-row{margin:16px 0;flex-wrap:wrap;gap:10px}#closeSettings,.primary{flex:1;color:#01161f;background:linear-gradient(110deg,#81f6ff,#36cde9);border:0;min-height:50px;clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);font-weight:750}#closeSettings:after,.primary:after{content:' →';margin-left:10px}#closeSettings:hover,.primary:hover{filter:brightness(1.13)}button:disabled{opacity:.5}.strip{color:var(--muted);gap:9px;font-size:10px;margin-top:18px;letter-spacing:.1em}.strip svg{color:var(--ice)}#player,#visionPreview{width:100%;max-height:26vh;object-fit:contain}#replay{margin-top:10px}#clock,#countdown{font:16px var(--mono);color:var(--signal)}nav{grid-row:3;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}nav button{text-align:left;background:#081722b8;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 14px}nav svg{grid-row:span 2;color:var(--ice)}nav small{font-size:10px;color:var(--muted);letter-spacing:.05em}svg{width:21px;height:21px;flex:none}.wave{height:42px;display:flex;gap:4px;align-items:center;margin:13px 0}.wave i{flex:1;background:var(--signal);height:3px;opacity:.5;transition:height 90ms linear}footer .stripes{background:repeating-linear-gradient(-55deg,#4b849d 0 2px,transparent 2px 6px);height:10px;width:70px}footer a{color:inherit}footer a:hover{color:var(--ice)}
+@media(max-width:760px){main{display:flex;flex-direction:column;justify-content:center;width:90%;padding:0}header,footer{width:100%;padding:13px 0}header{flex-wrap:wrap;gap:8px;margin-bottom:auto}.brand{font-size:11px}.brand svg{width:28px;height:32px}.meta{font-size:10px;gap:7px}.actions{order:3;width:100%;gap:6px}.actions button{flex:1;font-size:12px;padding:7px 3px;min-height:38px}.hero{width:min(94%,39svh);margin:6px auto 0}.mark{font-size:8px}.mark:before{width:14px}.console{padding:6px 0 20px;width:min(100%,430px)}h1{font-size:clamp(40px,13vw,58px);text-align:center;transform:none;letter-spacing:.09em;margin:3px 0 8px}.tag{font-size:10px;justify-content:center}.tag:after,.tag:before{content:"";height:1px;flex:1;background:#275769}.cut{height:2px;margin-bottom:15px}h2{font-size:19px}p,#status{font-size:13px;margin:6px 0 10px}label{margin-top:10px}.strip{margin-top:12px;justify-content:center}footer{font-size:9px;margin-top:auto;letter-spacing:.06em}footer .stripes{width:30px}nav{grid-template-columns:1fr 1fr;width:100%;gap:7px}nav button{gap:4px 8px;padding:10px}nav small{font-size:8px}#dialog:has(#signOut[hidden]) .row{margin-top:12px}main:has(#signOut:not([hidden])) .hero{width:min(74%,30svh)}.wave{height:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.beam{display:none}}@media(max-width:440px){.brand{gap:6px;font-size:10px;letter-spacing:.1em}.meta{letter-spacing:.04em;gap:5px}.meta time{padding-left:6px}}@media(max-width:350px){.meta i{display:none}.meta{font-size:9px}}
+main:has(#orb:is([data-state=recording],[data-state=speaking])){
+ .scope{border-color:var(--signal);box-shadow:0 0 6px var(--signal),0 0 32px rgba(var(--neon),.58),inset 0 0 48px rgba(var(--neon),.38)}
+ .scope:before,.scope:after,.reticle{opacity:1;filter:drop-shadow(0 0 4px var(--signal))}
+ .beam{border-color:var(--signal);background:linear-gradient(transparent,rgba(var(--neon),.22))}
+ .wave i{opacity:1;box-shadow:0 0 7px var(--signal)}
+ #rings{filter:drop-shadow(0 0 3px rgba(var(--neon),.85))}
+ .mark,.tag,#headline,#clock{color:color-mix(in srgb,var(--signal) 65%,white);text-shadow:0 0 12px rgba(var(--neon),.95)}
+ .cut{background:linear-gradient(90deg,var(--signal),transparent);box-shadow:0 0 12px rgba(var(--neon),.65)}
+ #mic{background:linear-gradient(110deg,color-mix(in srgb,var(--signal) 45%,white),color-mix(in srgb,var(--signal) 83%,white));color:#020811}
+}
+@media(max-width:390px){.meta{letter-spacing:0;gap:4px}.meta i{display:none}.brand{letter-spacing:0;font-size:9px}.meta time{white-space:nowrap}}#cameraHud{position:absolute;inset:4% 0;z-index:4;background:#020912;border:1px solid var(--ice);box-shadow:0 0 25px #19c9ff28;overflow:hidden;border-radius:12px}
+#cameraHud:not([hidden]){display:flex;flex-direction:column}
+#cameraHud video{display:block;min-height:0;width:100%;flex:1;object-fit:contain}
+#cameraHud .row{justify-content:center;margin:6px;gap:6px}
+#cameraHud button{font-size:12px;min-height:42px;padding:8px}
+#stopCamera{border-color:#ff5555;color:#ffc5c5}
+#cameraHud b{font:600 11px monospace;letter-spacing:.08em;padding:8px;text-align:center;background:#092134;color:var(--ice)}
+#liveStart{width:100%;margin-bottom:8px}
+#app:has(#cameraHud:not([hidden])) .hero{width:min(100%,66svh)}
+@media(max-width:760px){#app:has(#cameraHud:not([hidden])) .hero{width:min(100%,43svh)}}
+
+body{background:#040509}
+body:before{background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);opacity:.22;mask-image:radial-gradient(ellipse,black,transparent 87%)}
+#app:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 32% 50%,var(--glow),transparent 60%);z-index:-1}
+#app .hero{background:radial-gradient(circle,var(--glow),transparent 68%)}
+#app .scope{border-color:var(--signal);box-shadow:0 0 24px var(--glow),inset 0 0 60px var(--glow),0 0 0 12px #ffffff04}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.hero:before{inset:1%;background:repeating-conic-gradient(currentColor 0 11deg,transparent 11deg 13deg,currentColor 13deg 14deg,transparent 14deg 45deg);mask:radial-gradient(closest-side,transparent 98%,black 98%);animation:orbit 70s linear infinite reverse;opacity:.7}
+.hero:after{inset:8%;background:repeating-linear-gradient(transparent 0 3px,rgba(var(--neon),.13) 3px 4px);mix-blend-mode:screen}
+#app .beam{background:linear-gradient(transparent,var(--glow));border-color:var(--signal)}
+#app .hero img{filter:grayscale(1) contrast(1.1) drop-shadow(0 0 10px var(--glow))}
+#app .mark,#app .tag,#app .brand,#app .meta i,#app .wave i{color:var(--signal)}
+#app .wave i,#app .tag i,#app .meta i{background:var(--signal);box-shadow:0 0 10px var(--signal)}
+#app .cut,#app .tag:after,#app .tag:before{background:linear-gradient(90deg,var(--signal),transparent)}
+#app h1{background-image:linear-gradient(#fff 15%,color-mix(in srgb,var(--signal) 38%,white) 50%,var(--signal) 54%,white 100%);filter:drop-shadow(0 0 16px var(--glow))}
+#app #closeSettings,#app .primary{background:color-mix(in srgb,var(--signal) 70%,white);border-color:var(--signal);color:#08090e;box-shadow:0 0 22px var(--glow)}
+#app button:hover,#app button:focus-visible,#app #expand{color:white;border-color:var(--signal);box-shadow:inset 0 0 18px var(--glow)}
+#expand{display:flex;align-items:center;justify-content:center;gap:7px}
+#expand svg{width:18px;stroke:var(--signal);flex:none}
+#app[data-focus=on]{width:100%;max-width:none;min-height:100dvh;padding:0 4vw;grid-template-rows:auto 1fr;grid-template-columns:58% 42%}
+#app[data-focus=on] :is(nav,footer,#help,#reset){display:none}
+#app[data-focus=on] .hero{width:min(100%,82dvh);margin:0 auto}
+#app[data-focus=on] header{padding:10px 0}
+#app[data-focus=on] .console{padding:10px 0}
+#app[data-focus=on] .actions{order:3}
+#app[data-focus=on] #expand{background:var(--glow)}
+#app[data-focus=on] #expand svg{transform:rotate(45deg)}
+#app[data-focus=on] .tag{letter-spacing:.25em}
+@media(max-width:760px){
+ #app:before{background:radial-gradient(ellipse at 50% 32%,var(--glow),transparent 58%)}
+ #expand svg{display:none}
+ .brand{font-size:9px;gap:4px}
+ #app[data-focus=on] header{margin:0}
+ #app[data-focus=on] .hero{width:min(100%,calc(100dvh - 402px));min-width:205px;margin:auto}
+ #app[data-focus=on] .console{margin:0 0 auto}
+ #app[data-focus=on] .brand{display:none}
+ #app[data-focus=on] .actions{width:auto;flex:1}
+ #app[data-focus=on] .actions button{flex:auto}
+ #app[data-focus=on] .meta{font-size:0;gap:0}
+ #app[data-focus=on] time{font-size:10px}
+ #app[data-focus=on] .meta i{display:none}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #app[data-focus=on] header{padding:4px 0}
+ #app[data-focus=on] .console{margin:auto}
+ #app[data-focus=on]{display:grid;grid-template-columns:46% 54%}
+ #app[data-focus=on] .hero{width:min(100%,75dvh)}
+ #app[data-focus=on] .console{width:98%;text-align:center}
+ #app[data-focus=on] h1{font-size:34px;margin:0;transform:none}
+ #app[data-focus=on] :is(.tag,.cut,.wave){display:none}
+ #app[data-focus=on] #status{margin:3px;font-size:12px;min-height:0}
+}
+
+#deck{display:flex;align-items:center;gap:7px;margin:0 0 18px}
+#app:has(#signOut[hidden]) #deck{display:none}
+#deck button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px;padding:7px 13px;font:600 12px var(--mono);letter-spacing:.03em;flex:1;border:1px solid #394451;color:#b8c6d2;background:#090e15}
+#deck #noteMode{flex:none;color:#d9e5ed}
+#deck #noteMode[aria-pressed=false]{border-style:dashed;color:#ffd68c}
+@media(max-width:760px){#deck{margin:2px 0 10px;gap:5px}#deck button{padding:6px;font-size:11px}}
+@media(max-height:600px) and (orientation:landscape){#deck{margin:0 0 3px}#deck button{min-height:32px;padding:4px}}
+@media(max-width:760px) and (max-height:720px) and (orientation:portrait){
+ #app[data-focus=on] .hero{width:min(90%,29dvh);min-width:155px}
+ #app[data-focus=on] .tag{display:none}
+ #app[data-focus=on] .cut{margin-bottom:5px}
+ #app[data-focus=on] .console{padding:4px 0}
+ #app[data-focus=on] h1{font-size:34px;margin:0}
+}
+</style></head><body><main id="app">
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4l10-3 10 3v10l-10 9-10-9zM7 6v7l5 5 5-5V6M12 6v7"/></svg> Tactical Remote</div><div class="actions"><button id="expand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="expandLabel">Full screen</span></button><button id="help">Commands</button><button id="reset">New session</button><button id="settings">Settings</button></div><div class="meta"><i></i>Kolkata<time id="localTime" title="India Standard Time (UTC+05:30)">--:--:-- -- IST</time></div></header>
+<section class="hero" id="orb" data-state="idle" aria-label="Ultron"><div id="cameraHud" hidden><b>● LIVE · 1 FRAME PER QUESTION</b><video id="cameraPreview" muted autoplay playsinline></video><div class="row"><button id="flipCamera">Flip camera</button><button id="stopCamera">Stop camera</button></div></div><div class="scope"></div><img alt="Ultron with one arm raised" width="495" height="619" src="/assets/ultron-hud.webp"><div class="beam"></div><div class="reticle"></div><canvas id="rings" aria-hidden="true"></canvas><span class="mark a" id="unit">U – 01</span><span class="mark b" id="phaseMark">HUD</span></section>
+<div class="console"><div id="deck" role="group" aria-label="Saved notes">
+<button id="noteMode" aria-pressed="true" title="Toggle saved notes and reset this conversation">Notes on</button>
+</div><div class="tag"><i></i> <span id="channel">AI voice assistant</span></div><h1 id="assistantTitle">ULTRON</h1><div class="cut"></div><section class="center" id="voicePanel"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="headline">Ready to listen</h2><div id="clock" hidden></div><div role="status" id="status">Connecting…</div><div id="countdown"></div><p id="visionStatus" hidden>Image attached to next question.</p>
+<div class="control-row"><button class="primary" id="mic">Start conversation</button><button id="cancel" hidden>Stop session</button></div><audio id="player" controls hidden></audio><button id="replay" hidden>Replay response</button></section>
+<dialog id="dialog" autofocus><div class="login"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3"/></svg><h2>Secure access</h2></div><h2 class="prefs">Settings</h2><p class="muted" id="setup"></p><div class="prefs"><label for="assistantSelect">Assistant</label><select id="assistantSelect"><option value="ultron">Ultron</option><option value="jarvis">Jarvis</option></select><p class="muted">Saved on this device. Switching starts a fresh conversation and keeps saved notes separate.</p><div id="tonePanel"><label for="emotion">Ultron emotion</label><select id="emotion"><option value="auto">Auto · Follow the conversation</option><option value="love">Love · அன்பு</option><option value="angry">Angry · கோபம்</option><option value="happy">Happy · மகிழ்ச்சி</option><option value="caring">Caring · பரிவு</option><option value="calm">Calm · அமைதி</option></select><p class="muted">Auto chooses a tone for each reply. Manual choices last until you reload.</p><details><summary>Data sharing</summary><label><input style="width:auto;display:inline;vertical-align:middle" id="nvConsent" type="checkbox" autocomplete="off"> Allow NVIDIA requests this session</label><p class="muted">“Ask NVIDIA …” sends just this question. “Ask NVIDIA with this frame …” also sends one camera frame. Notes and chat history stay out of NVIDIA requests.</p></details></div><p id="memoryStatus" class="muted"></p><p class="muted" id="backupStatus"></p><p id="services"></p><label>Default weather city (optional)<input id="weatherCity" maxlength="75" placeholder="Chennai, IN" autocomplete="off"></label><small>Saved on this device. For weather, only the city and forecast coordinates go to <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a>. Movie searches go to TMDB.</small><p><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img width="104" alt="TMDB" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjczLjQyIDM1LjUyIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6dXJsKCNsaW5lYXItZ3JhZGllbnQpO308L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB5MT0iMTcuNzYiIHgyPSIyNzMuNDIiIHkyPSIxNy43NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzkwY2VhMSIvPjxzdG9wIG9mZnNldD0iMC41NiIgc3RvcC1jb2xvcj0iIzNjYmVjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYjNlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjx0aXRsZT5Bc3NldCAzPC90aXRsZT48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5MS44NSwzNS4zN2g2My45QTE3LjY3LDE3LjY3LDAsMCwwLDI3My40MiwxNy43aDBBMTcuNjcsMTcuNjcsMCwwLDAsMjU1Ljc1LDBoLTYzLjlBMTcuNjcsMTcuNjcsMCwwLDAsMTc0LjE4LDE3LjdoMEExNy42NywxNy42NywwLDAsMCwxOTEuODUsMzUuMzdaTTEwLjEsMzUuNDJoNy44VjYuOTJIMjhWMEgwdjYuOUgxMC4xWm0yOC4xLDBINDZWOC4yNWguMUw1NS4wNSwzNS40aDZMNzAuMyw4LjI1aC4xVjM1LjRoNy44VjBINjYuNDVsLTguMiwyMy4xaC0uMUw1MCwwSDM4LjJaTTg5LjE0LjEyaDExLjdhMzMuNTYsMzMuNTYsMCwwLDEsOC4wOCwxLDE4LjUyLDE4LjUyLDAsMCwxLDYuNjcsMy4wOCwxNS4wOSwxNS4wOSwwLDAsMSw0LjUzLDUuNTIsMTguNSwxOC41LDAsMCwxLDEuNjcsOC4yNSwxNi45MSwxNi45MSwwLDAsMS0xLjYyLDcuNTgsMTYuMywxNi4zLDAsMCwxLTQuMzgsNS41LDE5LjI0LDE5LjI0LDAsMCwxLTYuMzUsMy4zNywyNC41MywyNC41MywwLDAsMS03LjU1LDEuMTVIODkuMTRabTcuOCwyOC4yaDRhMjEuNjYsMjEuNjYsMCwwLDAsNS0uNTVBMTAuNTgsMTAuNTgsMCwwLDAsMTEwLDI2YTguNzMsOC43MywwLDAsMCwyLjY4LTMuMzUsMTEuOSwxMS45LDAsMCwwLDEtNS4wOCw5Ljg3LDkuODcsMCwwLDAtMS00LjUyLDkuMTcsOS4xNywwLDAsMC0yLjYzLTMuMThBMTEuNjEsMTEuNjEsMCwwLDAsMTA2LjIyLDhhMTcuMDYsMTcuMDYsMCwwLDAtNC42OC0uNjNoLTQuNlpNMTMzLjA5LjEyaDEzLjJhMzIuODcsMzIuODcsMCwwLDEsNC42My4zMywxMi42NiwxMi42NiwwLDAsMSw0LjE3LDEuMyw3Ljk0LDcuOTQsMCwwLDEsMywyLjcyLDguMzQsOC4zNCwwLDAsMSwxLjE1LDQuNjUsNy40OCw3LjQ4LDAsMCwxLTEuNjcsNSw5LjEzLDkuMTMsMCwwLDEtNC40MywyLjgyVjE3YTEwLjI4LDEwLjI4LDAsMCwxLDMuMTgsMSw4LjUxLDguNTEsMCwwLDEsMi40NSwxLjg1LDcuNzksNy43OSwwLDAsMSwxLjU3LDIuNjIsOS4xNiw5LjE2LDAsMCwxLC41NSwzLjIsOC41Miw4LjUyLDAsMCwxLTEuMiw0LjY4LDkuMzIsOS4zMiwwLDAsMS0zLjEsM0ExMy4zOCwxMy4zOCwwLDAsMSwxNTIuMzIsMzVhMjIuNSwyMi41LDAsMCwxLTQuNzMuNWgtMTQuNVptNy44LDE0LjE1aDUuNjVhNy42NSw3LjY1LDAsMCwwLDEuNzgtLjIsNC43OCw0Ljc4LDAsMCwwLDEuNTctLjY1LDMuNDMsMy40MywwLDAsMCwxLjEzLTEuMiwzLjYzLDMuNjMsMCwwLDAsLjQyLTEuOEEzLjMsMy4zLDAsMCwwLDE1MSw4LjZhMy40MiwzLjQyLDAsMCwwLTEuMjMtMS4xM0E2LjA3LDYuMDcsMCwwLDAsMTQ4LDYuOWE5LjksOS45LDAsMCwwLTEuODUtLjE4aC01LjNabTAsMTQuNjVoN2E4LjI3LDguMjcsMCwwLDAsMS44My0uMiw0LjY3LDQuNjcsMCwwLDAsMS42Ny0uNywzLjkzLDMuOTMsMCwwLDAsMS4yMy0xLjMsMy44LDMuOCwwLDAsMCwuNDctMS45NSwzLjE2LDMuMTYsMCwwLDAtLjYyLTIsNCw0LDAsMCwwLTEuNTgtMS4xOCw4LjIzLDguMjMsMCwwLDAtMi0uNTUsMTUuMTIsMTUuMTIsMCwwLDAtMi4wNS0uMTVoLTUuOVoiLz48L2c+PC9nPjwvc3ZnPg=="></a><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p class="muted">Language detected automatically · Orion / Charon</p><p><b id="voiceProfile">Orion · Deeper professional tone</b></p><small>Voice only. Tap Replay to hear the last reply or retry a missed one.</small><details><summary>My app shortcuts</summary><p>Save an app’s public HTTPS link, then say “Open” and its name. Avoid private links.</p><label>Name<input id="linkName" maxlength="45" placeholder="Music"></label><label>App or website link<input type="url" id="linkURL" placeholder="https://…" maxlength="1500"></label><button id="addLink">Save shortcut</button><p role="status" id="linkStatus"></p><div id="links"></div></details></div><label class="pw">Ultron password<input id="password" type="password" autocomplete="off" placeholder="Enter password"></label><div class="row"><button id="testVoice">Test voice</button><button id="closeSettings">Sign in &amp; listen</button><button id="signOut" hidden>Sign out</button></div></dialog>
+<div class="strip locked"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>Voice only &nbsp; / &nbsp; <span id="voiceBadge">Orion</span></div></div><nav><button id="automateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg><strong>Auto listen</strong><small >Hands-free session</small></button><button id="navigateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3L3 11l8 2 2 8z"/></svg><strong>Navigate</strong><small >Browser commands</small></button><button id="visionTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong>Vision</strong><small >Live camera or photo</small></button><button id="speechTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M23 10v4"/></svg><strong>Voice</strong><small id="voiceLabel">Orion · Cloud voice</small></button></nav>
+<footer><span>MRAPRGUILD &nbsp; // &nbsp; V3.1</span><span class="stripes"></span><a href="https://github.com/Mraprguild" rel="noopener" target="_blank">Source ↗</a></footer>
+<dialog id="visionDialog"><h2>Vision</h2><p class="muted" id="visionInfo">Cloudflare Workers AI analyzes your photo or camera frame when you ask a question. Gemini can analyze the frame if Cloudflare is unavailable.</p><p>Live mode sends one frame per spoken question. The preview stays on this device. Stop the camera anytime.</p><button class="primary" id="liveStart">Start live camera</button><label>Or choose a photo<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="visionPreview" alt="Selected image" hidden><p class="muted" id="visionMessage"></p><div class="row"><button id="clearImage">Remove image</button><button id="closeVision">Done</button></div></dialog>
+
+<dialog id="actionDialog"><h2>Confirm action</h2><p id="actionLabel" style="overflow-wrap:anywhere"></p><div class="row"><button id="cancelAction">Cancel</button><button class="primary" id="confirmAction">Continue</button></div></dialog>
+<dialog id="helpDialog"><h2>Voice commands</h2><p>Speak naturally. Language detection runs for each question. Try “Find the book The Hobbit” or “Books by Jane Austen”. Book searches send the title or author to Open Library. Try “இப்போது மணி என்ன?” or “மீண்டும் சொல்லுங்கள்”. Tamil uses Charon. Choose your assistant in Settings, then ask your question directly. Say “Repeat that” to replay the last response. Notes off clears this conversation and pauses saved-note access. It does not disable cloud processing or delete existing notes. Switching clears the current conversation. Each assistant keeps separate saved notes. Ultron uses Orion with a deeper tone for professional replies. Jarvis uses Orion for personal assistance. During Cloudflare quota limits, Gemini can process microphone audio, chat context, saved notes and camera frames, and speak replies with Charon.</p><p>Weather in Chennai · Forecast for Kolkata tomorrow · Full movie details for Leo 2023 · Latest news about Chennai · Search the web for Python tutorials · Who directed Interstellar · Now playing movies</p><p id="voiceFooter">Microphone starts after sign-in and permission, pauses during replies or the page is hidden, and resumes automatically. Cloudflare processes microphone audio. Cloudflare handles speech, vision and Ultron chat. Gemini can process these requests for multilingual speech and fallback. With a key, Jarvis sends chat text, recent context and notes to OrcaRouter. Jarvis uses Cloudflare when the key is missing or OrcaRouter is unavailable. Say “Search the web for” followed by a topic. Current questions can send your spoken query to Mwmbl, with recent headlines from The Hindu and BBC News. Search requests exclude saved notes, prior chat and camera frames. Say “Wikipedia” for an encyclopedia lookup. Daily usage limits apply.<br>Web port of <a href="https://github.com/AbuZar-Ansarii/Ultron" target="_blank" rel="noopener">AbuZar-Ansarii / Ultron</a> · MIT</p>
+<p>Set a timer for 5 minutes · Cancel timer · Remember that I prefer short answers · Clear memory</p><p>Keep this tab open for timers. Say “What do you remember?” to hear notes. With Supabase, the latest six notes per assistant persist until replaced or cleared. Anyone with the app password shares them. Notes accompany chat requests, including Jarvis requests to OrcaRouter. Without setup, notes last for this session only. Say “Clear memory” separately for each assistant. When configured, IDrive e2 automatically stores a snapshot of saved notes after changes. Clearing replaces it with an empty snapshot. Bucket versions may retain older copies. Say “Back up memory” to retry.</p><p>Scroll up · Scroll down · Scroll to top · Stop listening</p><p>What time is it · What is the date · Open Spotify · Open Instagram · Open Telegram · Open YouTube · Search YouTube for jazz · Open example.com · Go back · Go forward · Reload page · Full screen · Exit full screen · Share page</p><p>Open camera · Stop camera · Navigate to Chennai · Call [number] · Text [number]</p><p>யூடியூப் திற · कैमरा खोलो · Open a saved shortcut · Explain black holes · Wikipedia Albert Einstein</p><small>Calls and texts open your phone app for review. Camera uses the Vision picker. App support depends on your browser.</small><p><button id="closeHelp">Close</button></p></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function focusHud(on){
+ $('app').dataset.focus=on?'on':'off'
+ $('expand').setAttribute('aria-pressed',String(on))
+ $('expandLabel').textContent=on?'Exit HUD':'Full screen'
+ window.scrollTo?.(0,0)
+}
+$('expand').onclick=async()=>{
+ const enter=$('app').dataset.focus!=='on'
+ focusHud(enter)
+ try{
+  if(enter)await document.documentElement?.requestFullscreen?.()
+  else if(document.fullscreenElement)await document.exitFullscreen()
+ }catch{} // The edge-to-edge layout also works without native fullscreen.
+}
+document.addEventListener('fullscreenchange',()=>focusHud(!!document.fullscreenElement))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&$('app').dataset.focus==='on')focusHud(false)})
+let pauseMemory=false,fastTurn=false,assistantMode='ultron';
+const toneSelect=$('emotion')
+toneSelect.value='auto'
+function selectedTone(){return assistantMode==='ultron'?toneSelect.value:'calm'}
+let replyTone=selectedTone()
+toneSelect.onchange=()=>{
+ replyTone=selectedTone()
+ forgetReply()
+}
+function assistantName(){return assistantMode==='jarvis'?'Jarvis':'Ultron'}
+function setAssistant(mode){
+ $('assistantSelect').value=mode==='jarvis'?'jarvis':'ultron'
+ if(mode===assistantMode)return
+ assistantMode=mode==='jarvis'?'jarvis':'ultron'
+ $('nvConsent').checked=false
+ $('tonePanel').hidden=assistantMode==='jarvis'
+ replyTone=selectedTone()
+ conversationHistory=[];notes=[];forgetReply()
+ voiceName='Orion'
+ updateVoiceProfile()
+ $('app').dataset.assistant=assistantMode
+ $('unit').textContent=assistantMode==='jarvis'?'J – 02':'U – 01'
+ $('assistantTitle').textContent=assistantName().toUpperCase()
+ $('orb').setAttribute('aria-label',assistantName())
+}
+let signedIn=false,pausedByUser=false,resumeOnVisible=false,loginBusy=false;
+try{pausedByUser=sessionStorage.ultronMicPaused==='1'}catch{}
+let photoData='',photoGeneration=0,voiceNodes=[],voiceContext=null,voiceCompleted=false;
+let activeSession=false,nextTurnTimer=null,analysisContext=null,analysisSource=null,analyser=null,samples=null,speechDetector=null;
+let conversationHistory=[],state='idle',generation=0,controller=null,recorder=null,stream=null,timer=null,started=0,parts=[],audioURL='',lastAnswer='',voiceReady=false,chatReady=false;
+const player=$('player');
+function updateVoiceProfile(){
+ const name='Orion'
+ $('voiceBadge').textContent=name
+ $('voiceLabel').textContent=name+' · Cloud voice'
+ $('voiceProfile').textContent=name+(assistantMode==='jarvis'?' · Personal assistant':' · Deeper professional tone')
+}
+let replyLocale='auto'
+updateVoiceProfile()
+const shortcuts=new Map()
+function safeLink(value){
+ const link=new URL(value)
+ if(link.protocol!=='https:'||link.username||link.password||link.href.length>1500)throw Error()
+ return link.href
+}
+try{for(const [n,u] of JSON.parse(localStorage.ultronLinks||'[]'))shortcuts.set(n,safeLink(u))}catch{}
+function renderLinks(){
+ const list=$('links');list.replaceChildren()
+ for(const [name,url] of shortcuts){
+  const row=document.createElement('div'),button=document.createElement('button')
+  row.className='row';const label=document.createElement('span');label.textContent=name+' · '+new URL(url).hostname;row.append(label)
+  button.textContent='Remove';button.onclick=()=>{shortcuts.delete(name);saveLinks()};row.append(button);list.append(row)
+ }
+}
+function saveLinks(){renderLinks();try{localStorage.ultronLinks=JSON.stringify([...shortcuts]);$('linkStatus').textContent='Saved on this device.'}catch{$('linkStatus').textContent='Available for this page session only.'}}
+$('addLink').onclick=()=>{
+ try{const n=appAlias($('linkName').value),u=safeLink($('linkURL').value)
+ if(!n||n.length>45||shortcuts.has(n))throw Error()
+ shortcuts.set(n,u);saveLinks();$('linkName').value='';$('linkURL').value=''
+ }catch{$('linkStatus').textContent='Use a unique name and a valid HTTPS link.'}
+}
+renderLinks()
+function localAction(words){
+ const n=appName(words)
+ if(n&&shortcuts.has(n)){const url=shortcuts.get(n);return {kind:'link',url,label:n+' · '+url}}
+ return voiceCommand(words)
+}
+
+let voiceName='Orion'
+let savedAudio=null,cloudPause=0
+try{localStorage.removeItem('ultronClient')}catch{}
+function status(text){$('status').textContent=text}
+function setPaused(value){pausedByUser=value;try{sessionStorage.ultronMicPaused=value?'1':'0'}catch{}}
+function rememberReply(text){
+ if(!text||savedAudio?.text!==text)savedAudio=null
+ lastAnswer=text||''
+}
+function forgetReply(){rememberReply('');$('replay').hidden=true}
+let renewal=null
+async function renewSession(){
+ if(!signedIn||!activeSession||document.hidden||renewal)return
+ const current=new AbortController();renewal=current
+ const timeout=setTimeout(()=>current.abort(),12000)
+ try{
+  const r=await fetch('/session',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}',signal:current.signal})
+  if(r.status===401&&signedIn&&renewal===current){
+   signedIn=false;stopAll('Session expired. Sign in again.');forgetReply();conversationHistory=[];authView()
+   if(!$('dialog').open)openSettings()
+  }
+ }catch{}finally{clearTimeout(timeout);if(renewal===current)renewal=null}
+}
+setInterval(renewSession,60*60*1000)
+function openSettings(){
+ const d=$('dialog')
+ if(d.open)return
+ if(signedIn||typeof d.show!=='function')d.showModal();else {d.show();$('password').blur?.()}
+}
+try{$('weatherCity').value=localStorage.ultronWeatherCity||''}catch{}
+$('weatherCity').onchange=()=>{try{localStorage.ultronWeatherCity=$('weatherCity').value.trim()}catch{}}
+function authView(){if(!signedIn)$('nvConsent').checked=false; const d=$('dialog')
+ if(!signedIn&&$("app").dataset.focus==="on")$("expand").onclick()
+ if(!signedIn){notes=[];conversationHistory=[];forgetReply();clearTimer()}
+ if(!signedIn&&d.matches?.(':modal'))d.close()
+ $('signOut').hidden=!signedIn;if(!signedIn)openSettings();$('closeSettings').textContent=signedIn?'Done':'Sign in & listen' }
+function phase(next,message){state=next;$('channel').textContent=next==='recording'?'Human · Mic on':next==='speaking'?'Voice output':'AI voice assistant';$('orb').dataset.state=next;$('headline').textContent=({idle:'Ready to listen',requesting:'Microphone access',recording:'Listening',thinking:assistantName()+' is thinking',synthesizing:'Preparing your reply',speaking:assistantName()+' is speaking',paused:'Voice ready',waiting:waitingForNetwork?'Offline':'Listening again'})[next]||'Ready';$('mic').textContent=next==='recording'?'Send now':activeSession&&['thinking','synthesizing','speaking'].includes(next)?'Interrupt':activeSession?'Speak now':'Start conversation';$('mic').disabled=!['idle','recording','paused','speaking','waiting','thinking','synthesizing'].includes(next);$('cancel').hidden=next==='idle'&&!activeSession;$('clock').hidden=next!=='recording';$('replay').hidden=!lastAnswer||!['idle','paused','speaking','waiting','recording'].includes(next);$('automateTile').setAttribute('aria-pressed',String(activeSession));$('speechTile').disabled=$('mic').disabled;if(message!==undefined)status(message)}
+let authEpoch=0
+async function refreshHealth(){
+ const epoch=authEpoch
+ try{
+  const x=await (await fetch('/health',{cache:'no-store',credentials:'same-origin'})).json();
+  $('services').textContent='OpenWeather '+(x.weatherConfigured?'key saved':'key missing')+' · TMDB '+(x.tmdbConfigured?'key saved':'key missing')
+  fastTurn=!!x.fastVoice;chatReady=x.ready;voiceReady=!!x.voice?.configured;
+  $('backupStatus').textContent=x.e2Configured?'IDrive e2 · configured':'IDrive e2 · not configured'
+  $('memoryStatus').textContent=x.memoryConfigured?'Supabase memory · awaiting first use':'Memory · this session only'
+  if(epoch!==authEpoch||loginBusy)return
+  signedIn=x.authenticated===true;if(signedIn&&$('dialog').open)$('dialog').close();authView();
+  const missing=[!x.aiConfigured&&'Workers AI binding',!x.passwordConfigured&&'ULTRON_PASSWORD'].filter(Boolean);
+  if(missing.length){const msg='Cloudflare setup needed: '+missing.join(', ')+'.';$('setup').textContent=msg;status(msg);return}
+  $('setup').textContent=signedIn?'Signed in. Microphone starts automatically while this page is open.':'Sign in and allow microphone access to start listening.';
+  if(signedIn&&!pausedByUser&&document.hidden){resumeOnVisible=true;status('Microphone will start when this page is visible.')}
+  else if(signedIn&&!pausedByUser&&!document.hidden){startSession(false);renewSession()}
+  else if(!signedIn){status('Sign in to start automatic listening.');if(!$('dialog').open)openSettings()}
+  else status('Microphone paused. Tap Start conversation to resume.')
+ }catch{if(epoch===authEpoch&&!loginBusy)status('Connection interrupted. Sign in to reconnect.')}
+}
+$('settings').onclick=()=>{if(activeSession)stopAll('Conversation paused for Settings.');openSettings()};
+function auth(){const headers={'Content-Type':'application/json'};if($('password').value)headers.Authorization='Bearer '+$('password').value;return headers}
+function checkPassword(){if(signedIn||$('password').value)return true;if(!$('dialog').open)openSettings();$('password').focus();return false}
+async function signInAndListen(){
+ if(loginBusy)return;
+ if(!signedIn&&!$('password').value){$('setup').textContent='Enter your Ultron password.';$('password').focus();return}
+ const wasSignedIn=signedIn;openAnalysisContext();loginBusy=true;$('closeSettings').disabled=true;
+ try{
+  if(!signedIn){const r=await fetch('/session',{method:'POST',headers:auth(),credentials:'same-origin',body:'{}',signal:globalThis.AbortSignal?.timeout?.(15000)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Sign-in failed.');authEpoch++;signedIn=true;chatReady=voiceReady=d.ready!==false;if(d.fastVoice)fastTurn=true;$('setup').textContent='Signed in. Tap Done to continue.';$('password').value='';setPaused(false)}
+  authView();$('dialog').close();
+  if(!document.hidden&&(!pausedByUser||!wasSignedIn))startSession(false);else status('Microphone paused. Tap Start conversation to resume.');
+ }catch(e){$('setup').textContent=e.message||'Sign-in failed.';if(analysisContext){analysisContext.close().catch(()=>{});analysisContext=null}}
+ finally{loginBusy=false;$('closeSettings').disabled=false}
+}
+$('closeSettings').onclick=signInAndListen;
+$('signOut').onclick=async()=>{authEpoch++;notes=[];clearTimer();renewal?.abort();renewal=null;setPaused(true);stopAll('Signed out.');forgetReply();conversationHistory=[];lastAnswer='';clearPhoto();try{const response=await fetch('/logout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:'{}'});if(!response.ok)throw Error('Sign-out failed.')}catch{$('setup').textContent='Could not clear the server session. Try Sign out again.';status('Microphone stopped. Sign-out could not be verified.');return}signedIn=false;$('password').value='';authView();$('setup').textContent='Enter your Ultron password to sign in.';phase('idle','Signed out.');};
+// VAD_BEGIN
+function createSpeechDetector(){
+ let floor=.0025,voiced=0,lastVoice=0,heard=false,peak=0
+ return {sample(rms,now,delta=80){
+  // A higher threshold starts a phrase. A lower one keeps soft endings.
+  const start=Math.max(.0045,floor*2.15)
+  const threshold=heard?Math.max(.0038,floor*1.55):start
+  if(rms>=threshold){
+   peak=Math.max(peak,rms)
+   voiced+=delta
+   if(heard||voiced>=160&&(peak>=.024||voiced>=240)){
+    heard=true;lastVoice=now
+   }
+  }else if(!heard){
+   voiced=Math.max(0,voiced-2*delta)
+   if(!voiced)peak=0
+   floor+=.14*(rms-floor)
+  }
+  return {heard,complete:heard&&now-lastVoice>=680}
+ }}
+}
+// VAD_END
+function openAnalysisContext(){
+ if(analysisContext)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){analysisContext=new AC();analysisContext.resume().catch(()=>{})}}catch{analysisContext=null}
+}
+function setupAnalysis(){
+ speechDetector=null;analyser=null;samples=null;
+ if(!analysisContext)return;
+ try{analysisSource=analysisContext.createMediaStreamSource(stream);analyser=analysisContext.createAnalyser();analyser.fftSize=2048;
+ if(analysisContext.createBiquadFilter){
+  const filter=analysisContext.createBiquadFilter()
+  filter.type='highpass';filter.frequency.value=85
+  analysisSource.connect(filter);filter.connect(analyser)
+ }else analysisSource.connect(analyser);samples=new Float32Array(analyser.fftSize);speechDetector=createSpeechDetector()}catch{analysisSource=null;analyser=null}
+}
+function releaseMic(){clearInterval(timer);timer=null;try{analysisSource?.disconnect();analyser?.disconnect()}catch{}analysisSource=null;analyser=null;samples=null;speechDetector=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+function clearAudio(){for(const node of voiceNodes){try{node.stop()}catch{}}voiceNodes=[];voiceCompleted=false;const old=audioURL;audioURL='';player.pause();player.removeAttribute('src');player.load();player.hidden=true;if(old)URL.revokeObjectURL(old)}
+function cancelTurn(){generation++;recoveredJob=-1;clearTimeout(nextTurnTimer);nextTurnTimer=null;controller?.abort();controller=null;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch{}}recorder=null;releaseMic();clearAudio()}
+function stopAll(message='Conversation stopped. Tap Start conversation to continue.'){releaseCamera();activeSession=false;waitingForNetwork=false;cancelTurn();if(analysisContext){analysisContext.close().catch(()=>{});analysisContext=null}if(voiceContext&&voiceContext!==analysisContext){try{voiceContext.close().catch(()=>{})}catch{}}voiceContext=null;phase('idle',message)}
+$('cancel').onclick=()=>{setPaused(true);resumeOnVisible=false;stopAll()};$('reset').onclick=()=>{notes=[];clearTimer();stopAll('New session started.');forgetReply();conversationHistory=[];lastAnswer='';clearPhoto();setPaused(false);startSession(false)};
+$('assistantSelect').onchange=()=>{
+ if(!signedIn)return
+ const mode=$('assistantSelect').value
+ if(mode===assistantMode)return
+ stopAll('Assistant changed.');clearPhoto();setAssistant(mode)
+ try{localStorage.ultronAssistant=assistantMode}catch{}
+ $('setup').textContent=assistantName()+' selected. Tap Done to continue.'
+}
+$('noteMode').onclick=()=>{
+ if(!signedIn)return
+ const resume=activeSession
+ cancelTurn();clearPhoto()
+
+  pauseMemory=!pauseMemory
+  $('noteMode').setAttribute('aria-pressed',String(!pauseMemory))
+  $('noteMode').textContent=pauseMemory?'Notes off':'Notes on'
+  notes=[];conversationHistory=[];forgetReply()
+
+ if(resume&&!document.hidden)startSession(false)
+ else phase('idle','Tap Start conversation to listen.')
+}
+let firstVoiceMs=null,meter=0;function elapsed(){
+ const milliseconds=Date.now()-started,seconds=Math.min(45,Math.floor(milliseconds/1000));$('clock').textContent='00:'+String(seconds).padStart(2,'0');
+ if(analyser&&speechDetector&&analysisContext?.state==='running'){
+  analyser.getFloatTimeDomainData(samples);let energy=0;for(const v of samples)energy+=v*v;
+  const rms=Math.sqrt(energy/samples.length);meter=Math.min(1,rms*11);const result=speechDetector.sample(rms,milliseconds);
+  if(result.heard&&firstVoiceMs===null)firstVoiceMs=milliseconds
+  if(result.complete||result.heard&&milliseconds-firstVoiceMs>=18000){finishRecording();return}
+  if(milliseconds>=20000&&!result.heard){restartQuietRecording();return}
+  if(milliseconds>=45000){finishRecording();return}
+ }else if(milliseconds>=45000){stopAll('Recording timed out. Tap Start conversation to try again.');return}
+}
+function audioMime(type){const value=type.split(';')[0].toLowerCase();return value==='audio/mp4'?'audio/m4a':value}
+function toBase64(blob){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob)})}
+let waitingForNetwork=false
+function pauseOffline(){releaseCamera();
+ if(!activeSession)return
+ if(audioURL&&['speaking','paused'].includes(state))return
+ cancelTurn();waitingForNetwork=true
+ phase('waiting','Connection lost. Listening will resume when online. Please repeat your question then.')
+}
+window.addEventListener('offline',pauseOffline)
+window.addEventListener('online',()=>{
+ if(!waitingForNetwork||!activeSession||!signedIn||document.hidden||pausedByUser)return
+ waitingForNetwork=false;startSession(false)
+})
+const quotaNotice='AI services are busy. Waiting to retry…'
+let limitFailures=0
+function pauseQuota(retryVoice=false){
+ const retry=retryVoice&&lastAnswer
+ const job=generation
+ if(!activeSession||limitFailures>=2){
+  cloudPause=0
+  stopAll(retry?'Speech limit reached. Tap Replay later.':'AI limit reached. Tap Start conversation later.')
+  return
+ }
+ const delay=limitFailures++===0?15000:45000
+ cloudPause=Date.now()+delay
+ clearTimeout(nextTurnTimer)
+ phase('waiting',retry?'Speech limit reached. Retrying audio in '+delay/1000+' seconds.':'AI limit reached. Listening resumes in '+delay/1000+' seconds. Please repeat your question then.')
+ nextTurnTimer=setTimeout(()=>{
+  if(job!==generation||!activeSession||document.hidden||!signedIn||pausedByUser)return
+  cloudPause=0
+  if(retry)speak(retry,job)
+  else startRecording()
+ },delay)
+}
+function startSession(manual=true){
+ if(manual)limitFailures=0
+ cloudPause=0
+ if(!checkPassword())return;
+ if(!chatReady||!voiceReady){status('Check Workers AI and refresh.');return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status('Microphone recording is unavailable in this browser. Open Ultron in Chrome or Safari over HTTPS.');return}
+ if(manual){listenFailures=0;setPaused(false)}if(document.hidden)return;activeSession=true;waitingForNetwork=false;if(navigator.onLine===false){pauseOffline();return}openAnalysisContext();if(analysisContext?.state==='suspended')analysisContext.resume().catch(()=>{});startRecording()
+}
+async function startRecording(){
+ if(!activeSession)return;
+ if(navigator.onLine===false){pauseOffline();return}
+ cancelTurn();const job=generation;phase('requesting','Allow microphone access when asked.');
+ try{
+ let acquired
+ try{acquired=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+ catch(e){if(job!==generation||!['OverconstrainedError','NotReadableError'].includes(e.name))throw e
+ acquired=await navigator.mediaDevices.getUserMedia({audio:true})}
+ if(job!==generation){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;
+ setupAnalysis();beginCapture(job);
+ }catch(e){if(job===generation){setPaused(true);stopAll(e.name==='NotAllowedError'?'Microphone permission denied. Allow microphone access in your browser, then tap Start conversation.':'Could not start your microphone. Try again.')}}
+}
+function beginCapture(job){
+ if(job!==generation||!stream||!activeSession)return;
+ try{
+ const type=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported?.(x));
+ let localRecorder;try{localRecorder=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:48000}:undefined)}catch{localRecorder=new MediaRecorder(stream)};recorder=localRecorder;const localParts=[];
+ localRecorder.ondataavailable=e=>{if(e.data.size)localParts.push(e.data)};
+ localRecorder.onerror=()=>{if(job===generation)stopAll('Recording failed. Please try again.')};
+ localRecorder.onstop=async()=>{if(job!==generation)return;releaseMic();const blob=new Blob(localParts,{type:localRecorder.mimeType||localParts[0]?.type||''});recorder=null;await ask(blob,job)};
+ firstVoiceMs=null;localRecorder.start(200);speechDetector=analyser?createSpeechDetector():null;started=Date.now();phase('recording',analyser&&analysisContext?.state==='running'?'Microphone on. Ask '+assistantName()+' a question.':'Microphone on. Tap once to unlock automatic speech detection if the browser requires it.');timer=setInterval(elapsed,80);
+ }catch(e){if(job===generation)stopAll('Recording failed. Try again.')}
+}
+function restartQuietRecording(){
+ if(state!=='recording'||!recorder||recorder.state==='inactive')return;
+ const previous=recorder,job=generation;clearInterval(timer);
+ // Discard silence locally and create a fresh recording container on the existing microphone stream.
+ previous.onstop=()=>{if(job===generation&&activeSession){recorder=null;beginCapture(job)}};
+ previous.stop();
+}
+function finishRecording(){if(state!=='recording'||!recorder||recorder.state==='inactive')return;clearInterval(timer);phase('thinking','Processing your recording…');recorder.stop()}
+$('mic').onclick=()=>state==='recording'?finishRecording():startSession();
+$('speechTile').onclick=()=>$('mic').onclick();
+$('automateTile').onclick=()=>{if(activeSession){setPaused(true);resumeOnVisible=false;stopAll()}else startSession()};
+$('navigateTile').onclick=()=>$('help').onclick()
+let cameraStream=null,cameraEpoch=0,cameraSide='environment'
+const preview=$('cameraPreview')
+function releaseCamera(){
+ cameraEpoch++
+ const old=cameraStream;cameraStream=null
+ if(old)old.getTracks().forEach(t=>t.stop())
+ preview.srcObject=null
+ $('cameraHud').hidden=true
+ $('liveStart').disabled=false
+ $('visionTile').setAttribute('aria-pressed',String(!!photoData))
+}
+function stopCamera(){
+ releaseCamera()
+ $('visionMessage').textContent='Camera off.'
+}
+async function startCamera(side){
+ if(!signedIn||document.hidden)return
+ if(activeSession)stopAll('Switching camera…')
+ releaseCamera()
+ clearPhoto()
+ const token=cameraEpoch
+ $('liveStart').disabled=true
+ $('visionMessage').textContent='Waiting for camera permission…'
+ try{
+  const acquired=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:side},width:{ideal:1280},height:{ideal:960}}})
+  if(token!==cameraEpoch||document.hidden||!signedIn){acquired.getTracks().forEach(t=>t.stop());return}
+  cameraStream=acquired
+  const track=acquired.getVideoTracks()[0]
+  track.onended=()=>{if(cameraStream===acquired){stopCamera();status('Camera disconnected. Voice only.')}}
+  cameraSide=track.getSettings?.().facingMode||side
+  preview.srcObject=acquired
+  $('cameraHud').hidden=false
+  await preview.play()
+  if(token!==cameraEpoch)return
+  $('visionTile').setAttribute('aria-pressed','true')
+  $('visionDialog').close()
+  startSession(true)
+ }catch(e){
+  if(token!==cameraEpoch)return
+  releaseCamera()
+  if(!$('visionDialog').open&&!document.hidden)$('visionDialog').showModal()
+  $('visionMessage').textContent=e.name==='NotAllowedError'?'Camera access denied. Allow access in browser settings or select a photo.':'Camera unavailable. Close other camera apps or select a photo.'
+ }
+}
+function frameForQuestion(){
+ if(!cameraStream||document.hidden||!signedIn||!activeSession||preview.readyState<2||!preview.videoWidth||!preview.videoHeight)throw Error('Camera paused. Reopen Vision to retry.')
+ const canvas=document.createElement('canvas')
+ const scale=Math.min(1,1024/Math.max(preview.videoWidth,preview.videoHeight))
+ canvas.width=Math.round(preview.videoWidth*scale);canvas.height=Math.round(preview.videoHeight*scale)
+ canvas.getContext('2d').drawImage(preview,0,0,canvas.width,canvas.height)
+ const frame=canvas.toDataURL('image/jpeg',.77).split(',')[1]
+ if(!frame||frame.length>900000)throw Error('Could not capture the camera frame.')
+ return frame
+}
+$('liveStart').onclick=()=>startCamera('environment')
+$('flipCamera').onclick=()=>startCamera(cameraSide==='environment'?'user':'environment')
+$('stopCamera').onclick=()=>{stopCamera();status('Camera off. Voice only.')}
+$('visionDialog').oncancel=stopCamera
+
+function clearPhoto(){photoGeneration++;photoData='';$('imageFile').value='';$('visionPreview').removeAttribute('src');$('visionPreview').hidden=true;$('visionStatus').hidden=true;$('visionTile').setAttribute('aria-pressed',String(!!cameraStream));$('visionMessage').textContent='No image attached.'}
+$('visionTile').onclick=()=>{stopAll('Conversation paused for Vision.');$('visionDialog').showModal()}
+$('closeVision').onclick=()=>{releaseCamera();$('visionDialog').close();if(signedIn&&!pausedByUser&&!document.hidden)startSession(false)};
+$('clearImage').onclick=clearPhoto;
+$('imageFile').onchange=async()=>{
+ releaseCamera();const file=$('imageFile').files?.[0];if(!file)return;
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>15000000){$('visionMessage').textContent='Choose a JPEG, PNG or WebP image under 15 MB.';return}
+ clearPhoto();const job=photoGeneration;$('visionMessage').textContent='Preparing image…';const src=URL.createObjectURL(file)
+ try{const img=new Image();img.src=src;await img.decode();if(job!==photoGeneration)return;
+ const scale=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const uri=canvas.toDataURL('image/jpeg',0.8);const base64=uri.split(',')[1];if(!base64||base64.length>900000)throw new Error('Image too large, choose a smaller image.');
+ photoData=base64;$('visionPreview').src=uri;$('visionPreview').hidden=false;$('visionStatus').hidden=false;$('visionTile').setAttribute('aria-pressed','true');$('visionMessage').textContent='Ready. Ask a question about this image.';
+ }catch(e){if(job===photoGeneration)$('visionMessage').textContent=e.message||'Image could not be loaded.'}finally{URL.revokeObjectURL(src)}
+};
+
+async function unpackTurn(response,job){
+ if(!response.headers.get('Content-Type')?.startsWith('application/x-ultron-turn'))return response
+ const reader=response.body.getReader(),decoder=new TextDecoder()
+ let line=''
+ while(true){
+  const {done,value}=await reader.read()
+  if(job!==generation){await reader.cancel();throw new DOMException('Cancelled','AbortError')}
+  if(done)throw Error('Connection ended early. Please try again.')
+  let start=0
+  while(start<value.length){
+   const end=value.indexOf(10,start)
+   line+=decoder.decode(value.subarray(start,end<0?value.length:end),{stream:end<0})
+   if(line.length>16384)throw Error('Invalid response header.')
+   if(end<0)break
+   const event=JSON.parse(line);line='';start=end+1
+   if(event.stage){
+    $('headline').textContent=event.stage
+    status('Processing your request…')
+    continue
+   }
+   const tail=value.slice(start)
+   return new Response(new ReadableStream({
+    start(c){if(tail.length)c.enqueue(tail)},
+    async pull(c){const item=await reader.read();if(item.done)c.close();else c.enqueue(item.value)},
+    cancel(reason){return reader.cancel(reason)}
+   }),event)
+  }
+ }
+}
+async function request(path,body,job){controller=new AbortController();let r=await fetch(path,{method:'POST',headers:{...auth(),'X-Ultron-Progress':'1','X-Voice-Client':'1','X-Early-Reply':'1','X-Voice':voiceName,'X-Language':path==='/voice'?replyLocale:'auto'},credentials:'same-origin',body:JSON.stringify(body),signal:controller.signal});r=await unpackTurn(r,job);if(job!==generation)throw new DOMException('Cancelled','AbortError');if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401){forgetReply();conversationHistory=[];signedIn=false;authView();$('password').value='';$('setup').textContent=d.error||'Please sign in again.';if(!$('dialog').open)openSettings()}const error=new Error(d.error||'Request failed.');error.quota=d.quota===true||r.status===429;error.backupFailed=d.backupFailed;error.voiceIssue=d.voiceIssue===true;error.recognitionFailed=d.recognitionFailed===true;throw error}return r}
+function appAlias(raw){
+ const name=raw.toLowerCase().trim()
+ const names={'யூடியூப்':'youtube','யூடியூபை':'youtube','வாட்ஸ்அப்':'whatsapp','கேமரா':'camera','யூடியூப் ஆப்':'youtube','यूट्यूब':'youtube','कैमरा':'camera','व्हाट्सएप':'whatsapp','يوتيوب':'youtube','واتساب':'whatsapp','cámara':'camera','caméra':'camera'}
+ return Object.hasOwn(names,name)?names[name]:name
+}
+function appName(input){
+ const q=input.trim().replace(/^(?:hey )?ultr[oa]n[, ]+/i,'').replace(/^please /i,'').replace(/[.!?।]+$/,'').trim()
+ const name=q.match(/^(?:open|launch|start|abre|abrir|ouvre|öffne|apri|buka|افتح|открой|打开)\s+(.+)$/i)?.[1]||q.match(/^(.+?)\s*(?:திறக்கவும்|திறந்து விடு|திற|ஓபன் பண்ணு|खोलो|खोलें|खोल दो|ತೆರೆ|తెరువు|തുറക്കൂ|を開いて|열어 줘)$/)?.[1]
+ return name?appAlias(name):''
+}
+function voiceCommand(words){
+ const q=words.trim().replace(/^(?:hey )?ultr[oa]n[, ]+/i,'').replace(/^please /i,'').replace(/[.!?]+$/,'').trim()
+ const clock=q.toLowerCase()
+ const note=q.match(/^(.+?) (?:என்று )?நினைவில் (?:வை|வைத்துக்கொள்|வைத்துக்கொள்ளுங்கள்)$/)
+ if(note)return {kind:'remember',fact:note[1].slice(0,240)}
+ if(clock==='நினைவகத்தை அழி')return {kind:'forget'}
+ const tm=clock.match(/^(\d{1,4}|ஒரு|இரண்டு|மூன்று|ஐந்து|பத்து) (விநாடி|வினாடி|நிமிட|மணி)(?:கள்|ம்|ங்கள்| நேரம்)?(?:க்கு)? டைமர்(?: வை| அமை)?$/)
+ if(tm)return {kind:'timer',seconds:(Number(tm[1])||({'ஒரு':1,'இரண்டு':2,'மூன்று':3,'ஐந்து':5,'பத்து':10})[tm[1]])*(tm[2]==='நிமிட'?60:tm[2]==='மணி'?3600:1)}
+ if(clock==='டைமரை நிறுத்து')return {kind:'cancel timer'}
+ const timer=clock.match(/^(?:set |start )?(?:a )?timer (?:for )?(\d{1,4}|one|two|three|four|five|ten) (seconds?|minutes?|hours?)$/)
+ if(timer){
+ const seconds=(Number(timer[1])||({one:1,two:2,three:3,four:4,five:5,ten:10})[timer[1]])*({s:1,m:60,h:3600})[timer[2][0]]
+ return {kind:'timer',seconds}
+ }
+ if(/^(?:cancel|stop) (?:the )?timer$/.test(clock))return {kind:'cancel timer'}
+ if(clock.startsWith('remember that '))return {kind:'remember',fact:q.slice(14,254)}
+ if(clock==='forget everything'||clock==='clear memory')return {kind:'forget'}
+ if(/^(what time is it|what is the time|tell me the time|what is the date|what's the date|today's date|என்ன நேரம்|இப்போது மணி என்ன|இப்போ மணி என்ன|இப்போது நேரம் என்ன|மணி என்ன|இன்று என்ன தேதி|समय क्या है|कितने बजे हैं|आज की तारीख क्या है)$/.test(clock)){
+  return {kind:/date|தேதி|तारीख/.test(clock)?'date':'clock',locale:/[஀-௿]/.test(clock)?'ta-IN':/[ऀ-ॿ]/.test(clock)?'hi-IN':null}
+ }
+ const aliases={'கேமராவை திற':'open camera','கேமராவை மூடு':'stop camera','அமைப்புகளை திற':'open settings','நிறுத்து':'stop listening','கீழே செல்லவும்':'scroll down','மேலே செல்லவும்':'scroll up','रुक जाओ':'stop listening','नीचे स्क्रॉल करो':'scroll down','arrête':'stop listening','deja de escuchar':'stop listening'}
+ const n=appName(q)
+ const key=Object.hasOwn(aliases,q)?aliases[q]:n?'open '+n:q.toLowerCase()
+ if(['scroll up','scroll down','scroll to top','scroll to bottom','stop listening','stop camera','close camera','open camera','go back','go forward','reload page','full screen','exit full screen','share page','open settings','show commands'].includes(key))return {kind:key}
+ const apps={'open spotify':'https://open.spotify.com/','open instagram':'https://www.instagram.com/','open facebook':'https://www.facebook.com/','open telegram':'https://web.telegram.org/','open youtube music':'https://music.youtube.com/','open netflix':'https://www.netflix.com/','open amazon':'https://www.amazon.in/','open flipkart':'https://www.flipkart.com/','open github':'https://github.com/','open play store':'https://play.google.com/store/apps','open chatgpt':'https://chatgpt.com/','open reddit':'https://www.reddit.com/','open linkedin':'https://www.linkedin.com/','open x':'https://x.com/','open youtube':'https://www.youtube.com/','open maps':'https://maps.google.com/','open google maps':'https://maps.google.com/','open google':'https://www.google.com/','open whatsapp':'https://web.whatsapp.com/','open wikipedia':'https://en.wikipedia.org/'}
+ if(Object.hasOwn(apps,key))return {kind:'link',url:apps[key],label:q}
+ const phone=q.match(/^(call|dial|text|message) (\+?[0-9 ()-]{3,30})$/i)
+ if(phone){const number=phone[2].replace(/[ ()-]/g,'');if(/^\+?\d{3,15}$/.test(number))return {kind:'link',url:(/call|dial/i.test(phone[1])?'tel:':'sms:')+number,label:phone[1]+' '+number}}
+ const destination=q.match(/^(navigate to|directions to|search youtube for|find on maps) (.{1,200})$/i)
+ if(destination)return {kind:'link',url:(/^search/i.test(q)?'https://www.youtube.com/results?search_query=':/^find/i.test(q)?'https://www.google.com/maps/search/?api=1&query=':'https://www.google.com/maps/dir/?api=1&destination=')+encodeURIComponent(destination[2]),label:q}
+ const site=key.replace(/ dot /g,'.').match(/^open ((?:[a-z0-9][a-z0-9-]{0,61}[a-z0-9]?\.)+[a-z]{2,24})$/)
+ if(site)return {kind:'link',url:'https://'+site[1]+'/',label:'Open '+site[1]}
+ return null
+}
+let notes=[],alarm=0,deadline=0
+function clearTimer(){clearTimeout(alarm);deadline=0;$('countdown').textContent=''}
+function tick(){
+ if(!deadline)return
+ const left=Math.ceil((deadline-Date.now())/1000)
+ if(left>0){$('countdown').textContent='Timer · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');alarm=setTimeout(tick,1000);return}
+ clearTimer()
+ if(!signedIn)return
+ if(document.hidden||!['recording','idle','waiting'].includes(state)){$('countdown').textContent='Timer complete';return}
+ const resume=activeSession
+ stopAll();activeSession=resume;rememberReply(replyLocale==='ta-IN'?'நேரம் முடிந்தது.':assistantMode==='jarvis'?'Your timer is up.':'Timer complete.');speak(lastAnswer,generation)
+}
+const kolkataZone='Asia/Kolkata'
+const hudClock=new Intl.DateTimeFormat('en-US',{timeZone:kolkataZone,hourCycle:'h12',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+function kolkataTime(ms){return hudClock.format(ms).replace(/\s+/g,' ')+' IST'}
+function spokenTime(kind,ms){return new Intl.DateTimeFormat('en-IN',{timeZone:kolkataZone,...(kind==='clock'?{timeStyle:'short'}:{dateStyle:'full'})}).format(ms)}
+function handleCommand(action){
+ if(['timer','cancel timer','remember','forget'].includes(action.kind)){
+ let words
+ if(action.kind==='remember'){notes=[...notes,action.fact].slice(-6);words='I will remember that for this session.'}
+ if(action.kind==='forget'){notes=[];conversationHistory=[];words='Session memory cleared.'}
+ if(action.kind==='cancel timer'){clearTimer();words='Timer cleared.'}
+ if(action.kind==='timer'){
+ if(action.seconds>0&&action.seconds<=86400){clearTimer();deadline=Date.now()+action.seconds*1000;tick();words='Timer set.'}
+ else words='Choose a timer between one second and one day.'
+ }
+ if(replyLocale==='ta-IN')words=({'remember':'இந்த உரையாடலில் நினைவில் வைத்துக்கொள்கிறேன்.','forget':'நினைவுகளை நீக்கிவிட்டேன்.','cancel timer':'டைமரை நிறுத்திவிட்டேன்.',timer:words==='Timer set.'?'டைமர் அமைக்கப்பட்டது.':'ஒரு விநாடி முதல் ஒரு நாள் வரை தேர்வு செய்யுங்கள்.'})[action.kind]
+ rememberReply(words);speak(words,generation);return
+ }
+
+ const kind=action.kind
+ if(kind==='clock'||kind==='date'){
+  lastAnswer=replyLocale==='ta-IN'?(kind==='date'?'இன்று ':'இப்போது நேரம் ')+new Intl.DateTimeFormat('ta-IN',{timeZone:kolkataZone,...(kind==='date'?{dateStyle:'full'}:{timeStyle:'short'})}).format(Date.now()):spokenTime(kind,Date.now())
+  speak(lastAnswer,generation);return
+ }
+ if(kind.startsWith('scroll ')){
+  if(kind.startsWith('scroll to'))window.scrollTo({top:kind.endsWith('top')?0:document.body.scrollHeight,behavior:'smooth'})
+  else window.scrollBy({top:window.innerHeight*(kind==='scroll up'?-.7:.7),behavior:'smooth'})
+  speechEnded();return
+ }
+ if(kind==='stop listening'){ $('cancel').onclick();return }
+ if(kind==='stop camera'||kind==='close camera'){stopCamera();speechEnded();return}
+ if(kind==='open camera'){$('visionTile').onclick();return}
+ if(kind==='open settings'){$('settings').onclick();return}
+ if(kind==='show commands'){$('help').onclick();return}
+ stopAll('Listening paused. Review the action.')
+ $('actionLabel').textContent=action.label||kind
+ $('confirmAction').onclick=async()=>{
+  $('actionDialog').close()
+  try{
+   if(kind==='link'){
+    if(/^https:\/\//.test(action.url))window.open(action.url,'_blank','noopener,noreferrer')
+    else if(/^(tel|sms):\+?\d{3,15}$/.test(action.url))location.href=action.url
+   }else if(kind==='go back')history.back()
+   else if(kind==='go forward')history.forward()
+   else if(kind==='reload page')location.reload()
+   else if(kind==='full screen')await document.documentElement.requestFullscreen()
+   else if(kind==='exit full screen')await document.exitFullscreen()
+   else if(kind==='share page')await navigator.share({title:'Ultron',url:location.origin})
+   status('Tap Start conversation to resume.')
+  }catch{status('Action unavailable or cancelled. Tap Start conversation to resume.')}
+ }
+ $('actionDialog').showModal()
+}
+$('help').onclick=()=>{stopAll('Listening paused.');$('helpDialog').showModal()}
+$('closeHelp').onclick=()=>$('helpDialog').close()
+$('cancelAction').onclick=()=>{$('actionDialog').close();status('Cancelled. Tap Start conversation to resume.')}
+function trimOffset(firstMs,rate,length){
+ if(firstMs===null||firstMs<1200)return 0
+ const skip=Math.floor((firstMs-900)*rate/1000)
+ return skip>0&&skip+rate*0.6<length?skip:0
+}
+async function microphoneWav(blob,firstMs=firstVoiceMs){
+ if(typeof OfflineAudioContext==='undefined'||blob.type.startsWith('audio/wav'))return blob
+ try{
+  const decoder=new OfflineAudioContext(1,1,16000)
+  const sound=await decoder.decodeAudioData(await blob.arrayBuffer())
+  if(!sound.length||sound.duration>50)return blob
+  const offset=trimOffset(firstMs,sound.sampleRate,sound.length)
+  const pcm=new Int16Array(sound.length-offset)
+  const channels=Array.from({length:sound.numberOfChannels},(_,i)=>sound.getChannelData(i))
+  let peak=0
+  for(let i=0;i<pcm.length;i++){
+   let sum=0;for(const ch of channels)sum+=ch[i+offset]
+   pcm[i]=Math.round(Math.max(-1,Math.min(1,sum/channels.length))*32767)
+   peak=Math.max(peak,Math.abs(pcm[i]))
+  }
+  if(peak>100&&peak<12000){
+   const gain=Math.min(4,12000/peak)
+   for(let i=0;i<pcm.length;i++)pcm[i]=Math.round(pcm[i]*gain)
+  }
+  return makeWav([new Uint8Array(pcm.buffer)],pcm.byteLength,sound.sampleRate)
+ }catch{return blob}
+}
+let listenFailures=0
+async function ask(blob,job){
+ try{
+
+ if(blob.size<100)throw new Error('No audio recorded. Try speaking again.');
+ if(blob.size>2000000)throw new Error('Recording too large. Speak for a shorter time.');
+ blob=await microphoneWav(blob);if(job!==generation)return
+ const mime=audioMime(blob.type);if(!['audio/webm','audio/ogg','audio/m4a','audio/wav','audio/mpeg','audio/mp3','audio/aac'].includes(mime))throw new Error('Your browser produced an unsupported audio format.');
+ const audio=await toBase64(blob);if(job!==generation)return;
+ const data={assistant:assistantMode,nvConsent:assistantMode==='ultron'&&$('nvConsent').checked===true,emotion:selectedTone(),pauseMemory,audio,mime,weatherCity:$('weatherCity').value.trim(),shortcuts:[...shortcuts.keys()],controls:true,history:notes.length?["Remember these session notes: "+notes.join(". "),"Understood.",...conversationHistory.slice(-8)]:conversationHistory,liveFrame:!!cameraStream,photo:cameraStream?frameForQuestion():photoData};
+ clearPhoto();phase('thinking','Processing microphone audio…');
+ const combined=fastTurn&&Date.now()>=cloudPause;
+ const pendingTurn=request(combined?'/turn':'/voice-chat',data,job)
+ const turnController=controller
+ const turnLimit=setTimeout(()=>{if(job===generation)turnController.abort()},65000)
+ let response
+ try{response=await pendingTurn}finally{clearTimeout(turnLimit)}
+ const meta=response.headers.get('X-Ultron-Turn');
+ const d=meta?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta),c=>c.charCodeAt(0)))):await response.json();if(job!==generation)return;
+ if(!d.replay)replyTone=d.emotion||selectedTone();listenFailures=0;replyLocale=d.locale||'auto';
+ if(d.sessionRecall)d.answer=notes.length?notes.join('. ').slice(0,1170):replyLocale==='ta-IN'?'குறிப்புகள் இல்லை.':'I have no notes in this session.'
+ if(d.backup)$('backupStatus').textContent='IDrive e2 · '+d.backup
+ if(d.memory)$('memoryStatus').textContent='Supabase memory · '+d.memory
+ if(d.cleared){notes=[];conversationHistory=[];forgetReply()}
+
+ if(d.replay){
+  if(lastAnswer){$('replay').onclick();return}
+  d.answer=replyLocale==='ta-IN'?'இன்னும் பதில் இல்லை.':'There is no reply to replay yet.'
+ }
+ if(d.command){const action=localAction(d.transcript);if(action){handleCommand(action);return}throw Error('Please repeat the command.')}
+ if(d.transcript&&d.keepContext===true)conversationHistory=[...conversationHistory,d.transcript,d.answer].slice(-10);rememberReply(d.answer);
+ if(meta){phase('synthesizing','Starting audio…');clearAudio();try{await playResponse(response,job);return}catch(e){if(job!==generation)return;if(/quota/i.test(e.message))return cloudFailed(lastAnswer,job,e.message);await recoverVoice(lastAnswer,job);return}}
+ if(d.quota)return pauseQuota(true)
+ if(d.backupError){audioFailure(lastAnswer,job,d.backupError);return}
+ if(d.voiceFailed){await recoverVoice(lastAnswer,job);return}
+ await speak(lastAnswer,job);
+ }catch(e){
+  if(job!==generation)return
+  if(e.name==='AbortError')return stopAll('The reply timed out. Tap Start conversation to reconnect.')
+  if(e.quota||/quota|limit reached/i.test(e.message))return pauseQuota()
+  if((e.recognitionFailed||e.name==='TypeError'||e.message==='Connection ended early. Please try again.')&&activeSession&&listenFailures++<2){
+   phase('waiting','Could not transcribe that. Please repeat when listening resumes.')
+   nextTurnTimer=setTimeout(()=>{if(job===generation&&activeSession&&!document.hidden)startRecording()},1200)
+  }else stopAll(e.message||'Could not process recording. Try again.')
+ }
+}
+function playAudio(job){player.defaultPlaybackRate=1;player.playbackRate=1;player.play().catch(()=>{if(job===generation)phase('paused','Tap Play to hear the reply. Automatic conversation resumes after playback.')})}
+function makeWav(chunks,size,rate=24000){
+ const output=new Uint8Array(44+size),v=new DataView(output.buffer);const text=(offset,s)=>{for(let i=0;i<s.length;i++)output[offset+i]=s.charCodeAt(i)}
+ text(0,'RIFF');v.setUint32(4,36+size,true);text(8,'WAVE');text(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);text(36,'data');v.setUint32(40,size,true);let offset=44;for(const chunk of chunks){output.set(chunk,offset);offset+=chunk.length}return new Blob([output],{type:'audio/wav'})
+}
+function speechEnded(){limitFailures=0;cloudPause=0;if(activeSession){phase('waiting','Ready for your next question…');const job=generation;nextTurnTimer=setTimeout(()=>{if(activeSession&&job===generation&&!document.hidden)startRecording()},150)}else phase('idle','Tap Start conversation to ask a question.')}
+function voiceAudioContext(){if(analysisContext?.state==='running')return analysisContext;if(voiceContext?.state==='running')return voiceContext;return null}
+function unlockVoice(){if(analysisContext?.state==='running')return;if(voiceContext){voiceContext.resume().catch(()=>{});return}try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){voiceContext=new AC();voiceContext.resume().catch(()=>{})}}catch{}}
+let recoveredJob=-1,playingVoice=''
+async function recoverVoice(text,job){
+ if(job!==generation)return
+ if(recoveredJob===job){cloudFailed(text,job);return}
+ recoveredJob=job
+ clearAudio();phase('synthesizing','Retrying speech…')
+ try{
+  const r=await request('/voice',{assistant:assistantMode,emotion:replyTone,text:text.slice(0,4500),voice:voiceName,stream:false},job)
+  await playResponse(r,job,true)
+ }catch(e){if(job===generation){if(signedIn)cloudFailed(text,job,e.voiceIssue?e.message:'');else stopAll('Sign in again.')}}
+}
+// Emphasize the lower register without changing speed or timing.
+async function deepenOrion(blob){
+ if(typeof OfflineAudioContext==='undefined')return blob
+ try{
+  const rate=24000
+  const audio=await new OfflineAudioContext(1,1,rate).decodeAudioData(await blob.arrayBuffer())
+  if(!audio.length||audio.duration>120)return blob
+  const ctx=new OfflineAudioContext(1,audio.length,rate),source=ctx.createBufferSource()
+  source.buffer=audio
+  const bass=ctx.createBiquadFilter()
+  bass.type='lowshelf';bass.frequency.value=245;bass.gain.value=4.5
+  const presence=ctx.createBiquadFilter()
+  presence.type='peaking';presence.frequency.value=2800;presence.Q.value=0.8
+  presence.gain.value=({angry:3,love:-2,caring:-1.5,happy:1.5})[replyTone]||0
+  source.connect(bass);bass.connect(presence);presence.connect(ctx.destination);source.start()
+  const data=(await ctx.startRendering()).getChannelData(0)
+  let peak=1
+  for(const v of data)peak=Math.max(peak,Math.abs(v))
+  const pcm=new Int16Array(data.length)
+  for(let i=0;i<data.length;i++)pcm[i]=Math.round(data[i]*32760/peak)
+  return makeWav([new Uint8Array(pcm.buffer)],pcm.byteLength,rate)
+ }catch{return blob}
+}
+async function playResponse(r,job,buffered=false){
+ const ctx=buffered?null:voiceAudioContext()
+ const provider=r.headers.get('X-Voice-Provider')
+ if(provider&&provider!==voiceName&&provider!=='Charon')throw Error('Unexpected voice')
+ playingVoice=provider||voiceName
+ $('voiceLabel').textContent=playingVoice+(replyLocale==='ta-IN'?' · தமிழ்':playingVoice==='Charon'?' · Multilingual':' · Cloud voice')
+ $('voiceBadge').textContent=playingVoice+(assistantMode==='ultron'&&selectedTone()==='auto'&&replyTone!=='auto'?' · '+replyTone:'')
+ $('voiceProfile').textContent=replyLocale==='ta-IN'?'Charon · தமிழ்':(assistantMode==='jarvis'?'Orion · Personal assistant':'Orion · Deeper professional tone')+(playingVoice==='Charon'?' · Last played with Charon':'')
+ cloudPause=0;$('replay').textContent='Replay response'
+ if(r.headers.get('X-Audio-Format')==='pcm-s16le-24000-mono'&&r.body){
+  const reader=r.body.getReader(),chunks=[];let prefix=r.headers.get('X-Early-Reply')==='1'?2:0;let size=0,carry=null,end=0,lastNode=null;
+  let queued=0,pending=[]
+  function schedule(flush=false){
+   if(!ctx||!queued)return
+   // Hold 160 ms before starting, then schedule contiguous samples in batches.
+   if(!flush&&queued<(lastNode?960:7680))return
+   const buffer=ctx.createBuffer(1,queued/2,24000),channel=buffer.getChannelData(0)
+   let k=0
+   for(const bytes of pending){
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+    for(let i=0;i<bytes.length;i+=2)channel[k++]=view.getInt16(i,true)/32768
+   }
+   pending=[];queued=0
+   const node=ctx.createBufferSource();node.buffer=buffer;node.connect(ctx.destination)
+   voiceNodes.push(node);node.onended=()=>{voiceNodes=voiceNodes.filter(x=>x!==node)}
+   const now=ctx.currentTime
+   if(end<=now)end=now+0.015
+   node.start(end);end+=buffer.duration;lastNode=node
+   if(state!=='speaking')phase('speaking','Speaking with '+playingVoice+'.')
+  }
+  try{
+   while(true){
+    let idleTimer
+    const part=await Promise.race([reader.read(),new Promise((_,reject)=>{idleTimer=setTimeout(()=>{reject(Error('Voice stream stalled'));reader.cancel().catch(()=>{})},14000)})]).finally(()=>clearTimeout(idleTimer))
+    const {done,value}=part;if(job!==generation)return;if(done)break;if(!value?.length)continue;
+    let audio=value
+    while(prefix&&audio.length){
+     if(prefix===2&&audio[0]!==85)throw Error('Bad voice frame')
+     if(prefix===1&&audio[0]===4)throw Error('Cloud speech quota reached')
+     if(prefix===1&&audio[0]!==1)throw Error('Unexpected voice')
+     prefix--;audio=audio.subarray(1)
+    }
+    if(!audio.length)continue
+    if(carry!==null){audio=new Uint8Array(1+value.length);audio[0]=carry;audio.set(value,1);carry=null}if(audio.length%2){carry=audio[audio.length-1];audio=audio.slice(0,-1)}
+    if(!audio.length)continue;
+
+    chunks.push(audio);size+=audio.length;
+    if(ctx){pending.push(audio);queued+=audio.length;schedule()}
+   }
+   if(job!==generation)return
+   schedule(true)
+   if(job!==generation)return;if(!size)throw new Error('The voice service returned no audio.');
+   const blob=makeWav(chunks,size);if(blob.size&&lastAnswer)savedAudio={text:lastAnswer,voice:playingVoice,blob}
+ audioURL=URL.createObjectURL(blob);player.src=audioURL;
+   if(ctx&&lastNode){voiceCompleted=true;const remaining=Math.max(0,end-ctx.currentTime)*1000;await new Promise(resolve=>setTimeout(resolve,remaining+80));if(job!==generation)return;player.hidden=false;
+    if(ctx.state!=='running'||ctx.currentTime+0.05<end){
+     for(const n of voiceNodes){try{n.stop()}catch{}}voiceNodes=[]
+     phase('paused','Voice ready. Tap Play if needed.');playAudio(job);return
+    }
+    speechEnded();return}
+   player.hidden=false;phase('paused','Voice ready.');playAudio(job);return;
+  }finally{try{reader.releaseLock()}catch{}}
+ }
+ let blob=await r.blob();if(job!==generation)return;
+ if(assistantMode==='ultron'&&playingVoice==='Orion')blob=await deepenOrion(blob)
+ if(job!==generation)return;if(!blob.size)throw Error('Empty speech');
+ if(blob.size&&lastAnswer)savedAudio={text:lastAnswer,voice:playingVoice,blob}
+ audioURL=URL.createObjectURL(blob);player.src=audioURL;player.hidden=false;phase('paused','Voice ready.');playAudio(job);
+}
+function cloudFailed(text,job,reason=''){
+ if(job!==generation)return
+ if(/quota|limit reached/i.test(reason)){rememberReply(text);return pauseQuota(true)}
+ audioFailure(text,job,reason)
+}
+function audioFailure(text,job,reason=''){
+ if(job!==generation)return
+ clearAudio();rememberReply(text);$('replay').textContent='Retry voice'
+ if(!activeSession){phase('idle',reason||'Audio could not play. Tap Replay to try again.');return}
+ phase('waiting',reason||'Audio could not play. Tap Replay to retry.')
+ nextTurnTimer=setTimeout(()=>{if(job===generation&&activeSession&&!document.hidden)startRecording()},350)
+}
+async function speak(text,job){
+ if(job!==generation)return;
+ rememberReply(text)
+ if(Date.now()<cloudPause)return status(quotaNotice)
+ if(!voiceReady||navigator.onLine===false)return audioFailure(text,job,'Voice is unavailable. Tap Replay to retry.')
+ try{phase('synthesizing','Preparing audio…');clearAudio();const stream=!!voiceAudioContext();const pending=request('/voice',{assistant:assistantMode,emotion:replyTone,text:text.slice(0,4500),voice:voiceName,stream,fast:true},job);
+ const current=controller;const limit=setTimeout(()=>{if(job===generation&&state==='synthesizing')current.abort()},25000);
+ try{await playResponse(await pending,job)}finally{clearTimeout(limit)}
+ }catch(e){if(job!==generation)return;if(e.quota)return pauseQuota(true);if(e.backupFailed)return audioFailure(text,job,e.message);if(e.voiceIssue&&/quota/i.test(e.message))return cloudFailed(text,job,e.message);if(signedIn&&['synthesizing','speaking'].includes(state)){await recoverVoice(text,job);return}stopAll(e.message||'Voice playback failed.')}
+}
+player.onplaying=()=>{if(audioURL)phase('speaking','Speaking with '+playingVoice+'.')};
+player.onpause=()=>{if(audioURL&&!player.ended&&state==='speaking')phase('paused','Voice paused. Resume to continue.')};
+player.onended=()=>{if(audioURL)speechEnded()};
+player.onerror=()=>{if(audioURL&&lastAnswer&&['speaking','paused'].includes(state)&&!voiceNodes.length){savedAudio=null;recoverVoice(lastAnswer,generation)}};
+$('replay').onclick=()=>{
+ if(!lastAnswer||!checkPassword())return
+ const resume=activeSession
+ cloudPause=0;limitFailures=0
+ cancelTurn();activeSession=resume;unlockVoice()
+ if(savedAudio?.text===lastAnswer&&[voiceName,'Charon'].includes(savedAudio.voice)){
+  playingVoice=savedAudio.voice
+  audioURL=URL.createObjectURL(savedAudio.blob);player.src=audioURL;player.hidden=false
+  phase('paused','Voice ready.');playAudio(generation);return
+ }
+ speak(lastAnswer,generation)
+}
+$('testVoice').onclick=()=>{if(!checkPassword())return;$('dialog').close();stopAll();unlockVoice();replyTone=selectedTone();replyLocale=replyLocale==='ta-IN'?'ta-IN':'en';lastAnswer=replyLocale==='ta-IN'?(assistantMode==='jarvis'?'வணக்கம், நான் ஜார்விஸ். என்ன உதவி வேண்டும்?':'வணக்கம், நான் அல்ட்ரான். உங்கள் கேள்வியைக் கேளுங்கள்.'):assistantMode==='jarvis'?'Hi, I’m Jarvis. What would you like to plan today?':'Ultron online. I’m ready for your next request.';speak(lastAnswer,generation)};
+window.addEventListener('pagehide',()=>{stopAll();clearPhoto()});
+document.addEventListener('pointerdown',()=>{if(voiceContext?.state==='suspended')voiceContext.resume().catch(()=>{});if(activeSession&&analysisContext?.state==='suspended')analysisContext.resume().then(()=>{if(state==='recording'&&analysisContext?.state==='running')status('Microphone on. Ask '+assistantName()+' a question.')}).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)releaseCamera();
+ if(document.hidden&&activeSession){resumeOnVisible=!pausedByUser;stopAll('Microphone off while the page is in the background.')}
+ else if(!document.hidden&&signedIn&&!pausedByUser&&resumeOnVisible&&!$('dialog').open&&!$('visionDialog').open){resumeOnVisible=false;startSession(false)}
+});
+$('password').onkeydown=e=>{if(e.key==='Enter')signInAndListen()};
+let preferredAssistant='ultron'
+try{if(localStorage.ultronAssistant==='jarvis')preferredAssistant='jarvis'}catch{}
+setAssistant(preferredAssistant)
+phase('idle');authView();
+refreshHealth();
+if(typeof requestAnimationFrame==='function'&&$('rings').getContext){
+ const canvas=$('rings'),ctx=canvas.getContext('2d'),hero=$('orb'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const bars=[...document.querySelectorAll('.wave i')]
+ let t=0,last=0,stage='',lastSecond=-1,tilt=0,target=0
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();target=(e.clientX-r.left)/r.width-.5})
+ hero.addEventListener('pointerleave',()=>target=0)
+ function draw(now){
+  requestAnimationFrame(draw)
+  if(document.hidden||now-last<33)return
+  const sec=Math.floor(Date.now()/1000)
+  if(sec!==lastSecond){$('localTime').textContent=kolkataTime(Date.now());lastSecond=sec}
+  const n=Math.round(hero.clientWidth*Math.min(2,devicePixelRatio||1))
+  if(!n||motion.matches&&stage===state+assistantMode&&canvas.width===n)return
+  if(canvas.width!==n)canvas.width=canvas.height=n
+  const dt=Math.min(.06,(now-last)/1000);last=now
+  const speaking=state==='speaking',listening=state==='recording',busy=['thinking','synthesizing','requesting'].includes(state)
+  if(stage!==state+assistantMode){stage=state+assistantMode;$('phaseMark').textContent=({recording:'MIC',speaking:'OUT',thinking:'CPU',synthesizing:'SYN',requesting:'MIC'})[state]||'HUD'}
+  if(!motion.matches){t+=dt*(busy?2.6:speaking?1.4:.55);tilt+=(target-tilt)*.07}
+  const amp=motion.matches?0:listening?meter:speaking?.48+.22*Math.sin(player.currentTime*12):busy?.28:.025
+  const color=getComputedStyle(hero).getPropertyValue('--neon').trim()
+  ctx.setTransform(n/600,0,0,n/600,0,0);ctx.clearRect(0,0,600,600)
+  // Perspective project segmented circles around the portrait's vertical axis.
+  for(let j=0;j<3;j++){
+   const radius=219+j*22+amp*8,pitch=.22+.07*Math.sin(.85*t+j),roll=.15*Math.sin(t*.48+j*2)+tilt*.21
+   function project(a,r){
+    const x=Math.cos(a)*r,z=Math.sin(a)*r,y=z*Math.sin(pitch),p=770/(770-z*Math.cos(pitch))
+    return [300+p*(x*Math.cos(roll)-y*Math.sin(roll)),435+j*13+p*(x*Math.sin(roll)+y*Math.cos(roll))]
+   }
+   for(let i=0;i<132;i++){
+    const a=i*Math.PI/66+t*(j%2?-.52:.32),back=Math.sin(a)<0
+    if(back&&Math.abs(Math.cos(a))<.78)continue
+    const dot=i%11===0
+    ctx.beginPath();ctx.moveTo(...project(a,radius));ctx.lineTo(...project(a+(dot?.002:.041),radius+(dot?9:0)))
+    ctx.strokeStyle='rgba('+color+','+(back?.23:dot?.9:j===1?.76:.38)+')';ctx.lineWidth=dot?2:1.1;ctx.stroke()
+   }
+  }
+  for(let i=0;i<32;i++){
+   const a=i*2.4+t*.08,r=184+(i*23)%106
+   ctx.fillStyle='rgba('+color+','+(.38+.28*Math.sin(t+i))+')';ctx.fillRect(300+r*Math.cos(a),300+r*Math.sin(a),2,2)
+  }
+  bars.forEach((bar,i)=>bar.style.height=(3+amp*32*(.4+.6*Math.cos(i*.44+t*5)**2))+'px')
+ }
+ requestAnimationFrame(draw)
+}
+</script>
+</body></html>
