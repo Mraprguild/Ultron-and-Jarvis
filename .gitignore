@@ -1,0 +1,12 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+companion/out/
+*.apk
+*.p12
+*.jks
+*.keystore
+sdk/

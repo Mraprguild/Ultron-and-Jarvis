@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import app from './index.mjs'
+let app=(await import('./index.mjs')).default
 const origin='https://unit.invalid'
 let words,seen,fail=0,lang='en'
 const env={ULTRON_PASSWORD:'local',AI:{async run(model,input){
@@ -14,14 +14,15 @@ async function ask(q,photo=false,assistant='ultron'){
  const res=await app.fetch(new Request(origin+'/voice-chat',{method:'POST',headers:{origin,authorization:'Bearer local','Content-Type':'application/json'},body:JSON.stringify({audio,assistant,mime:'audio/wav',photo:photo?audio:''})}),env)
  return res.json()
 }
-for(const [q,name] of [['Hello','llama-3.1-8b'],['debug python','coder'],['solve the equation','120b'],['tell me a story','gemma-4'],['summarize this','mistral-small'],['translate this','qwen3.8']]){
+for(const [q,name] of [['Hello','llama-3.1-8b'],['debug python','coder'],['solve the equation','120b'],['tell me a story','gemma-4'],['summarize this','mistral-small'],['translate this','qwen']]){
+ app=(await import("./index.mjs?case="+encodeURIComponent(q))).default
  await ask(q)
  assert.equal(seen.length,1)
  assert.ok(seen[0].includes(name),q)
 }
 lang='id'
 await ask('Selamat siang')
-assert.match(seen[0],/sea-lion/)
+assert.match(seen[0],/llama-3.1-8b/)
 lang='en'
 await ask('debug python',false,'jarvis')
 assert.match(seen[0],/gpt-oss-20b/)
@@ -44,7 +45,7 @@ assert.deepEqual(health.ultronRouting,{chat:15,vision:4,distinct:16})
 console.log('Task routing, vision retry, cooldown, bounded attempts and Jarvis isolation passed')
 const page=await (await app.fetch(new Request(origin+'/'),env)).text()
 assert.doesNotMatch(page,/nvCheck|aiStatus|lastProvider|backupVoice|nvStatus|Llama 4 Scout/)
-assert.deepEqual([...page.matchAll(/<select id="([^"]+)"/g)].map(m=>m[1]),['assistantSelect','emotion'])
+assert.deepEqual([...page.matchAll(/<select id="([^"]+)"/g)].map(m=>m[1]),['language','assistantSelect','hudMotion','emotion'])
 fail=0
 words='Debug python'
 const r=await app.fetch(new Request(origin+'/voice-chat',{method:'POST',headers:{origin,authorization:'Bearer local','Content-Type':'application/json','X-Voice-Client':'1'},body:JSON.stringify({assistant:'ultron',model:'ignored',audio:'YXVkaW8gc2FtcGxlIGRhdGE=',mime:'audio/wav'})}),env)

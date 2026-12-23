@@ -117,7 +117,7 @@ globalThis.fetch=async(url,opts)=>{
  return Response.json({choices:[{message:{content:'Ready.'}}]})
 }
 assert.equal((await askMode('Ultron, wake up Jarvis.')).switchTo,undefined)
-assert.equal((await askMode('Tell me about Jarvis')).provider,'Cloudflare Workers AI')
+assert.equal((await askMode('Tell me about Jarvis')).provider,'Cloudflare · Llama 3.1 Fast')
 assert.equal((await askMode('What is in this photo?', 'jarvis',{photo:body.audio})).provider,'Cloudflare Vision')
 assert.equal((await askMode('Wake up, Ultron!','jarvis')).switchTo,undefined)
 assert.equal(calls,1)

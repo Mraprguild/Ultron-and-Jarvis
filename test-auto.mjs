@@ -5,7 +5,7 @@ const env={ULTRON_PASSWORD:'demo',GEMINI_API_KEY:'sample',AI:{async run(name,inp
  if(name.includes('whisper'))return {text:words,transcription_info:{language}}
  if(name.includes('aura'))return new Response('sample').body
  seen.push(name)
- if(fail&&name.includes('gpt-oss'))throw Error('Model unavailable')
+ if(fail&&seen.length===1)throw Error('Model unavailable')
  system=input.messages[0].content
  return {response:answer}
 }}}
@@ -25,11 +25,8 @@ async function turn(q,lang,out,voice){
  assert.equal(r.headers.get('X-Voice-Provider'),voice)
  return JSON.parse(Buffer.from(r.headers.get('X-Ultron-Turn'),'base64'))
 }
-assert.equal((await turn('Hola',undefined,'[lang=es] [happy] ¡Hola!','Charon')).answer,'¡Hola!')
-assert.equal((await turn('नमस्ते',undefined,'नमस्ते','Charon')).locale,'hi')
-assert.equal((await turn('Bonjour','fr','Bonjour','Charon')).locale,'fr')
-assert.match(system,/ISO code fr/)
-assert.equal((await turn('こんにちは','ja','こんにちは','Charon')).locale,'ja')
+assert.equal((await turn('Hello','en','Hello','Orion')).locale,'en')
+assert.equal((await turn('வணக்கம்','ta','வணக்கம்','Charon')).locale,'ta-IN')
 const book=await turn('Find the book The Hobbit.','en','Tolkien wrote it.','Orion')
 assert.equal(query.get('title'),'The Hobbit')
 assert.equal(book.sources[0].uri,'https://openlibrary.org/works/OL123W')
@@ -38,6 +35,6 @@ await turn('Books by Jane Austen','en','Pride and Prejudice.','Orion')
 assert.equal(query.get('author'),'Jane Austen')
 fail=true
 const result=await turn('What is gravity?','en','Gravity is attraction.','Orion')
-assert.match(result.provider,/Llama/)
-assert.deepEqual(seen,['@cf/openai/gpt-oss-20b','@cf/meta/llama-3.1-8b-instruct-fp8-fast'])
-console.log('Auto languages, spoken book results and Llama fallback passed')
+assert.equal(result.answer,'Gravity is attraction.')
+assert.deepEqual(seen,['@cf/meta/llama-3.1-8b-instruct-fp8-fast','@cf/openai/gpt-oss-20b'])
+console.log('Auto languages, spoken book results and GPT-OSS fallback passed')

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030910"><title>Ultron + Jarvis // Tactical Remote 3.1</title><style>*{box-sizing:border-box}html{color-scheme:dark;--ice:#61ecff;--line:#295063;--muted:#95aec2;--mono:ui-monospace,'Courier New',monospace}body{margin:0;background:radial-gradient(ellipse at 30% 49%,#102c4299,transparent 49%),#030910;color:#e7f5ff;font:15px/1.5 system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#79cfff08 1px,transparent 1px),linear-gradient(90deg,#79cfff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 95%);pointer-events:none}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030910"><title>Ultron + Jarvis // Cinematic HUD 3.8.0</title><style>*{box-sizing:border-box}html{color-scheme:dark;--ice:#61ecff;--line:#295063;--muted:#95aec2;--mono:ui-monospace,'Courier New',monospace}body{margin:0;background:radial-gradient(ellipse at 30% 49%,#102c4299,transparent 49%),#030910;color:#e7f5ff;font:15px/1.5 system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#79cfff08 1px,transparent 1px),linear-gradient(90deg,#79cfff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 95%);pointer-events:none}
 main{position:relative;width:min(94%,1440px);margin:auto;min-height:100svh;display:grid;grid-template-columns:54% 46%;grid-template-rows:auto 1fr auto auto;align-items:center;padding:0 2vw;--signal:var(--ice)}
 #app{--neon:255,48,66;--ice:rgb(var(--neon));--signal:var(--ice);--line:rgba(var(--neon),.32);--glow:rgba(var(--neon),.18)}
 #app[data-assistant=jarvis]{--neon:39,147,255}
@@ -103,40 +103,175 @@ body:before{background-image:linear-gradient(#fff1 1px,transparent 1px),linear-g
  #app[data-focus=on] .console{padding:4px 0}
  #app[data-focus=on] h1{font-size:34px;margin:0}
 }
-</style></head><body><main id="app">
-<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4l10-3 10 3v10l-10 9-10-9zM7 6v7l5 5 5-5V6M12 6v7"/></svg> Tactical Remote</div><div class="actions"><button id="expand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="expandLabel">Full screen</span></button><button id="help">Commands</button><button id="reset">New session</button><button id="settings">Settings</button></div><div class="meta"><i></i>Kolkata<time id="localTime" title="India Standard Time (UTC+05:30)">--:--:-- -- IST</time></div></header>
+
+#app[data-assistant=jarvis] .hero :is(img,.reticle,.beam){display:none}
+#app[data-assistant=jarvis] #rings{filter:none}
+#app .hero img{filter:contrast(1.08) drop-shadow(0 0 12px var(--glow))}
+#app .hero{perspective:900px}
+#app .scope{transform:rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg))}
+#app .hero:before{opacity:.8}
+#app[data-still=yes] .hero *,#app[data-still=yes] .hero *:before,#app[data-still=yes] .hero *:after,#app[data-still=yes] .hero:before,#app[data-still=yes] .wave i{animation:none!important}
+#app .mark{background:#03060bba;padding:3px 5px;border-radius:4px}
+#app .tag{letter-spacing:.2em}
+#app #channel{color:#e1edfa}
+#app #rings{filter:none}
+body{background:#020408}body:before,#app:before{display:none}
+#app,#app[data-focus=on]{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;min-height:100svh;padding:0 4vw;--rail:clamp(170px,16vw,236px)}
+#app[data-assistant=jarvis]{--neon:33,164,255}
+#app:has(#orb[data-state=recording]){--neon:27,232,158}
+#app #space{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#app header,#app footer{width:100%;padding:12px 0;margin:0;border-color:#abc4e423}
+#app header{margin-bottom:auto}#app footer{margin-top:auto;font-size:10px;color:#9bacc1}
+#app :is(header,footer):before,#app header:after{display:none}
+#app button:not(.primary){background:#080d16bd;border-color:#acbcda35;border-radius:8px;box-shadow:none}
+#app button:not(.primary):is(:hover,:focus-visible){border-color:var(--signal);background:var(--glow)}
+#app .brand{color:#f4f7ff;letter-spacing:.18em}
+#app .actions button{font-weight:500;font-size:13px;padding:8px 14px;min-height:38px}
+#app .hero,#app[data-focus=on] .hero{width:min(50vw,clamp(300px,54svh,740px));margin:6px auto 0;flex:none}
+#app .hero:after{opacity:.45}
+#app .hero img{mask-image:radial-gradient(ellipse 65% 59% at 50% 46%,black 47%,transparent 94%);filter:contrast(1.12)}
+#app .scope{inset:9%;border-color:var(--line);box-shadow:0 0 45px var(--glow),inset 0 0 45px var(--glow)}
+#app .mark{font-size:9px;letter-spacing:.18em;border-radius:0;background:#050910d9}
+#app .console,#app[data-focus=on] .console{display:flex;flex-direction:column;align-items:center;width:min(100%,580px);padding:0;margin:0 auto 16px;text-align:center}
+#app #deck{order:5;position:absolute;right:4vw;bottom:66px;z-index:3}
+#app #noteMode{font:11px var(--mono);min-height:32px;padding:7px 12px}
+#app h1,#app[data-focus=on] h1{font:900 clamp(44px,7svh,92px)/1.08 Arial,sans-serif;letter-spacing:.19em;padding-left:.19em;margin:4px 0;transform:scaleX(1.11);transform-origin:center;background:linear-gradient(#fff 12%,#dce9f8 47%,#8492a8 50%,#edf7ff 82%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 15px var(--glow))}
+#app .tag{font-size:10px;gap:10px;letter-spacing:.28em}#app .tag:before,#app .tag:after{content:"";height:1px;width:50px;background:var(--signal);opacity:.6}
+#app .cut,.tag i{display:none}
+#voicePanel{width:100%}
+#app .wave{margin:0 auto 4px;height:23px;width:200px;gap:2px}
+#app #headline{font-size:17px;font-weight:600;color:#eff5ff}
+#app #status{font-size:13px;color:#bbcadf;margin:3px auto 12px}
+#app .control-row{max-width:410px;margin:0 auto;justify-content:center}
+#app #mic,#app #closeSettings{border-radius:30px;clip-path:none;background:linear-gradient(110deg,color-mix(in srgb,var(--signal) 64%,white),var(--signal));min-height:48px;max-width:284px;color:#030914}
+#app nav{display:grid;position:absolute;grid-template-columns:var(--rail) var(--rail);width:92%;left:4%;top:calc(72px + clamp(150px,27svh,370px));transform:translateY(-50%);justify-content:space-between;gap:36px 0;pointer-events:none}
+#app nav button{pointer-events:auto;min-height:72px;background:linear-gradient(105deg,#07101dee,#0e162288);border:1px solid #b6dfff2b;border-left:2px solid var(--signal);border-radius:0 12px 12px 0;padding:14px;gap:3px 12px}
+#app nav button:nth-child(even){border-left:1px solid #b6dfff2b;border-right:2px solid var(--signal);border-radius:12px 0 0 12px}
+#app nav strong{font:600 15px system-ui}
+#app nav small{font-size:9px;line-height:1.4}
+#app[data-focus=on] nav,#app:has(#signOut[hidden]) nav,#app:has(#signOut[hidden]) #deck{display:none}
+#app #dialog{border-radius:18px;text-align:left}#app #dialog:not(:modal){border-radius:0;width:min(420px,100%)}
+#app .login{justify-content:center;margin:8px auto}#app .login h2{font-size:17px}
+#app #dialog:not(:modal) #setup{text-align:center}
+#app #dialog:not(:modal) .row{justify-content:center}
+#app:has(#signOut[hidden]) .hero{width:min(54vw,45svh)}
+#app .strip{justify-content:center}
+#app audio{max-width:100%}
+@media(max-width:820px){
+ #app .actions button{padding:7px 5px;font-size:11px}
+ #app header{flex-wrap:wrap;gap:8px}
+ #app .actions{width:100%;order:3}#app .actions button{flex:auto}
+ #app .hero,#app[data-focus=on] .hero,#app:has(#signOut[hidden]) .hero{width:min(88vw,42svh);min-width:0}
+ #app nav{position:static;width:100%;transform:none;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+ #app nav button{padding:9px;min-height:50px;gap:1px 7px}
+ #app nav small{font-size:8px}#app nav strong{font-size:13px}
+ #app #deck{position:static;margin-top:9px}
+ #app .console{margin-bottom:10px}
+ #app h1,#app[data-focus=on] h1{font-size:clamp(28px,11vw,54px)}
+ #app #status{font-size:12px}
+ #app footer{font-size:8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #app,#app[data-focus=on]{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto 1fr auto auto;gap:0}
+ #app header{flex-wrap:nowrap}#app .actions{width:auto}
+ #app .hero,#app[data-focus=on] .hero{width:min(100%,68svh)}
+ #app h1,#app[data-focus=on] h1{font-size:32px}
+ #app .console{grid-column:2;grid-row:2}
+ #app nav{position:static;transform:none;width:100%;grid-template-columns:repeat(4,1fr);gap:5px}
+ #app nav small{display:none}#app nav button{min-height:42px;padding:6px}
+ #app #deck{position:static;margin:6px auto 0}
+}
+#app[data-focus=on]{min-height:100dvh;width:100%;padding:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+#app[data-focus=on] .hero{width:min(92vw,clamp(200px,56dvh,820px));min-width:0}
+#app[data-focus=on] header{margin:0 0 auto;padding:8px 0}
+#app[data-focus=on] .console{margin:0 auto auto}
+#app[data-focus=on] #deck{display:none}
+#app[data-focus=on] #expand{border-color:var(--signal);color:white}
+#screenNote{font-size:12px;color:#c7d4e0;text-align:center;padding:4px}
+#liveMode{font:600 10px var(--mono);color:#d8e7f9;letter-spacing:.09em;margin:3px auto 7px}
+#liveMode b{color:var(--signal)}
+#app:has(#signOut[hidden]) #liveMode{display:none}
+#app #dialog:modal .row{position:sticky;bottom:-27px;background:#08141f;padding:10px 0;z-index:3}
+@media(max-width:820px){
+ #app[data-focus=on] .hero{width:min(90vw,calc(100dvh - 362px));min-width:190px}
+ #app[data-focus=on] .actions{order:0;width:auto;flex:1}
+ #app[data-focus=on] .brand{display:none}
+ #app[data-focus=on] .meta{display:none}
+ #app[data-focus=on] .actions button{flex:auto}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #app[data-focus=on] .hero{width:min(100%,70dvh);min-width:0}
+ #screenNote{grid-column:1/-1;grid-row:3}
+}
+#app #closeSettings:after{display:none}
+#app #dialog:modal .row{gap:6px}
+#app #dialog:modal .row button{padding:10px;font-size:13px}
+#app #dialog:modal .row #closeSettings{min-width:64px}
+#app #dialog:modal .row #closeSettings:focus-visible{outline-color:white}
+#app #launcher{border-radius:18px;background:#08121f}
+#app #appList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:9px}
+#app #appList button{overflow-wrap:anywhere;border-left:2px solid var(--signal)}
+#closeLauncher{width:100%;margin-top:16px}
+#actionLabel{overflow-wrap:anywhere}
+#app #gemLive{color:#bfe7ff;border:1px solid #598bd2;background:linear-gradient(105deg,#11263c,#21183b);border-radius:28px;min-height:44px}
+#app[data-assistant=jarvis] #gemLive,#app[data-live=on] :is(#gemLive,#noteMode){display:none}
+@media(max-height:560px) and (orientation:landscape){#app[data-focus=on] .console{padding:0;margin:0 auto}#app[data-focus=on] .control-row button{padding:6px 8px;min-height:40px;font-size:12px}#app[data-focus=on] .control-row .primary:after{display:none}}
+#app #liveOffer{border-radius:18px}
+#app[data-live=on] #channel{color:#97eaff}
+#app .control-row{max-width:530px}
+@media(max-width:560px){#app .control-row button{padding:8px 10px;font-size:13px}#app .control-row .primary:after{display:none}}
+</style></head><body><main id="app"><canvas id="space" aria-hidden="true"></canvas>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4l10-3 10 3v10l-10 9-10-9zM7 6v7l5 5 5-5V6M12 6v7"/></svg> Cinematic HUD</div><div class="actions"><button id="expand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span id="expandLabel">Full screen</span></button><button id="help">Commands</button><button id="reset">New session</button><button id="settings">Settings</button></div><div class="meta"><i></i>Kolkata<time id="localTime" title="India Standard Time (UTC+05:30)">--:--:-- -- IST</time></div></header><div id="screenNote" hidden role="status">Browser fullscreen unavailable. Expanded view is on.</div>
 <section class="hero" id="orb" data-state="idle" aria-label="Ultron"><div id="cameraHud" hidden><b>● LIVE · 1 FRAME PER QUESTION</b><video id="cameraPreview" muted autoplay playsinline></video><div class="row"><button id="flipCamera">Flip camera</button><button id="stopCamera">Stop camera</button></div></div><div class="scope"></div><img alt="Ultron with one arm raised" width="495" height="619" src="/assets/ultron-hud.webp"><div class="beam"></div><div class="reticle"></div><canvas id="rings" aria-hidden="true"></canvas><span class="mark a" id="unit">U – 01</span><span class="mark b" id="phaseMark">HUD</span></section>
 <div class="console"><div id="deck" role="group" aria-label="Saved notes">
 <button id="noteMode" aria-pressed="true" title="Toggle saved notes and reset this conversation">Notes on</button>
-</div><div class="tag"><i></i> <span id="channel">AI voice assistant</span></div><h1 id="assistantTitle">ULTRON</h1><div class="cut"></div><section class="center" id="voicePanel"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="headline">Ready to listen</h2><div id="clock" hidden></div><div role="status" id="status">Connecting…</div><div id="countdown"></div><p id="visionStatus" hidden>Image attached to next question.</p>
-<div class="control-row"><button class="primary" id="mic">Start conversation</button><button id="cancel" hidden>Stop session</button></div><audio id="player" controls hidden></audio><button id="replay" hidden>Replay response</button></section>
-<dialog id="dialog" autofocus><div class="login"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3"/></svg><h2>Secure access</h2></div><h2 class="prefs">Settings</h2><p class="muted" id="setup"></p><div class="prefs"><label for="assistantSelect">Assistant</label><select id="assistantSelect"><option value="ultron">Ultron</option><option value="jarvis">Jarvis</option></select><p class="muted">Saved on this device. Switching starts a fresh conversation and keeps saved notes separate.</p><div id="tonePanel"><label for="emotion">Ultron emotion</label><select id="emotion"><option value="auto">Auto · Follow the conversation</option><option value="love">Love · அன்பு</option><option value="angry">Angry · கோபம்</option><option value="happy">Happy · மகிழ்ச்சி</option><option value="caring">Caring · பரிவு</option><option value="calm">Calm · அமைதி</option></select><p class="muted">Auto chooses a tone for each reply. Manual choices last until you reload.</p><details><summary>Data sharing</summary><label><input style="width:auto;display:inline;vertical-align:middle" id="nvConsent" type="checkbox" autocomplete="off"> Allow NVIDIA requests this session</label><p class="muted">“Ask NVIDIA …” sends just this question. “Ask NVIDIA with this frame …” also sends one camera frame. Notes and chat history stay out of NVIDIA requests.</p></details></div><p id="memoryStatus" class="muted"></p><p class="muted" id="backupStatus"></p><p id="services"></p><label>Default weather city (optional)<input id="weatherCity" maxlength="75" placeholder="Chennai, IN" autocomplete="off"></label><small>Saved on this device. For weather, only the city and forecast coordinates go to <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a>. Movie searches go to TMDB.</small><p><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img width="104" alt="TMDB" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjczLjQyIDM1LjUyIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6dXJsKCNsaW5lYXItZ3JhZGllbnQpO308L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB5MT0iMTcuNzYiIHgyPSIyNzMuNDIiIHkyPSIxNy43NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzkwY2VhMSIvPjxzdG9wIG9mZnNldD0iMC41NiIgc3RvcC1jb2xvcj0iIzNjYmVjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYjNlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjx0aXRsZT5Bc3NldCAzPC90aXRsZT48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5MS44NSwzNS4zN2g2My45QTE3LjY3LDE3LjY3LDAsMCwwLDI3My40MiwxNy43aDBBMTcuNjcsMTcuNjcsMCwwLDAsMjU1Ljc1LDBoLTYzLjlBMTcuNjcsMTcuNjcsMCwwLDAsMTc0LjE4LDE3LjdoMEExNy42NywxNy42NywwLDAsMCwxOTEuODUsMzUuMzdaTTEwLjEsMzUuNDJoNy44VjYuOTJIMjhWMEgwdjYuOUgxMC4xWm0yOC4xLDBINDZWOC4yNWguMUw1NS4wNSwzNS40aDZMNzAuMyw4LjI1aC4xVjM1LjRoNy44VjBINjYuNDVsLTguMiwyMy4xaC0uMUw1MCwwSDM4LjJaTTg5LjE0LjEyaDExLjdhMzMuNTYsMzMuNTYsMCwwLDEsOC4wOCwxLDE4LjUyLDE4LjUyLDAsMCwxLDYuNjcsMy4wOCwxNS4wOSwxNS4wOSwwLDAsMSw0LjUzLDUuNTIsMTguNSwxOC41LDAsMCwxLDEuNjcsOC4yNSwxNi45MSwxNi45MSwwLDAsMS0xLjYyLDcuNTgsMTYuMywxNi4zLDAsMCwxLTQuMzgsNS41LDE5LjI0LDE5LjI0LDAsMCwxLTYuMzUsMy4zNywyNC41MywyNC41MywwLDAsMS03LjU1LDEuMTVIODkuMTRabTcuOCwyOC4yaDRhMjEuNjYsMjEuNjYsMCwwLDAsNS0uNTVBMTAuNTgsMTAuNTgsMCwwLDAsMTEwLDI2YTguNzMsOC43MywwLDAsMCwyLjY4LTMuMzUsMTEuOSwxMS45LDAsMCwwLDEtNS4wOCw5Ljg3LDkuODcsMCwwLDAtMS00LjUyLDkuMTcsOS4xNywwLDAsMC0yLjYzLTMuMThBMTEuNjEsMTEuNjEsMCwwLDAsMTA2LjIyLDhhMTcuMDYsMTcuMDYsMCwwLDAtNC42OC0uNjNoLTQuNlpNMTMzLjA5LjEyaDEzLjJhMzIuODcsMzIuODcsMCwwLDEsNC42My4zMywxMi42NiwxMi42NiwwLDAsMSw0LjE3LDEuMyw3Ljk0LDcuOTQsMCwwLDEsMywyLjcyLDguMzQsOC4zNCwwLDAsMSwxLjE1LDQuNjUsNy40OCw3LjQ4LDAsMCwxLTEuNjcsNSw5LjEzLDkuMTMsMCwwLDEtNC40MywyLjgyVjE3YTEwLjI4LDEwLjI4LDAsMCwxLDMuMTgsMSw4LjUxLDguNTEsMCwwLDEsMi40NSwxLjg1LDcuNzksNy43OSwwLDAsMSwxLjU3LDIuNjIsOS4xNiw5LjE2LDAsMCwxLC41NSwzLjIsOC41Miw4LjUyLDAsMCwxLTEuMiw0LjY4LDkuMzIsOS4zMiwwLDAsMS0zLjEsM0ExMy4zOCwxMy4zOCwwLDAsMSwxNTIuMzIsMzVhMjIuNSwyMi41LDAsMCwxLTQuNzMuNWgtMTQuNVptNy44LDE0LjE1aDUuNjVhNy42NSw3LjY1LDAsMCwwLDEuNzgtLjIsNC43OCw0Ljc4LDAsMCwwLDEuNTctLjY1LDMuNDMsMy40MywwLDAsMCwxLjEzLTEuMiwzLjYzLDMuNjMsMCwwLDAsLjQyLTEuOEEzLjMsMy4zLDAsMCwwLDE1MSw4LjZhMy40MiwzLjQyLDAsMCwwLTEuMjMtMS4xM0E2LjA3LDYuMDcsMCwwLDAsMTQ4LDYuOWE5LjksOS45LDAsMCwwLTEuODUtLjE4aC01LjNabTAsMTQuNjVoN2E4LjI3LDguMjcsMCwwLDAsMS44My0uMiw0LjY3LDQuNjcsMCwwLDAsMS42Ny0uNywzLjkzLDMuOTMsMCwwLDAsMS4yMy0xLjMsMy44LDMuOCwwLDAsMCwuNDctMS45NSwzLjE2LDMuMTYsMCwwLDAtLjYyLTIsNCw0LDAsMCwwLTEuNTgtMS4xOCw4LjIzLDguMjMsMCwwLDAtMi0uNTUsMTUuMTIsMTUuMTIsMCwwLDAtMi4wNS0uMTVoLTUuOVoiLz48L2c+PC9nPjwvc3ZnPg=="></a><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p class="muted">Language detected automatically · Orion / Charon</p><p><b id="voiceProfile">Orion · Deeper professional tone</b></p><small>Voice only. Tap Replay to hear the last reply or retry a missed one.</small><details><summary>My app shortcuts</summary><p>Save an app’s public HTTPS link, then say “Open” and its name. Avoid private links.</p><label>Name<input id="linkName" maxlength="45" placeholder="Music"></label><label>App or website link<input type="url" id="linkURL" placeholder="https://…" maxlength="1500"></label><button id="addLink">Save shortcut</button><p role="status" id="linkStatus"></p><div id="links"></div></details></div><label class="pw">Ultron password<input id="password" type="password" autocomplete="off" placeholder="Enter password"></label><div class="row"><button id="testVoice">Test voice</button><button id="closeSettings">Sign in &amp; listen</button><button id="signOut" hidden>Sign out</button></div></dialog>
-<div class="strip locked"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>Voice only &nbsp; / &nbsp; <span id="voiceBadge">Orion</span></div></div><nav><button id="automateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg><strong>Auto listen</strong><small >Hands-free session</small></button><button id="navigateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3L3 11l8 2 2 8z"/></svg><strong>Navigate</strong><small >Browser commands</small></button><button id="visionTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong>Vision</strong><small >Live camera or photo</small></button><button id="speechTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M23 10v4"/></svg><strong>Voice</strong><small id="voiceLabel">Orion · Cloud voice</small></button></nav>
-<footer><span>MRAPRGUILD &nbsp; // &nbsp; V3.1</span><span class="stripes"></span><a href="https://github.com/Mraprguild" rel="noopener" target="_blank">Source ↗</a></footer>
+</div><div class="tag"><i></i> <span id="channel">AI voice assistant</span></div><h1 id="assistantTitle">ULTRON</h1><div class="cut"></div><div id="liveMode"></div><section class="center" id="voicePanel"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="headline">Ready to listen</h2><div id="clock" hidden></div><div role="status" id="status">Connecting…</div><div id="countdown"></div><p id="visionStatus" hidden>Image attached to next question.</p>
+<div class="control-row"><button class="primary" id="mic">Start conversation</button><button id="gemLive" type="button">Gemini Live</button><button id="cancel" hidden>Stop session</button></div><audio id="player" controls hidden></audio><button id="replay" hidden>Replay response</button></section>
+<dialog id="dialog" autofocus><div class="login"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3"/></svg><h2>Secure access</h2></div><h2 class="prefs">Settings</h2><p class="muted" id="setup"></p><div class="prefs"><label for="language">Spoken language</label><select id="language"><option value="auto">Automatic · Tamil or English</option><option value="ta-IN">தமிழ் · Tamil</option><option value="en">English</option></select><p class="muted">Automatic checks each question. Choose a fixed language for recognition and replies.</p><label for="assistantSelect">Assistant</label><select id="assistantSelect"><option value="ultron">Ultron</option><option value="jarvis">Jarvis</option></select><p class="muted">Saved on this device. Switching starts a fresh conversation and keeps saved notes separate.</p><label for="hudMotion">3D motion</label><select id="hudMotion"><option value="auto">Follow device</option><option value="off">Still image</option></select><p class="muted">Ultron glows red and Jarvis glows blue. Green means the microphone is listening.</p><div id="tonePanel"><label for="emotion">Ultron emotion</label><select id="emotion"><option value="auto">Auto · Follow the conversation</option><option value="love">Love · அன்பு</option><option value="angry">Angry · கோபம்</option><option value="happy">Happy · மகிழ்ச்சி</option><option value="caring">Caring · பரிவு</option><option value="calm">Calm · அமைதி</option></select><p class="muted">Auto chooses a tone for each reply. Manual choices last until you reload.</p><details><summary>Data sharing</summary><label><input style="width:auto;display:inline;vertical-align:middle" id="nvConsent" type="checkbox" autocomplete="off"> Allow NVIDIA requests this session</label><p class="muted">“Ask NVIDIA …” sends just this question. “Ask NVIDIA with this frame …” also sends one camera frame. Notes and chat history stay out of NVIDIA requests.</p></details></div><p id="memoryStatus" class="muted"></p><p class="muted" id="backupStatus"></p><p id="services"></p><label>Default weather city (optional)<input id="weatherCity" maxlength="75" placeholder="Chennai, IN" autocomplete="off"></label><small>Saved on this device. For weather, only the city and forecast coordinates go to <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a>. Movie searches go to TMDB.</small><p><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img width="104" alt="TMDB" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjczLjQyIDM1LjUyIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6dXJsKCNsaW5lYXItZ3JhZGllbnQpO308L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB5MT0iMTcuNzYiIHgyPSIyNzMuNDIiIHkyPSIxNy43NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzkwY2VhMSIvPjxzdG9wIG9mZnNldD0iMC41NiIgc3RvcC1jb2xvcj0iIzNjYmVjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYjNlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjx0aXRsZT5Bc3NldCAzPC90aXRsZT48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5MS44NSwzNS4zN2g2My45QTE3LjY3LDE3LjY3LDAsMCwwLDI3My40MiwxNy43aDBBMTcuNjcsMTcuNjcsMCwwLDAsMjU1Ljc1LDBoLTYzLjlBMTcuNjcsMTcuNjcsMCwwLDAsMTc0LjE4LDE3LjdoMEExNy42NywxNy42NywwLDAsMCwxOTEuODUsMzUuMzdaTTEwLjEsMzUuNDJoNy44VjYuOTJIMjhWMEgwdjYuOUgxMC4xWm0yOC4xLDBINDZWOC4yNWguMUw1NS4wNSwzNS40aDZMNzAuMyw4LjI1aC4xVjM1LjRoNy44VjBINjYuNDVsLTguMiwyMy4xaC0uMUw1MCwwSDM4LjJaTTg5LjE0LjEyaDExLjdhMzMuNTYsMzMuNTYsMCwwLDEsOC4wOCwxLDE4LjUyLDE4LjUyLDAsMCwxLDYuNjcsMy4wOCwxNS4wOSwxNS4wOSwwLDAsMSw0LjUzLDUuNTIsMTguNSwxOC41LDAsMCwxLDEuNjcsOC4yNSwxNi45MSwxNi45MSwwLDAsMS0xLjYyLDcuNTgsMTYuMywxNi4zLDAsMCwxLTQuMzgsNS41LDE5LjI0LDE5LjI0LDAsMCwxLTYuMzUsMy4zNywyNC41MywyNC41MywwLDAsMS03LjU1LDEuMTVIODkuMTRabTcuOCwyOC4yaDRhMjEuNjYsMjEuNjYsMCwwLDAsNS0uNTVBMTAuNTgsMTAuNTgsMCwwLDAsMTEwLDI2YTguNzMsOC43MywwLDAsMCwyLjY4LTMuMzUsMTEuOSwxMS45LDAsMCwwLDEtNS4wOCw5Ljg3LDkuODcsMCwwLDAtMS00LjUyLDkuMTcsOS4xNywwLDAsMC0yLjYzLTMuMThBMTEuNjEsMTEuNjEsMCwwLDAsMTA2LjIyLDhhMTcuMDYsMTcuMDYsMCwwLDAtNC42OC0uNjNoLTQuNlpNMTMzLjA5LjEyaDEzLjJhMzIuODcsMzIuODcsMCwwLDEsNC42My4zMywxMi42NiwxMi42NiwwLDAsMSw0LjE3LDEuMyw3Ljk0LDcuOTQsMCwwLDEsMywyLjcyLDguMzQsOC4zNCwwLDAsMSwxLjE1LDQuNjUsNy40OCw3LjQ4LDAsMCwxLTEuNjcsNSw5LjEzLDkuMTMsMCwwLDEtNC40MywyLjgyVjE3YTEwLjI4LDEwLjI4LDAsMCwxLDMuMTgsMSw4LjUxLDguNTEsMCwwLDEsMi40NSwxLjg1LDcuNzksNy43OSwwLDAsMSwxLjU3LDIuNjIsOS4xNiw5LjE2LDAsMCwxLC41NSwzLjIsOC41Miw4LjUyLDAsMCwxLTEuMiw0LjY4LDkuMzIsOS4zMiwwLDAsMS0zLjEsM0ExMy4zOCwxMy4zOCwwLDAsMSwxNTIuMzIsMzVhMjIuNSwyMi41LDAsMCwxLTQuNzMuNWgtMTQuNVptNy44LDE0LjE1aDUuNjVhNy42NSw3LjY1LDAsMCwwLDEuNzgtLjIsNC43OCw0Ljc4LDAsMCwwLDEuNTctLjY1LDMuNDMsMy40MywwLDAsMCwxLjEzLTEuMiwzLjYzLDMuNjMsMCwwLDAsLjQyLTEuOEEzLjMsMy4zLDAsMCwwLDE1MSw4LjZhMy40MiwzLjQyLDAsMCwwLTEuMjMtMS4xM0E2LjA3LDYuMDcsMCwwLDAsMTQ4LDYuOWE5LjksOS45LDAsMCwwLTEuODUtLjE4aC01LjNabTAsMTQuNjVoN2E4LjI3LDguMjcsMCwwLDAsMS44My0uMiw0LjY3LDQuNjcsMCwwLDAsMS42Ny0uNywzLjkzLDMuOTMsMCwwLDAsMS4yMy0xLjMsMy44LDMuOCwwLDAsMCwuNDctMS45NSwzLjE2LDMuMTYsMCwwLDAtLjYyLTIsNCw0LDAsMCwwLTEuNTgtMS4xOCw4LjIzLDguMjMsMCwwLDAtMi0uNTUsMTUuMTIsMTUuMTIsMCwwLDAtMi4wNS0uMTVoLTUuOVoiLz48L2c+PC9nPjwvc3ZnPg=="></a><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p class="muted">English · Orion with Charon backup. Tamil · Charon.</p><p><b id="voiceProfile">Orion · Deeper professional tone</b></p><small>Voice only. Tap Replay to hear the last reply or retry a missed one.</small><details><summary>My app shortcuts</summary><p>Save an app’s public HTTPS link, then say “Open” and its name. Avoid private links.</p><label>Name<input id="linkName" maxlength="45" placeholder="Music"></label><label>App or website link<input type="url" id="linkURL" placeholder="https://…" maxlength="1500"></label><button id="addLink">Save shortcut</button><p role="status" id="linkStatus"></p><div id="links"></div></details></div><label class="pw">Ultron password<input id="password" type="password" autocomplete="off" placeholder="Enter password"></label><div class="row"><button id="testVoice">Test voice</button><button id="closeSettings">Sign in &amp; listen</button><button id="signOut" hidden>Sign out</button></div></dialog>
+<div class="strip locked"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>Voice only &nbsp; / &nbsp; <span id="voiceBadge">Orion</span></div></div><nav><button id="automateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg><strong>Auto listen</strong><small >Hands-free session</small></button><button id="navigateTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3L3 11l8 2 2 8z"/></svg><strong>Apps</strong><small >Open shortcuts</small></button><button id="visionTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><strong>Vision</strong><small >Live camera or photo</small></button><button id="speechTile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M23 10v4"/></svg><strong>Voice</strong><small id="voiceLabel">Orion · Cloud voice</small></button></nav>
+<footer><span>MRAPRGUILD &nbsp; // &nbsp; V3.8.0</span><span class="stripes"></span><a href="https://github.com/Mraprguild" rel="noopener" target="_blank">Source ↗</a></footer>
 <dialog id="visionDialog"><h2>Vision</h2><p class="muted" id="visionInfo">Cloudflare Workers AI analyzes your photo or camera frame when you ask a question. Gemini can analyze the frame if Cloudflare is unavailable.</p><p>Live mode sends one frame per spoken question. The preview stays on this device. Stop the camera anytime.</p><button class="primary" id="liveStart">Start live camera</button><label>Or choose a photo<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="visionPreview" alt="Selected image" hidden><p class="muted" id="visionMessage"></p><div class="row"><button id="clearImage">Remove image</button><button id="closeVision">Done</button></div></dialog>
 
-<dialog id="actionDialog"><h2>Confirm action</h2><p id="actionLabel" style="overflow-wrap:anywhere"></p><div class="row"><button id="cancelAction">Cancel</button><button class="primary" id="confirmAction">Continue</button></div></dialog>
-<dialog id="helpDialog"><h2>Voice commands</h2><p>Speak naturally. Language detection runs for each question. Try “Find the book The Hobbit” or “Books by Jane Austen”. Book searches send the title or author to Open Library. Try “இப்போது மணி என்ன?” or “மீண்டும் சொல்லுங்கள்”. Tamil uses Charon. Choose your assistant in Settings, then ask your question directly. Say “Repeat that” to replay the last response. Notes off clears this conversation and pauses saved-note access. It does not disable cloud processing or delete existing notes. Switching clears the current conversation. Each assistant keeps separate saved notes. Ultron uses Orion with a deeper tone for professional replies. Jarvis uses Orion for personal assistance. During Cloudflare quota limits, Gemini can process microphone audio, chat context, saved notes and camera frames, and speak replies with Charon.</p><p>Weather in Chennai · Forecast for Kolkata tomorrow · Full movie details for Leo 2023 · Latest news about Chennai · Search the web for Python tutorials · Who directed Interstellar · Now playing movies</p><p id="voiceFooter">Microphone starts after sign-in and permission, pauses during replies or the page is hidden, and resumes automatically. Cloudflare processes microphone audio. Cloudflare handles speech, vision and Ultron chat. Gemini can process these requests for multilingual speech and fallback. With a key, Jarvis sends chat text, recent context and notes to OrcaRouter. Jarvis uses Cloudflare when the key is missing or OrcaRouter is unavailable. Say “Search the web for” followed by a topic. Current questions can send your spoken query to Mwmbl, with recent headlines from The Hindu and BBC News. Search requests exclude saved notes, prior chat and camera frames. Say “Wikipedia” for an encyclopedia lookup. Daily usage limits apply.<br>Web port of <a href="https://github.com/AbuZar-Ansarii/Ultron" target="_blank" rel="noopener">AbuZar-Ansarii / Ultron</a> · MIT</p>
+<dialog id="liveOffer"><h2>Ultron · Gemini Live</h2><p>Speak naturally and interrupt at any time. While connected, your microphone streams directly to Google, including while Ultron speaks. Use Stop to disconnect.</p><p>Live uses Gemini quota and your Google project’s billing settings. It starts a separate voice conversation without search, saved notes, camera, replay or device commands. If Live fails, standard voice resumes and you may need to repeat your question.</p><div class="row"><button id="acceptLive" class="primary">Start Live</button><button id="declineLive">Use standard</button></div></dialog><dialog id="launcher"><h2>Apps &amp; controls</h2><p id="appInfo"></p><div id="appList"></div><button id="closeLauncher">Close</button></dialog><dialog id="actionDialog"><h2>Confirm action</h2><p id="actionLabel" style="overflow-wrap:anywhere"></p><div class="row"><button id="cancelAction">Cancel</button><button class="primary" id="confirmAction">Continue</button></div></dialog>
+<dialog id="helpDialog"><h2>Voice commands</h2><details><summary>Apps and Android controls</summary><p>Say “Open YouTube” or “யூடியூப் திற”. Tap Continue to confirm. In the APK, try “Show installed apps”, “Open calculator”, “Torch on”, “Volume down”, “Open Wi-Fi settings” or “Go home”.</p></details><details open><summary>Search and follow up</summary><p>Say “Google search for solar energy” or “கூகுளில் சூரிய ஆற்றல் பற்றி தேடு”. Ask “Full details” or “விரிவாக சொல்லுங்கள்” to hear more about the same search. Only use public search terms.</p></details><details><summary>Movie details · example</summary><p>Say “Movie details for Inception 2010” or “Tamil movie details for Vikram 2022”. Add the release year to distinguish remakes. When available, TMDB supplies the story, genres, director, cast, runtime, release date and rating.</p></details><p>Say “Ultron, what can you do?” for a spoken tour. Ask for “all details” to hear a fuller explanation. Speak naturally. In Automatic, Tamil or English is detected for each question. Try “Find the book The Hobbit” or “Books by Jane Austen”. Book searches send the title or author to Open Library. Try “இப்போது மணி என்ன?” or “மீண்டும் சொல்லுங்கள்”. Tamil uses Charon. Choose your assistant in Settings, then ask your question directly. Say “Repeat that” to replay the last response. Notes off clears this conversation and pauses saved-note access. It does not disable cloud processing or delete existing notes. Switching clears the current conversation. Each assistant keeps separate saved notes. Ultron uses Orion with a deeper tone for professional replies. Jarvis uses Orion for personal assistance. During Cloudflare quota limits, Gemini can process microphone audio, chat context, saved notes and camera frames, and speak replies with Charon.</p><p>Weather in Chennai · Forecast for Kolkata tomorrow · Full movie details for Leo 2023 · Latest news about Chennai · Search the web for Python tutorials · Who directed Interstellar · Now playing movies</p><p id="voiceFooter">Microphone starts after sign-in and permission, pauses during replies or the page is hidden, and resumes automatically. Cloudflare processes microphone audio. Cloudflare handles speech, vision and Ultron chat. Gemini can process these requests for multilingual speech and fallback. With a key, Jarvis sends chat text, recent context and notes to OrcaRouter. Jarvis uses Cloudflare when the key is missing or OrcaRouter is unavailable. Say “Search the web for” followed by a topic. Say “Google search for solar energy” or “Wikipedia summary of Chennai” for spoken summaries. Google and current web searches can send the search terms to Serper when configured. Mwmbl provides fallback results, with recent headlines from The Hindu and BBC News. Search requests exclude saved notes, prior chat and camera frames. Wikipedia receives the requested topic. Daily usage limits apply.<br>Web port of <a href="https://github.com/AbuZar-Ansarii/Ultron" target="_blank" rel="noopener">AbuZar-Ansarii / Ultron</a> · MIT</p>
 <p>Set a timer for 5 minutes · Cancel timer · Remember that I prefer short answers · Clear memory</p><p>Keep this tab open for timers. Say “What do you remember?” to hear notes. With Supabase, the latest six notes per assistant persist until replaced or cleared. Anyone with the app password shares them. Notes accompany chat requests, including Jarvis requests to OrcaRouter. Without setup, notes last for this session only. Say “Clear memory” separately for each assistant. When configured, IDrive e2 automatically stores a snapshot of saved notes after changes. Clearing replaces it with an empty snapshot. Bucket versions may retain older copies. Say “Back up memory” to retry.</p><p>Scroll up · Scroll down · Scroll to top · Stop listening</p><p>What time is it · What is the date · Open Spotify · Open Instagram · Open Telegram · Open YouTube · Search YouTube for jazz · Open example.com · Go back · Go forward · Reload page · Full screen · Exit full screen · Share page</p><p>Open camera · Stop camera · Navigate to Chennai · Call [number] · Text [number]</p><p>யூடியூப் திற · कैमरा खोलो · Open a saved shortcut · Explain black holes · Wikipedia Albert Einstein</p><small>Calls and texts open your phone app for review. Camera uses the Vision picker. App support depends on your browser.</small><p><button id="closeHelp">Close</button></p></dialog></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-function focusHud(on){
- $('app').dataset.focus=on?'on':'off'
+const nativeScreen=()=>document.fullscreenElement||document.webkitFullscreenElement
+let screenBusy=false
+function focusHud(on,fallback=false){
+ const panel=$('app')
+ panel.dataset.focus=on?'on':'off'
+ panel.dataset.fallback=on&&fallback?'yes':'no'
  $('expand').setAttribute('aria-pressed',String(on))
- $('expandLabel').textContent=on?'Exit HUD':'Full screen'
+ $('expandLabel').textContent=on?(fallback?'Exit expanded view':'Exit full screen'):'Full screen'
+ $('screenNote').hidden=!(on&&fallback)
  window.scrollTo?.(0,0)
 }
-$('expand').onclick=async()=>{
- const enter=$('app').dataset.focus!=='on'
- focusHud(enter)
+async function toggleScreen(enter){
+ if(companion){focusHud(enter);location.href=deviceURL('screen',enter?'on':'off');return}
+ if(screenBusy)return
+ screenBusy=true
+ const root=document.documentElement
  try{
-  if(enter)await document.documentElement?.requestFullscreen?.()
-  else if(document.fullscreenElement)await document.exitFullscreen()
- }catch{} // The edge-to-edge layout also works without native fullscreen.
+  if(enter){
+   const open=root.requestFullscreen||root.webkitRequestFullscreen
+   if(!nativeScreen()&&open)await open.call(root)
+   focusHud(true,!nativeScreen())
+  }else{
+   const close=document.exitFullscreen||document.webkitExitFullscreen
+   if(nativeScreen()&&close)await close.call(document)
+   focusHud(!!nativeScreen())
+  }
+ }catch{focusHud(enter||!!nativeScreen(),enter&&!nativeScreen())}
+ finally{screenBusy=false}
 }
-document.addEventListener('fullscreenchange',()=>focusHud(!!document.fullscreenElement))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&$('app').dataset.focus==='on')focusHud(false)})
+$('expand').onclick=()=>toggleScreen(!nativeScreen()&&$('app').dataset.focus!=='on')
+for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,()=>focusHud(!!nativeScreen()))
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!nativeScreen()&&!document.querySelector('dialog[open]')&&$('app').dataset.focus==='on')focusHud(false)
+})
 let pauseMemory=false,fastTurn=false,assistantMode='ultron';
 const toneSelect=$('emotion')
 toneSelect.value='auto'
@@ -144,7 +279,7 @@ function selectedTone(){return assistantMode==='ultron'?toneSelect.value:'calm'}
 let replyTone=selectedTone()
 toneSelect.onchange=()=>{
  replyTone=selectedTone()
- forgetReply()
+ liveMode();forgetReply()
 }
 function assistantName(){return assistantMode==='jarvis'?'Jarvis':'Ultron'}
 function setAssistant(mode){
@@ -158,7 +293,7 @@ function setAssistant(mode){
  voiceName='Orion'
  updateVoiceProfile()
  $('app').dataset.assistant=assistantMode
- $('unit').textContent=assistantMode==='jarvis'?'J – 02':'U – 01'
+ liveMode();$('unit').textContent=assistantMode==='jarvis'?'J – 02':'U – 01'
  $('assistantTitle').textContent=assistantName().toUpperCase()
  $('orb').setAttribute('aria-label',assistantName())
 }
@@ -169,12 +304,26 @@ let activeSession=false,nextTurnTimer=null,analysisContext=null,analysisSource=n
 let conversationHistory=[],state='idle',generation=0,controller=null,recorder=null,stream=null,timer=null,started=0,parts=[],audioURL='',lastAnswer='',voiceReady=false,chatReady=false;
 const player=$('player');
 function updateVoiceProfile(){
- const name='Orion'
+ const name=language.value==='ta-IN'?'Charon':'Orion'
  $('voiceBadge').textContent=name
  $('voiceLabel').textContent=name+' · Cloud voice'
- $('voiceProfile').textContent=name+(assistantMode==='jarvis'?' · Personal assistant':' · Deeper professional tone')
+ $('voiceProfile').textContent=name+(language.value==='ta-IN'?' · தமிழ்':assistantMode==='jarvis'?' · Personal assistant':' · Deeper professional tone')
 }
-let replyLocale='auto'
+const language=$('language')
+try{if(['en','ta-IN'].includes(localStorage.ultronLang))language.value=localStorage.ultronLang}catch{}
+let replyLocale=language.value
+function liveMode(){
+ const locale=state==='speaking'?replyLocale:language.value==='auto'?(state==='recording'?'auto':replyLocale):language.value
+ const name=locale==='ta-IN'?'தமிழ்':locale==='en'?'English':'தமிழ் / English'
+ const mood=assistantMode==='jarvis'?'Personal':state==='speaking'?replyTone:selectedTone()
+ $('liveMode').textContent=(language.value==='auto'?'Auto · ':'')+name+'  /  '+({auto:'Adaptive',calm:'Calm',happy:'Happy',caring:'Caring',angry:'Firm',love:'Warm'}[mood]||mood)
+}
+language.onchange=()=>{
+ try{localStorage.ultronLang=language.value}catch{}
+ if(!lastAnswer)replyLocale=language.value
+ updateVoiceProfile();liveMode()
+ $('setup').textContent='Language saved. Tap Done to continue.'
+}
 updateVoiceProfile()
 const shortcuts=new Map()
 function safeLink(value){
@@ -199,10 +348,69 @@ $('addLink').onclick=()=>{
  }catch{$('linkStatus').textContent='Use a unique name and a valid HTTPS link.'}
 }
 renderLinks()
+const companion=/UltronAndroid\/3\./.test(navigator.userAgent)
+const mobileAndroid=/Android/i.test(navigator.userAgent)
+const catalog={
+ youtube:['YouTube','com.google.android.youtube','https://www.youtube.com/'],
+ whatsapp:['WhatsApp','com.whatsapp','https://wa.me/'],
+ telegram:['Telegram','org.telegram.messenger','https://t.me/'],
+ instagram:['Instagram','com.instagram.android','https://www.instagram.com/'],
+ spotify:['Spotify','com.spotify.music','https://open.spotify.com/'],
+ maps:['Maps','com.google.android.apps.maps','https://www.google.com/maps/'],
+ 'google maps':['Maps','com.google.android.apps.maps','https://www.google.com/maps/'],
+ 'play store':['Play Store','com.android.vending','https://play.google.com/store/apps'],
+ gmail:['Gmail','com.google.android.gm','https://mail.google.com/'],
+ chrome:['Chrome','com.android.chrome','https://www.google.com/'],
+ netflix:['Netflix','com.netflix.mediaclient','https://www.netflix.com/'],
+ facebook:['Facebook','com.facebook.katana','https://www.facebook.com/'],
+ 'youtube music':['YouTube Music','com.google.android.apps.youtube.music','https://music.youtube.com/']
+}
+function deviceURL(cmd,name=''){
+ return 'ultron-device://control?cmd='+encodeURIComponent(cmd)+'&name='+encodeURIComponent(name)
+}
+function appTarget(key){
+ const [label,pkg,url]=catalog[key]
+ if(companion)return {kind:'device',cmd:'app',name:label,label:'Open '+label}
+ const intent='intent://'+url.slice(8)+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(url)+';end'
+ return {kind:'link',label:'Open '+label+' · '+new URL(url).hostname,url,intent:mobileAndroid?intent:null}
+}
+function dispatchAction(action){
+ if(action.kind==='device'){
+  if(!companion)return status('This action needs the Ultron Android companion.')
+  location.href=deviceURL(action.cmd,action.name)
+ }else if(action.intent&&mobileAndroid&&!companion)location.href=action.intent
+ else if(/^https:\/\//.test(action.url)){
+  if(companion||mobileAndroid)location.href=action.url
+  else window.open(action.url,'_blank','noopener,noreferrer')
+ }else if(/^(tel|sms):\+?\d{3,15}$/.test(action.url))location.href=action.url
+}
+function showLauncher(){
+ if(!signedIn)return
+ stopAll('Listening paused. Choose an app.')
+ const list=$('appList');list.replaceChildren()
+ function add(label,action){
+  const b=document.createElement('button');b.type='button';b.textContent=label
+  b.onclick=()=>{$('launcher').close();handleCommand(action)}
+  list.append(b)
+ }
+ if(companion)for(const [cmd,label] of [['apps','All apps'],['settings','Phone settings'],['wifi','Wi-Fi'],['bluetooth','Bluetooth'],['torch-on','Torch on'],['torch-off','Torch off'],['volume-up','Volume +'],['volume-down','Volume −'],['home','Home screen']])add(label,{kind:'device',cmd,label})
+ for(const [name,url] of shortcuts)add(name,{kind:'link',url,label:name+' · '+new URL(url).hostname})
+ for(const key of Object.keys(catalog))if(key!=='google maps'&&!shortcuts.has(key))add(catalog[key][0],appTarget(key))
+ $('appInfo').textContent=companion?'Choose an action or say “Open” followed by an installed app name.':'Supported links open an app or its website. Add more under Settings → My app shortcuts.'
+ $('launcher').showModal()
+}
+$('closeLauncher').onclick=()=>$('launcher').close()
+
 function localAction(words){
+ const device=phoneAction(words)
+ if(device)return device
  const n=appName(words)
  if(n&&shortcuts.has(n)){const url=shortcuts.get(n);return {kind:'link',url,label:n+' · '+url}}
- return voiceCommand(words)
+ if(n&&Object.hasOwn(catalog,n))return appTarget(n)
+ const builtIn=voiceCommand(words)
+ if(builtIn&&(!companion||builtIn.kind!=='link'||!n||n.includes('.')))return builtIn
+ if(n&&companion&&!n.includes('.')&&n.length<=90)return {kind:'device',cmd:'app',name:n,label:'Open '+n}
+ return builtIn||(n?{kind:'unavailable',label:n}:null)
 }
 
 let voiceName='Orion'
@@ -210,7 +418,9 @@ let savedAudio=null,cloudPause=0
 try{localStorage.removeItem('ultronClient')}catch{}
 function status(text){$('status').textContent=text}
 function setPaused(value){pausedByUser=value;try{sessionStorage.ultronMicPaused=value?'1':'0'}catch{}}
+let pendingReply=null
 function rememberReply(text){
+ if(!text||pendingReply?.text!==text)pendingReply=null
  if(!text||savedAudio?.text!==text)savedAudio=null
  lastAnswer=text||''
 }
@@ -241,7 +451,7 @@ function authView(){if(!signedIn)$('nvConsent').checked=false; const d=$('dialog
  if(!signedIn){notes=[];conversationHistory=[];forgetReply();clearTimer()}
  if(!signedIn&&d.matches?.(':modal'))d.close()
  $('signOut').hidden=!signedIn;if(!signedIn)openSettings();$('closeSettings').textContent=signedIn?'Done':'Sign in & listen' }
-function phase(next,message){state=next;$('channel').textContent=next==='recording'?'Human · Mic on':next==='speaking'?'Voice output':'AI voice assistant';$('orb').dataset.state=next;$('headline').textContent=({idle:'Ready to listen',requesting:'Microphone access',recording:'Listening',thinking:assistantName()+' is thinking',synthesizing:'Preparing your reply',speaking:assistantName()+' is speaking',paused:'Voice ready',waiting:waitingForNetwork?'Offline':'Listening again'})[next]||'Ready';$('mic').textContent=next==='recording'?'Send now':activeSession&&['thinking','synthesizing','speaking'].includes(next)?'Interrupt':activeSession?'Speak now':'Start conversation';$('mic').disabled=!['idle','recording','paused','speaking','waiting','thinking','synthesizing'].includes(next);$('cancel').hidden=next==='idle'&&!activeSession;$('clock').hidden=next!=='recording';$('replay').hidden=!lastAnswer||!['idle','paused','speaking','waiting','recording'].includes(next);$('automateTile').setAttribute('aria-pressed',String(activeSession));$('speechTile').disabled=$('mic').disabled;if(message!==undefined)status(message)}
+function phase(next,message){state=next;liveMode();$('channel').textContent=next==='recording'?'Human · Mic on':next==='speaking'?'Voice output':'AI voice assistant';$('orb').dataset.state=next;$('headline').textContent=({idle:'Ready to listen',requesting:'Microphone access',recording:'Listening',thinking:assistantName()+' is thinking',synthesizing:'Preparing your reply',speaking:assistantName()+' is speaking',paused:'Voice ready',waiting:waitingForNetwork?'Offline':'Listening again'})[next]||'Ready';$('mic').textContent=next==='recording'?'Send now':activeSession&&['thinking','synthesizing','speaking'].includes(next)?'Interrupt':activeSession?'Speak now':'Start conversation';$('mic').disabled=!['idle','recording','paused','speaking','waiting','thinking','synthesizing'].includes(next);$('cancel').hidden=next==='idle'&&!activeSession;$('clock').hidden=next!=='recording';$('replay').hidden=!lastAnswer||!['idle','paused','speaking','waiting','recording'].includes(next);$('automateTile').setAttribute('aria-pressed',String(activeSession));$('speechTile').disabled=$('mic').disabled;if(message!==undefined)status(message)}
 let authEpoch=0
 async function refreshHealth(){
  const epoch=authEpoch
@@ -296,7 +506,7 @@ function createSpeechDetector(){
    if(!voiced)peak=0
    floor+=.14*(rms-floor)
   }
-  return {heard,complete:heard&&now-lastVoice>=680}
+  return {heard,complete:heard&&now-lastVoice>=(voiced<1200?540:680)}
  }}
 }
 // VAD_END
@@ -316,7 +526,7 @@ function setupAnalysis(){
 }
 function releaseMic(){clearInterval(timer);timer=null;try{analysisSource?.disconnect();analyser?.disconnect()}catch{}analysisSource=null;analyser=null;samples=null;speechDetector=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
 function clearAudio(){for(const node of voiceNodes){try{node.stop()}catch{}}voiceNodes=[];voiceCompleted=false;const old=audioURL;audioURL='';player.pause();player.removeAttribute('src');player.load();player.hidden=true;if(old)URL.revokeObjectURL(old)}
-function cancelTurn(){generation++;recoveredJob=-1;clearTimeout(nextTurnTimer);nextTurnTimer=null;controller?.abort();controller=null;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch{}}recorder=null;releaseMic();clearAudio()}
+function cancelTurn(){endLive();generation++;recoveredJob=-1;clearTimeout(nextTurnTimer);nextTurnTimer=null;controller?.abort();controller=null;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;try{recorder.stop()}catch{}}recorder=null;releaseMic();clearAudio()}
 function stopAll(message='Conversation stopped. Tap Start conversation to continue.'){releaseCamera();activeSession=false;waitingForNetwork=false;cancelTurn();if(analysisContext){analysisContext.close().catch(()=>{});analysisContext=null}if(voiceContext&&voiceContext!==analysisContext){try{voiceContext.close().catch(()=>{})}catch{}}voiceContext=null;phase('idle',message)}
 $('cancel').onclick=()=>{setPaused(true);resumeOnVisible=false;stopAll()};$('reset').onclick=()=>{notes=[];clearTimer();stopAll('New session started.');forgetReply();conversationHistory=[];lastAnswer='';clearPhoto();setPaused(false);startSession(false)};
 $('assistantSelect').onchange=()=>{
@@ -354,7 +564,7 @@ let firstVoiceMs=null,meter=0;function elapsed(){
 function audioMime(type){const value=type.split(';')[0].toLowerCase();return value==='audio/mp4'?'audio/m4a':value}
 function toBase64(blob){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob)})}
 let waitingForNetwork=false
-function pauseOffline(){releaseCamera();
+function pauseOffline(){releaseCamera();if(currentLive){stopAll('Live disconnected. Reconnect when online.');return}
  if(!activeSession)return
  if(audioURL&&['speaking','paused'].includes(state))return
  cancelTurn();waitingForNetwork=true
@@ -367,26 +577,35 @@ window.addEventListener('online',()=>{
 })
 const quotaNotice='AI services are busy. Waiting to retry…'
 let limitFailures=0
-function pauseQuota(retryVoice=false){
- const retry=retryVoice&&lastAnswer
+function holdForReplay(text,job){
+ if(job!==generation||!signedIn||!text)return
+ rememberReply(text)
+ pendingReply={text,locale:replyLocale,tone:replyTone,resume:activeSession&&!pausedByUser}
+ cloudPause=0;limitFailures=0;resumeOnVisible=false
+ stopAll('Cloud speech unavailable. Reply saved in this tab. Tap Replay later.')
+ $("headline").textContent="Reply saved"
+ $('replay').textContent='Replay response'
+ $('replay').hidden=false
+}
+function pauseQuota(){
  const job=generation
  if(!activeSession||limitFailures>=2){
   cloudPause=0
-  stopAll(retry?'Speech limit reached. Tap Replay later.':'AI limit reached. Tap Start conversation later.')
+  stopAll('AI limit reached. Tap Start conversation later.')
   return
  }
  const delay=limitFailures++===0?15000:45000
  cloudPause=Date.now()+delay
  clearTimeout(nextTurnTimer)
- phase('waiting',retry?'Speech limit reached. Retrying audio in '+delay/1000+' seconds.':'AI limit reached. Listening resumes in '+delay/1000+' seconds. Please repeat your question then.')
+ phase('waiting','AI limit reached. Listening resumes in '+delay/1000+' seconds. Please repeat your question then.')
  nextTurnTimer=setTimeout(()=>{
   if(job!==generation||!activeSession||document.hidden||!signedIn||pausedByUser)return
   cloudPause=0
-  if(retry)speak(retry,job)
-  else startRecording()
+  startRecording()
  },delay)
 }
 function startSession(manual=true){
+ if(pendingReply&&!manual)return
  if(manual)limitFailures=0
  cloudPause=0
  if(!checkPassword())return;
@@ -426,10 +645,135 @@ function restartQuietRecording(){
  previous.stop();
 }
 function finishRecording(){if(state!=='recording'||!recorder||recorder.state==='inactive')return;clearInterval(timer);phase('thinking','Processing your recording…');recorder.stop()}
-$('mic').onclick=()=>state==='recording'?finishRecording():startSession();
+let currentLive=null
+function endLive(){
+ const s=currentLive
+ if(!s)return
+ currentLive=null
+ clearTimeout(s.wait);clearTimeout(s.idle)
+ s.abort.abort()
+ s.node?.port.close();s.node?.disconnect();s.source?.disconnect()
+ s.stopAudio()
+ if(s.ws){s.ws.onclose=s.ws.onerror=s.ws.onmessage=s.ws.onopen=null;try{s.ws.close(1000)}catch{}}
+ $('noteMode').disabled=false
+ $('voiceLabel').textContent=s.oldLabel
+ $('app').removeAttribute('data-live')
+ meter=0
+}
+function showLive(speaking=false){
+ phase(speaking?'speaking':'recording',speaking?'Speak to interrupt · Mic on':'Speak naturally · Mic on')
+ $('liveMode').textContent='Gemini Live · '+(language.value==='en'?'English':language.value==='ta-IN'?'தமிழ்':'தமிழ் / English')
+ $('mic').textContent='Use standard'
+ $('clock').hidden=true;$('replay').hidden=true
+ $('voiceLabel').textContent='Live · Charon'
+}
+function normalVoice(message){
+ if(!currentLive)return
+ const resume=activeSession&&signedIn&&!document.hidden&&!pausedByUser
+ cancelTurn()
+ if(resume){startSession(false);status(message)}else stopAll(message)
+}
+async function beginLive(){
+ if(!signedIn||assistantMode!=='ultron'||document.hidden||currentLive)return
+ $('liveOffer').close()
+ if(pendingReply){status('Replay your saved answer or start a new session first.');return}
+ stopAll();setPaused(false);activeSession=true;openAnalysisContext()
+ const ctx=analysisContext,job=generation
+ const s=currentLive={abort:new AbortController(),next:0,nodes:new Set(),oldLabel:$('voiceLabel').textContent,stopAudio(){
+  for(const node of this.nodes){node.onended=null;try{node.stop()}catch{}}
+  this.nodes.clear();this.next=0;this.completed=false
+ }}
+ const valid=()=>currentLive===s&&job===generation&&activeSession&&!document.hidden
+ const fallback=()=>{if(valid())normalVoice('Gemini Live unavailable. Standard voice is on. Please repeat your question.')}
+ const arm=()=>{clearTimeout(s.idle);s.idle=setTimeout(()=>{if(valid())stopAll('Live paused after inactivity. Tap Gemini Live to reconnect.')},90000)}
+ $('noteMode').disabled=true;$('app').dataset.live='on'
+ phase('requesting','Connecting Gemini Live…')
+ $('mic').disabled=false;$('mic').textContent='Use standard'
+ try{
+  if(!ctx?.audioWorklet||!window.WebSocket)return fallback()
+  await ctx.resume()
+  if(!valid())return
+  if(ctx.state!=='running')return fallback()
+  const acquired=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  if(!valid()){acquired.getTracks().forEach(t=>t.stop());return}
+  stream=acquired
+  s.wait=setTimeout(fallback,10000)
+  const [res]=await Promise.all([fetch('/live-token',{method:'POST',headers:{...auth(),'X-Language':language.value},credentials:'same-origin',signal:s.abort.signal,body:JSON.stringify({assistant:'ultron',emotion:selectedTone()})}),ctx.audioWorklet.addModule('/live-pcm.js')])
+  if(!valid())return
+  if(res.status===401){stopAll('Sign in again.');signedIn=false;authView();return}
+  if(!res.ok)return fallback()
+  const {token,setup}=await res.json()
+  if(!valid())return
+  const ws=s.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(token))
+  ws.binaryType='arraybuffer'
+  ws.onopen=()=>{if(valid())ws.send(JSON.stringify({setup}))}
+  ws.onclose=ws.onerror=fallback
+  function listen(){
+   if(s.node)return
+   clearTimeout(s.wait);arm()
+   s.source=ctx.createMediaStreamSource(acquired)
+   s.node=new AudioWorkletNode(ctx,'ultron-input')
+   s.node.onprocessorerror=fallback
+   s.node.port.onmessage=({data})=>{
+    if(!valid()||ws.readyState!==1)return
+    if(ctx.state!=='running')return fallback()
+    if(ws.bufferedAmount>64000)return fallback()
+    const a=new Int16Array(data)
+    let e=0;for(const x of a)e+=x*x
+    meter=Math.min(1,Math.sqrt(e/a.length)/2600)
+    if(meter>.15)arm()
+    const audio={mimeType:'audio/pcm;rate=16000',data:btoa(String.fromCharCode(...new Uint8Array(data)))}
+    ws.send(JSON.stringify({realtimeInput:{audio}}))
+   }
+   s.source.connect(s.node);s.node.connect(ctx.destination)
+   acquired.getAudioTracks()[0].onended=fallback
+   showLive()
+  }
+  function play(part){
+   const bytes=Uint8Array.from(atob(part.data),c=>c.charCodeAt(0))
+   if(!bytes.length||bytes.length%2)return
+   const samples=new Int16Array(bytes.buffer)
+   const buf=ctx.createBuffer(1,samples.length,24000),out=buf.getChannelData(0)
+   for(let i=0;i<samples.length;i++)out[i]=samples[i]/32768
+   const node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination)
+   s.nodes.add(node);s.completed=false
+   node.onended=()=>{s.nodes.delete(node);if(valid()&&s.completed&&!s.nodes.size)showLive()}
+   s.next=Math.max(s.next,ctx.currentTime+.018)
+   node.start(s.next);s.next+=buf.duration
+   if(state!=='speaking')showLive(true)
+  }
+  ws.onmessage=({data})=>{
+   if(!valid())return
+   try{
+    const msg=JSON.parse(typeof data==='string'?data:new TextDecoder().decode(data))
+    if(msg.error)return fallback()
+    if(msg.setupComplete!=null)listen()
+    const c=msg.serverContent
+    if(!c)return
+    arm()
+    if(c.interrupted){s.stopAudio();showLive();return}
+    for(const part of c.modelTurn?.parts||[])if(part.inlineData?.data&&part.inlineData.mimeType?.startsWith('audio/pcm'))play(part.inlineData)
+    if(c.turnComplete){s.completed=true;if(!s.nodes.size)showLive()}
+   }catch{fallback()}
+  }
+ }catch(e){
+  if(!valid())return
+  if(e.name==='NotAllowedError'){setPaused(true);stopAll('Allow microphone access to start voice.');return}
+  fallback()
+ }
+}
+$('gemLive').onclick=()=>{
+ if(assistantMode!=='ultron'||!signedIn)return
+ stopAll('Voice paused for Gemini Live.')
+ $('liveOffer').showModal()
+}
+$('acceptLive').onclick=beginLive
+$('declineLive').onclick=()=>{$('liveOffer').close();startSession()}
+
+$('mic').onclick=()=>currentLive?normalVoice('Standard voice is on.'):state==='recording'?finishRecording():startSession();
 $('speechTile').onclick=()=>$('mic').onclick();
 $('automateTile').onclick=()=>{if(activeSession){setPaused(true);resumeOnVisible=false;stopAll()}else startSession()};
-$('navigateTile').onclick=()=>$('help').onclick()
+$('navigateTile').onclick=showLauncher
 let cameraStream=null,cameraEpoch=0,cameraSide='environment'
 const preview=$('cameraPreview')
 function releaseCamera(){
@@ -533,19 +877,36 @@ async function unpackTurn(response,job){
   }
  }
 }
-async function request(path,body,job){controller=new AbortController();let r=await fetch(path,{method:'POST',headers:{...auth(),'X-Ultron-Progress':'1','X-Voice-Client':'1','X-Early-Reply':'1','X-Voice':voiceName,'X-Language':path==='/voice'?replyLocale:'auto'},credentials:'same-origin',body:JSON.stringify(body),signal:controller.signal});r=await unpackTurn(r,job);if(job!==generation)throw new DOMException('Cancelled','AbortError');if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401){forgetReply();conversationHistory=[];signedIn=false;authView();$('password').value='';$('setup').textContent=d.error||'Please sign in again.';if(!$('dialog').open)openSettings()}const error=new Error(d.error||'Request failed.');error.quota=d.quota===true||r.status===429;error.backupFailed=d.backupFailed;error.voiceIssue=d.voiceIssue===true;error.recognitionFailed=d.recognitionFailed===true;throw error}return r}
+async function request(path,body,job){controller=new AbortController();let r=await fetch(path,{method:'POST',headers:{...auth(),'X-Ultron-Progress':'1','X-Voice-Client':'1','X-Early-Reply':'1','X-Voice':voiceName,'X-Language':path==='/voice'?replyLocale:language.value},credentials:'same-origin',body:JSON.stringify(body),signal:controller.signal});r=await unpackTurn(r,job);if(job!==generation)throw new DOMException('Cancelled','AbortError');if(!r.ok){const d=await r.json().catch(()=>({}));if(r.status===401){forgetReply();conversationHistory=[];signedIn=false;authView();$('password').value='';$('setup').textContent=d.error||'Please sign in again.';if(!$('dialog').open)openSettings()}const error=new Error(d.error||'Request failed.');error.quota=d.quota===true||r.status===429;error.backupFailed=d.backupFailed;error.voiceIssue=d.voiceIssue===true;error.recognitionFailed=d.recognitionFailed===true;throw error}return r}
+function phoneAction(words){
+ const q=words.toLowerCase().trim().replace(/^(?:hey )?(?:ultr[oa]n|jarvis|அல்ட்ரான்|ஜார்விஸ்)[, ]+/i,'').replace(/^please /,'').replace(/[.!?]+$/,'').trim()
+ const commands=[
+ ['torch-on','Turn flashlight on',/^(?:(?:turn |switch )?on (?:the )?(?:torch|flashlight)|(?:turn |switch )?(?:the )?(?:torch|flashlight) on|டார்ச் ஆன்(?: பண்ணு)?|விளக்கை ஏற்று)$/],
+ ['torch-off','Turn flashlight off',/^(?:(?:turn |switch )?off (?:the )?(?:torch|flashlight)|(?:turn |switch )?(?:the )?(?:torch|flashlight) off|டார்ச் ஆஃப்(?: பண்ணு)?|விளக்கை அணை)$/],
+ ['volume-up','Raise media volume',/^(?:volume up|(?:increase|raise|turn up) (?:the )?(?:media )?volume|சத்தத்தை கூட்டு|ஒலியை அதிகரி)$/],
+ ['volume-down','Lower media volume',/^(?:volume down|(?:decrease|lower|turn down|reduce) (?:the )?(?:media )?volume|சத்தத்தை குறை|ஒலியை குறை)$/],
+ ['wifi','Open Wi-Fi settings',/^(?:open )?wi[ -]?fi settings$/],
+ ['bluetooth','Open Bluetooth settings',/^(?:open )?bluetooth settings$/],
+ ['settings','Open Android settings',/^open (?:device|phone|android|system) settings$/],
+ ['home','Go to home screen',/^(?:go home|home screen|go to home screen)$/],
+ ['apps','Choose an installed app',/^(?:list apps|show apps|open app drawer|show installed apps|open installed apps)$/]
+ ]
+ for(const [cmd,label,pattern] of commands)if(pattern.test(q))return {kind:'device',cmd,label}
+ return null
+}
+
 function appAlias(raw){
  const name=raw.toLowerCase().trim()
- const names={'யூடியூப்':'youtube','யூடியூபை':'youtube','வாட்ஸ்அப்':'whatsapp','கேமரா':'camera','யூடியூப் ஆப்':'youtube','यूट्यूब':'youtube','कैमरा':'camera','व्हाट्सएप':'whatsapp','يوتيوب':'youtube','واتساب':'whatsapp','cámara':'camera','caméra':'camera'}
+ const names={'இன்ஸ்டாகிராம்':'instagram','டெலிகிராம்':'telegram','கூகுள் மேப்ஸ்':'maps','யூடியூப்':'youtube','யூடியூபை':'youtube','வாட்ஸ்அப்':'whatsapp','கேமரா':'camera','யூடியூப் ஆப்':'youtube','यूट्यूब':'youtube','कैमरा':'camera','व्हाट्सएप':'whatsapp','يوتيوب':'youtube','واتساب':'whatsapp','cámara':'camera','caméra':'camera'}
  return Object.hasOwn(names,name)?names[name]:name
 }
 function appName(input){
- const q=input.trim().replace(/^(?:hey )?ultr[oa]n[, ]+/i,'').replace(/^please /i,'').replace(/[.!?।]+$/,'').trim()
+ const q=input.trim().replace(/^(?:hey )?(?:ultr[oa]n|jarvis|அல்ட்ரான்|ஜார்விஸ்)[, ]+/i,'').replace(/^please /i,'').replace(/[.!?।]+$/,'').trim()
  const name=q.match(/^(?:open|launch|start|abre|abrir|ouvre|öffne|apri|buka|افتح|открой|打开)\s+(.+)$/i)?.[1]||q.match(/^(.+?)\s*(?:திறக்கவும்|திறந்து விடு|திற|ஓபன் பண்ணு|खोलो|खोलें|खोल दो|ತೆರೆ|తెరువు|തുറക്കൂ|を開いて|열어 줘)$/)?.[1]
  return name?appAlias(name):''
 }
 function voiceCommand(words){
- const q=words.trim().replace(/^(?:hey )?ultr[oa]n[, ]+/i,'').replace(/^please /i,'').replace(/[.!?]+$/,'').trim()
+ const q=words.trim().replace(/^(?:hey )?(?:ultr[oa]n|jarvis|அல்ட்ரான்|ஜார்விஸ்)[, ]+/i,'').replace(/^please /i,'').replace(/[.!?]+$/,'').trim()
  const clock=q.toLowerCase()
  const note=q.match(/^(.+?) (?:என்று )?நினைவில் (?:வை|வைத்துக்கொள்|வைத்துக்கொள்ளுங்கள்)$/)
  if(note)return {kind:'remember',fact:note[1].slice(0,240)}
@@ -564,9 +925,9 @@ function voiceCommand(words){
  if(/^(what time is it|what is the time|tell me the time|what is the date|what's the date|today's date|என்ன நேரம்|இப்போது மணி என்ன|இப்போ மணி என்ன|இப்போது நேரம் என்ன|மணி என்ன|இன்று என்ன தேதி|समय क्या है|कितने बजे हैं|आज की तारीख क्या है)$/.test(clock)){
   return {kind:/date|தேதி|तारीख/.test(clock)?'date':'clock',locale:/[஀-௿]/.test(clock)?'ta-IN':/[ऀ-ॿ]/.test(clock)?'hi-IN':null}
  }
- const aliases={'கேமராவை திற':'open camera','கேமராவை மூடு':'stop camera','அமைப்புகளை திற':'open settings','நிறுத்து':'stop listening','கீழே செல்லவும்':'scroll down','மேலே செல்லவும்':'scroll up','रुक जाओ':'stop listening','नीचे स्क्रॉल करो':'scroll down','arrête':'stop listening','deja de escuchar':'stop listening'}
+ const aliases={'fullscreen':'full screen','enter fullscreen':'full screen','exit fullscreen':'exit full screen','முழுத் திரை':'full screen','முழு திரை':'full screen','முழுத் திரையிலிருந்து வெளியேறு':'exit full screen','கேமராவை திற':'open camera','கேமராவை மூடு':'stop camera','அமைப்புகளை திற':'open settings','நிறுத்து':'stop listening','கீழே செல்லவும்':'scroll down','மேலே செல்லவும்':'scroll up','रुक जाओ':'stop listening','नीचे स्क्रॉल करो':'scroll down','arrête':'stop listening','deja de escuchar':'stop listening'}
  const n=appName(q)
- const key=Object.hasOwn(aliases,q)?aliases[q]:n?'open '+n:q.toLowerCase()
+ const key=Object.hasOwn(aliases,clock)?aliases[clock]:n?'open '+n:q.toLowerCase()
  if(['scroll up','scroll down','scroll to top','scroll to bottom','stop listening','stop camera','close camera','open camera','go back','go forward','reload page','full screen','exit full screen','share page','open settings','show commands'].includes(key))return {kind:key}
  const apps={'open spotify':'https://open.spotify.com/','open instagram':'https://www.instagram.com/','open facebook':'https://www.facebook.com/','open telegram':'https://web.telegram.org/','open youtube music':'https://music.youtube.com/','open netflix':'https://www.netflix.com/','open amazon':'https://www.amazon.in/','open flipkart':'https://www.flipkart.com/','open github':'https://github.com/','open play store':'https://play.google.com/store/apps','open chatgpt':'https://chatgpt.com/','open reddit':'https://www.reddit.com/','open linkedin':'https://www.linkedin.com/','open x':'https://x.com/','open youtube':'https://www.youtube.com/','open maps':'https://maps.google.com/','open google maps':'https://maps.google.com/','open google':'https://www.google.com/','open whatsapp':'https://web.whatsapp.com/','open wikipedia':'https://en.wikipedia.org/'}
  if(Object.hasOwn(apps,key))return {kind:'link',url:apps[key],label:q}
@@ -586,7 +947,7 @@ function tick(){
  if(left>0){$('countdown').textContent='Timer · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');alarm=setTimeout(tick,1000);return}
  clearTimer()
  if(!signedIn)return
- if(document.hidden||!['recording','idle','waiting'].includes(state)){$('countdown').textContent='Timer complete';return}
+ if(currentLive||pendingReply||document.hidden||!['recording','idle','waiting'].includes(state)){$('countdown').textContent='Timer complete';return}
  const resume=activeSession
  stopAll();activeSession=resume;rememberReply(replyLocale==='ta-IN'?'நேரம் முடிந்தது.':assistantMode==='jarvis'?'Your timer is up.':'Timer complete.');speak(lastAnswer,generation)
 }
@@ -609,6 +970,9 @@ function handleCommand(action){
  }
 
  const kind=action.kind
+ if(kind==='unavailable'||(kind==='device'&&!companion)){
+  stopAll(kind==='device'?'Phone controls need the Android companion.':'Unknown app. Use Apps or add an HTTPS shortcut in Settings.');return
+ }
  if(kind==='clock'||kind==='date'){
   lastAnswer=replyLocale==='ta-IN'?(kind==='date'?'இன்று ':'இப்போது நேரம் ')+new Intl.DateTimeFormat('ta-IN',{timeZone:kolkataZone,...(kind==='date'?{dateStyle:'full'}:{timeStyle:'short'})}).format(Date.now()):spokenTime(kind,Date.now())
   speak(lastAnswer,generation);return
@@ -628,14 +992,12 @@ function handleCommand(action){
  $('confirmAction').onclick=async()=>{
   $('actionDialog').close()
   try{
-   if(kind==='link'){
-    if(/^https:\/\//.test(action.url))window.open(action.url,'_blank','noopener,noreferrer')
-    else if(/^(tel|sms):\+?\d{3,15}$/.test(action.url))location.href=action.url
-   }else if(kind==='go back')history.back()
+   if(kind==='link'||kind==='device')dispatchAction(action)
+   else if(kind==='go back')history.back()
    else if(kind==='go forward')history.forward()
    else if(kind==='reload page')location.reload()
-   else if(kind==='full screen')await document.documentElement.requestFullscreen()
-   else if(kind==='exit full screen')await document.exitFullscreen()
+   else if(kind==='full screen')await toggleScreen(true)
+   else if(kind==='exit full screen')await toggleScreen(false)
    else if(kind==='share page')await navigator.share({title:'Ultron',url:location.origin})
    status('Tap Start conversation to resume.')
   }catch{status('Action unavailable or cancelled. Tap Start conversation to resume.')}
@@ -691,7 +1053,7 @@ async function ask(blob,job){
  try{response=await pendingTurn}finally{clearTimeout(turnLimit)}
  const meta=response.headers.get('X-Ultron-Turn');
  const d=meta?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(meta),c=>c.charCodeAt(0)))):await response.json();if(job!==generation)return;
- if(!d.replay)replyTone=d.emotion||selectedTone();listenFailures=0;replyLocale=d.locale||'auto';
+ if(!d.replay){replyTone=d.emotion||selectedTone();replyLocale=d.locale||language.value}listenFailures=0;liveMode();
  if(d.sessionRecall)d.answer=notes.length?notes.join('. ').slice(0,1170):replyLocale==='ta-IN'?'குறிப்புகள் இல்லை.':'I have no notes in this session.'
  if(d.backup)$('backupStatus').textContent='IDrive e2 · '+d.backup
  if(d.memory)$('memoryStatus').textContent='Supabase memory · '+d.memory
@@ -703,9 +1065,9 @@ async function ask(blob,job){
  }
  if(d.command){const action=localAction(d.transcript);if(action){handleCommand(action);return}throw Error('Please repeat the command.')}
  if(d.transcript&&d.keepContext===true)conversationHistory=[...conversationHistory,d.transcript,d.answer].slice(-10);rememberReply(d.answer);
- if(meta){phase('synthesizing','Starting audio…');clearAudio();try{await playResponse(response,job);return}catch(e){if(job!==generation)return;if(/quota/i.test(e.message))return cloudFailed(lastAnswer,job,e.message);await recoverVoice(lastAnswer,job);return}}
- if(d.quota)return pauseQuota(true)
- if(d.backupError){audioFailure(lastAnswer,job,d.backupError);return}
+ if(meta){phase('synthesizing','Starting audio…');clearAudio();try{await playResponse(response,job);return}catch(e){if(job!==generation)return;if(/quota/i.test(e.message))return holdForReplay(lastAnswer,job);await recoverVoice(lastAnswer,job);return}}
+ if(d.quota)return holdForReplay(lastAnswer,job)
+ if(d.backupError){holdForReplay(lastAnswer,job);return}
  if(d.voiceFailed){await recoverVoice(lastAnswer,job);return}
  await speak(lastAnswer,job);
  }catch(e){
@@ -723,19 +1085,19 @@ function makeWav(chunks,size,rate=24000){
  const output=new Uint8Array(44+size),v=new DataView(output.buffer);const text=(offset,s)=>{for(let i=0;i<s.length;i++)output[offset+i]=s.charCodeAt(i)}
  text(0,'RIFF');v.setUint32(4,36+size,true);text(8,'WAVE');text(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);text(36,'data');v.setUint32(40,size,true);let offset=44;for(const chunk of chunks){output.set(chunk,offset);offset+=chunk.length}return new Blob([output],{type:'audio/wav'})
 }
-function speechEnded(){limitFailures=0;cloudPause=0;if(activeSession){phase('waiting','Ready for your next question…');const job=generation;nextTurnTimer=setTimeout(()=>{if(activeSession&&job===generation&&!document.hidden)startRecording()},150)}else phase('idle','Tap Start conversation to ask a question.')}
+function speechEnded(){pendingReply=null;limitFailures=0;cloudPause=0;if(activeSession){phase('waiting','Ready for your next question…');const job=generation;nextTurnTimer=setTimeout(()=>{if(activeSession&&job===generation&&!document.hidden)startRecording()},150)}else phase('idle','Tap Start conversation to ask a question.')}
 function voiceAudioContext(){if(analysisContext?.state==='running')return analysisContext;if(voiceContext?.state==='running')return voiceContext;return null}
 function unlockVoice(){if(analysisContext?.state==='running')return;if(voiceContext){voiceContext.resume().catch(()=>{});return}try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){voiceContext=new AC();voiceContext.resume().catch(()=>{})}}catch{}}
 let recoveredJob=-1,playingVoice=''
 async function recoverVoice(text,job){
  if(job!==generation)return
- if(recoveredJob===job){cloudFailed(text,job);return}
+ if(recoveredJob===job){holdForReplay(text,job);return}
  recoveredJob=job
  clearAudio();phase('synthesizing','Retrying speech…')
  try{
   const r=await request('/voice',{assistant:assistantMode,emotion:replyTone,text:text.slice(0,4500),voice:voiceName,stream:false},job)
   await playResponse(r,job,true)
- }catch(e){if(job===generation){if(signedIn)cloudFailed(text,job,e.voiceIssue?e.message:'');else stopAll('Sign in again.')}}
+ }catch(e){if(job===generation){if(signedIn)holdForReplay(text,job);else stopAll('Sign in again.')}}
 }
 // Emphasize the lower register without changing speed or timing.
 async function deepenOrion(blob){
@@ -829,27 +1191,15 @@ async function playResponse(r,job,buffered=false){
  if(blob.size&&lastAnswer)savedAudio={text:lastAnswer,voice:playingVoice,blob}
  audioURL=URL.createObjectURL(blob);player.src=audioURL;player.hidden=false;phase('paused','Voice ready.');playAudio(job);
 }
-function cloudFailed(text,job,reason=''){
- if(job!==generation)return
- if(/quota|limit reached/i.test(reason)){rememberReply(text);return pauseQuota(true)}
- audioFailure(text,job,reason)
-}
-function audioFailure(text,job,reason=''){
- if(job!==generation)return
- clearAudio();rememberReply(text);$('replay').textContent='Retry voice'
- if(!activeSession){phase('idle',reason||'Audio could not play. Tap Replay to try again.');return}
- phase('waiting',reason||'Audio could not play. Tap Replay to retry.')
- nextTurnTimer=setTimeout(()=>{if(job===generation&&activeSession&&!document.hidden)startRecording()},350)
-}
 async function speak(text,job){
  if(job!==generation)return;
  rememberReply(text)
  if(Date.now()<cloudPause)return status(quotaNotice)
- if(!voiceReady||navigator.onLine===false)return audioFailure(text,job,'Voice is unavailable. Tap Replay to retry.')
+ if(!voiceReady||navigator.onLine===false)return holdForReplay(text,job)
  try{phase('synthesizing','Preparing audio…');clearAudio();const stream=!!voiceAudioContext();const pending=request('/voice',{assistant:assistantMode,emotion:replyTone,text:text.slice(0,4500),voice:voiceName,stream,fast:true},job);
  const current=controller;const limit=setTimeout(()=>{if(job===generation&&state==='synthesizing')current.abort()},25000);
  try{await playResponse(await pending,job)}finally{clearTimeout(limit)}
- }catch(e){if(job!==generation)return;if(e.quota)return pauseQuota(true);if(e.backupFailed)return audioFailure(text,job,e.message);if(e.voiceIssue&&/quota/i.test(e.message))return cloudFailed(text,job,e.message);if(signedIn&&['synthesizing','speaking'].includes(state)){await recoverVoice(text,job);return}stopAll(e.message||'Voice playback failed.')}
+ }catch(e){if(job!==generation)return;if(e.quota)return holdForReplay(text,job);if(e.backupFailed)return holdForReplay(text,job);if(e.voiceIssue&&/quota/i.test(e.message))return holdForReplay(text,job);if(signedIn&&['synthesizing','speaking'].includes(state)){await recoverVoice(text,job);return}stopAll(e.message||'Voice playback failed.')}
 }
 player.onplaying=()=>{if(audioURL)phase('speaking','Speaking with '+playingVoice+'.')};
 player.onpause=()=>{if(audioURL&&!player.ended&&state==='speaking')phase('paused','Voice paused. Resume to continue.')};
@@ -857,7 +1207,8 @@ player.onended=()=>{if(audioURL)speechEnded()};
 player.onerror=()=>{if(audioURL&&lastAnswer&&['speaking','paused'].includes(state)&&!voiceNodes.length){savedAudio=null;recoverVoice(lastAnswer,generation)}};
 $('replay').onclick=()=>{
  if(!lastAnswer||!checkPassword())return
- const resume=activeSession
+ const resume=activeSession||!!(pendingReply?.resume&&!pausedByUser&&!document.hidden)
+ if(pendingReply){replyLocale=pendingReply.locale;replyTone=pendingReply.tone}
  cloudPause=0;limitFailures=0
  cancelTurn();activeSession=resume;unlockVoice()
  if(savedAudio?.text===lastAnswer&&[voiceName,'Charon'].includes(savedAudio.voice)){
@@ -867,12 +1218,12 @@ $('replay').onclick=()=>{
  }
  speak(lastAnswer,generation)
 }
-$('testVoice').onclick=()=>{if(!checkPassword())return;$('dialog').close();stopAll();unlockVoice();replyTone=selectedTone();replyLocale=replyLocale==='ta-IN'?'ta-IN':'en';lastAnswer=replyLocale==='ta-IN'?(assistantMode==='jarvis'?'வணக்கம், நான் ஜார்விஸ். என்ன உதவி வேண்டும்?':'வணக்கம், நான் அல்ட்ரான். உங்கள் கேள்வியைக் கேளுங்கள்.'):assistantMode==='jarvis'?'Hi, I’m Jarvis. What would you like to plan today?':'Ultron online. I’m ready for your next request.';speak(lastAnswer,generation)};
+$('testVoice').onclick=()=>{if(!checkPassword())return;$('dialog').close();stopAll();unlockVoice();replyTone=selectedTone();replyLocale=language.value==='auto'?(replyLocale==='ta-IN'?'ta-IN':'en'):language.value;lastAnswer=replyLocale==='ta-IN'?(assistantMode==='jarvis'?'வணக்கம், நான் ஜார்விஸ். என்ன உதவி வேண்டும்?':'வணக்கம், நான் அல்ட்ரான். உங்கள் கேள்வியைக் கேளுங்கள்.'):assistantMode==='jarvis'?'Hi, I’m Jarvis. What would you like to plan today?':'Ultron online. I’m ready for your next request.';speak(lastAnswer,generation)};
 window.addEventListener('pagehide',()=>{stopAll();clearPhoto()});
 document.addEventListener('pointerdown',()=>{if(voiceContext?.state==='suspended')voiceContext.resume().catch(()=>{});if(activeSession&&analysisContext?.state==='suspended')analysisContext.resume().then(()=>{if(state==='recording'&&analysisContext?.state==='running')status('Microphone on. Ask '+assistantName()+' a question.')}).catch(()=>{})});
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)releaseCamera();
- if(document.hidden&&activeSession){resumeOnVisible=!pausedByUser;stopAll('Microphone off while the page is in the background.')}
+ if(document.hidden&&activeSession){resumeOnVisible=!currentLive&&!pausedByUser;stopAll('Microphone off while the page is in the background.')}
  else if(!document.hidden&&signedIn&&!pausedByUser&&resumeOnVisible&&!$('dialog').open&&!$('visionDialog').open){resumeOnVisible=false;startSession(false)}
 });
 $('password').onkeydown=e=>{if(e.key==='Enter')signInAndListen()};
@@ -881,10 +1232,98 @@ try{if(localStorage.ultronAssistant==='jarvis')preferredAssistant='jarvis'}catch
 setAssistant(preferredAssistant)
 phase('idle');authView();
 refreshHealth();
+const hudMotion=$('hudMotion')
+try{if(localStorage.hudMotion==='off')hudMotion.value='off'}catch{}
 if(typeof requestAnimationFrame==='function'&&$('rings').getContext){
  const canvas=$('rings'),ctx=canvas.getContext('2d'),hero=$('orb'),motion=matchMedia('(prefers-reduced-motion: reduce)')
  const bars=[...document.querySelectorAll('.wave i')]
+ const space=$('space'),sky=space.getContext('2d')
+ function atmosphere(time,amp,color){
+  const w=space.clientWidth,h=space.clientHeight,cx=hero.offsetLeft+hero.offsetWidth/2,cy=hero.offsetTop+hero.offsetHeight*.56
+  if(!w||!h||!sky)return
+  if(space.width!==w||space.height!==h){space.width=w;space.height=h}
+  const fog=a=>'rgba('+color+','+a+')'
+  const r=hero.offsetWidth*.5
+  sky.fillStyle='#03060c';sky.fillRect(0,0,w,h)
+  sky.save();sky.translate(cx,cy)
+  const halo=sky.createRadialGradient(0,0,0,0,0,r*1.95)
+  halo.addColorStop(0,fog(.38));halo.addColorStop(.47,fog(.12));halo.addColorStop(1,fog(0))
+  sky.fillStyle=halo;sky.fillRect(-cx,-cy,w,h)
+  sky.globalCompositeOperation='lighter'
+  for(let i=0;i<370;i++){
+   const z=.12+((i*.618034+100-time*.036)%1),k=(i*1.23+time*.012)
+   const x=Math.cos(k)*(i%113+17)*w*.0019/z,y=Math.sin(k)*(i%79+23)*h*.0023/z
+   if(x<-cx||x>w-cx||y<-cy||y>h-cy)continue
+   sky.fillStyle=i%4?fog(.18+.5*(1-z)):'#c7e2ff88';sky.fillRect(x,y,.55/z,.55/z)
+  }
+  sky.save();sky.scale(1,Math.max(.034,31/w))
+  const flare=sky.createRadialGradient(0,0,0,0,0,w*.7)
+  flare.addColorStop(0,fog(.12));flare.addColorStop(.27,fog(.48+amp*.26));flare.addColorStop(1,fog(0))
+  sky.fillStyle=flare;sky.fillRect(-cx,-w,w,w*2)
+  sky.restore()
+  for(let j=0;j<19;j++){
+   sky.strokeStyle=fog(j===9?.92:.12);sky.lineWidth=j===9?1.5:.7;sky.beginPath()
+   for(let x=-cx;x<=w-cx;x+=5){
+    const f=x/r,envelope=Math.exp(-Math.pow((Math.abs(f)-1.34)*1.8,2))
+    const y=(j-9)*.8+envelope*(14+amp*54)*Math.sin(f*6-time*2+j*.18)*Math.cos(f*2+time+j*.13)
+    sky.lineTo(x,y)
+   }sky.stroke()
+  }
+  sky.translate(0,r*.69)
+  for(let i=0;i<5;i++){
+   sky.beginPath();sky.ellipse(0,0,r*(.82+i*.083),r*(.095+.017*i),0,0,Math.PI*2)
+   sky.setLineDash(i%2?[10,6]:[]);sky.lineDashOffset=time*24;sky.lineWidth=i===2?2:1;sky.strokeStyle=fog(i===2?.7:.26);sky.stroke()
+  }
+  sky.restore()
+ }
+ function renderCore(t,amp,color,tilt){
+  const {sin,cos,PI}=Math,turn=t*.42+tilt, pitch=.45+.23*sin(t*.63),cp=cos(pitch),sp=sin(pitch)
+  const rgb=a=>'rgba('+color+','+a+')'
+  ctx.save();ctx.translate(300,282);ctx.globalCompositeOperation='lighter'
+  function halo(r,gain){
+   const g=ctx.createRadialGradient(0,0,0,0,0,r)
+   g.addColorStop(0,'rgba(204,243,255,'+gain+')');g.addColorStop(.18,rgb(gain*.85));g.addColorStop(.55,rgb(gain*.24));g.addColorStop(1,rgb(0))
+   ctx.fillStyle=g;ctx.fillRect(-r,-r,r*2,r*2)
+  }
+  halo(228,.65);halo(76+amp*45,.96)
+  ctx.lineWidth=.85
+  const rows=19,cols=36,mesh=[]
+  for(let j=0;j<=rows;j++){
+   const v=PI*(j/rows-.5),row=[]
+   for(let i=0;i<cols;i++){
+    const a=turn+PI*2*(i+(j%2)*.5)/cols,r=145+6*sin(a*5+t*2)*cos(v*6)+amp*19*cos(v*4-t*3)
+    const x=r*cos(a)*cos(v),y=r*sin(v),z=r*sin(a)*cos(v),depth=z*cp+y*sp,k=730/(730-depth)
+    row.push([x*k,(y*cp-z*sp)*k,depth])
+   }
+   mesh.push(row)
+  }
+  for(let j=1;j<=rows;j++)for(let i=0;i<cols;i++){
+   const p=mesh[j][i],q=mesh[j][(i+1)%cols],b=mesh[j-1][i],d=mesh[j-1][(i+(j%2?1:-1)+cols)%cols]
+   const light=p[2]<0?.075:.29+.41*(1-p[2]/180)
+   ctx.strokeStyle=rgb(light);ctx.beginPath();ctx.moveTo(...q.slice(0,2));ctx.lineTo(p[0],p[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(p[0],p[1]);ctx.lineTo(d[0],d[1]);ctx.stroke()
+   if(p[2]>0&&j<rows){const w=(i+j*2)%7===0?3.4:1.45;ctx.fillStyle='rgba(177,234,255,.85)';ctx.fillRect(p[0]-w/2,p[1]-w/2,w,w)}
+  }
+  for(let j=0;j<3;j++){
+   ctx.save();ctx.rotate(j*PI/3+.24*sin(turn+j))
+   for(let i=0;i<3;i++){
+    const a=t*(j%2?-.8:.7)+i*PI*2/3,rx=204+j*7,ry=54+j*9
+    ctx.strokeStyle=rgb(i===j?.9:.38);ctx.lineWidth=i===j?2:1
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,a-1.93,a);ctx.stroke()
+    if(i===j){ctx.beginPath();ctx.arc(rx*cos(a),ry*sin(a),3.6,0,PI*2);ctx.fillStyle='white';ctx.fill()}
+   }
+   ctx.restore()
+  }
+  ctx.restore()
+ }
+
+ function syncMotion(){
+  $('app').dataset.still=motion.matches||hudMotion.value==='off'?'yes':'no'
+  stage=''
+ }
+ hudMotion.onchange=()=>{try{localStorage.hudMotion=hudMotion.value}catch{}syncMotion()}
+ motion.addEventListener?.('change',syncMotion)
  let t=0,last=0,stage='',lastSecond=-1,tilt=0,target=0
+ syncMotion()
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();target=(e.clientX-r.left)/r.width-.5})
  hero.addEventListener('pointerleave',()=>target=0)
  function draw(now){
@@ -892,22 +1331,32 @@ if(typeof requestAnimationFrame==='function'&&$('rings').getContext){
   if(document.hidden||now-last<33)return
   const sec=Math.floor(Date.now()/1000)
   if(sec!==lastSecond){$('localTime').textContent=kolkataTime(Date.now());lastSecond=sec}
-  const n=Math.round(hero.clientWidth*Math.min(2,devicePixelRatio||1))
-  if(!n||motion.matches&&stage===state+assistantMode&&canvas.width===n)return
+  const n=Math.round(hero.clientWidth*Math.min(1.6,devicePixelRatio||1))
+  const still=$('app').dataset.still==='yes'
+  if(!n||still&&stage===state+assistantMode&&canvas.width===n&&space.width===space.clientWidth&&space.height===space.clientHeight)return
   if(canvas.width!==n)canvas.width=canvas.height=n
   const dt=Math.min(.06,(now-last)/1000);last=now
   const speaking=state==='speaking',listening=state==='recording',busy=['thinking','synthesizing','requesting'].includes(state)
   if(stage!==state+assistantMode){stage=state+assistantMode;$('phaseMark').textContent=({recording:'MIC',speaking:'OUT',thinking:'CPU',synthesizing:'SYN',requesting:'MIC'})[state]||'HUD'}
-  if(!motion.matches){t+=dt*(busy?2.6:speaking?1.4:.55);tilt+=(target-tilt)*.07}
-  const amp=motion.matches?0:listening?meter:speaking?.48+.22*Math.sin(player.currentTime*12):busy?.28:.025
+  if(!still){t+=dt*(busy?2.6:speaking?1.4:.55);tilt+=(target-tilt)*.07}
+  const amp=still?0:listening?meter:speaking?.48+.22*Math.sin(player.currentTime*12):busy?.28:.025
   const color=getComputedStyle(hero).getPropertyValue('--neon').trim()
   ctx.setTransform(n/600,0,0,n/600,0,0);ctx.clearRect(0,0,600,600)
+  if(still){t=0;tilt=0}
+  atmosphere(t,amp,color)
+  hero.style.setProperty('--yaw',(tilt*26+Math.sin(t)*6)+'deg')
+  hero.style.setProperty('--pitch',(Math.cos(t*.64)*8)+'deg')
+  if(speaking&&assistantMode==='ultron'){
+   const radius=({happy:212,angry:237,love:201,caring:194})[replyTone]||210
+   ctx.beginPath();ctx.arc(300,300,radius+amp*20,0,Math.PI*2);ctx.strokeStyle='rgba('+color+',.48)';ctx.lineWidth=1+amp*3;ctx.stroke()
+  }
+  if(assistantMode==='jarvis')renderCore(t,amp,color,tilt)
   // Perspective project segmented circles around the portrait's vertical axis.
-  for(let j=0;j<3;j++){
+  for(let j=0;j<(assistantMode==="jarvis"?1:3);j++){
    const radius=219+j*22+amp*8,pitch=.22+.07*Math.sin(.85*t+j),roll=.15*Math.sin(t*.48+j*2)+tilt*.21
    function project(a,r){
     const x=Math.cos(a)*r,z=Math.sin(a)*r,y=z*Math.sin(pitch),p=770/(770-z*Math.cos(pitch))
-    return [300+p*(x*Math.cos(roll)-y*Math.sin(roll)),435+j*13+p*(x*Math.sin(roll)+y*Math.cos(roll))]
+    return [300+p*(x*Math.cos(roll)-y*Math.sin(roll)),(assistantMode==="jarvis"?473:435)+j*13+p*(x*Math.sin(roll)+y*Math.cos(roll))]
    }
    for(let i=0;i<132;i++){
     const a=i*Math.PI/66+t*(j%2?-.52:.32),back=Math.sin(a)<0

@@ -10,7 +10,7 @@ globalThis.fetch=async(url,opt)=>{
 const origin='https://unit.invalid',audio='YXVkaW8gc2FtcGxlIGRhdGE='
 async function send(assistant='ultron',photo='',path='/voice-chat',auth='Bearer sample',nvConsent=true){
  calls=[]
- const r=await app.fetch(new Request(origin+path,{method:'POST',headers:{origin,authorization:auth,'Content-Type':'application/json'},body:JSON.stringify({assistant,nvConsent,history:['hidden note','hidden reply'],photo,audio,mime:'audio/wav'})}),env)
+ const r=await app.fetch(new Request(origin+path,{method:'POST',headers:{origin,'X-Language':'en',authorization:auth,'Content-Type':'application/json'},body:JSON.stringify({assistant,nvConsent,history:['hidden note','hidden reply'],photo,audio,mime:'audio/wav'})}),env)
  return r.json()
 }
 for(const [q,img,model] of [['Hello','','nemotron-3-nano'],['Read the sign',audio,'nemotron-3.5-super'],['Qubit calibration',audio,'ising-calibration'],['Translate French to English bonjour','','riva-translate'],['Translate Tamil to English vanakkam','','nemotron-3-nano']]){
