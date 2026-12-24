@@ -1,6 +1,6 @@
-![Ultron and Jarvis v3.8.2 with a red and cyan voice waveform](assets/voice.svg)
+![Ultron and Jarvis v3.9.0 with a red and cyan voice waveform](assets/voice.svg)
 
-# Ultron and Jarvis v3.8.2
+# Ultron and Jarvis v3.9.0
 
 Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
 
@@ -10,7 +10,7 @@ Talk to either assistant from your browser. Switch between **Ultron** and **Jarv
 
 Choose **Automatic**, **Tamil**, or **English** in Settings. Standard voice supports search, saved notes, camera questions and confirmed device commands. Ask for “Full details” after a search summary. If speech is unavailable, keep this tab open and use Replay. Ultron uses recent response times to choose among suitable models.
 
-For a separate conversation, select **Ultron → Gemini Live → Start Live**. The Worker issues a single-use token. Your microphone streams directly to Google until you stop or disconnect, including while Ultron speaks. Gemini quota and project billing apply. Live has no search, saved notes, camera, replay or device commands. If the connection fails, repeat the question in standard voice.
+For a separate conversation, choose Ultron in Settings, then tap **Ultron → Start Live**. The Worker issues a single-use token. Your microphone streams directly to Google until you stop or disconnect, including while Ultron speaks. Gemini quota and project billing apply. Live has no search, saved notes, camera, replay or device commands. If the connection fails, repeat the question in standard voice.
 
 See the [Android companion](companion/README.md) for installation and app shortcuts.
 

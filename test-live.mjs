@@ -23,7 +23,7 @@ assert.ok(!JSON.stringify(v).includes('privatetestkey')&&!v.setup.tools)
 code=429;assert.equal((await call()).status,429);assert.equal(count,2)
 code=403;assert.equal((await call()).status,503);assert.equal(count,4)
 console.log('Session auth, token constraints, quota and spare key checks passed')
-assert.equal(body.bidiGenerateContentSetup.realtimeInputConfig.automaticActivityDetection.silenceDurationMs,340)
+assert.equal(body.bidiGenerateContentSetup.realtimeInputConfig.automaticActivityDetection.silenceDurationMs,300)
 let attempts=0
 global.fetch=async(url,opts)=>{
  attempts++
