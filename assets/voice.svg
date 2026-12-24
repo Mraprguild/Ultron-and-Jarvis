@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270">
-<title>Ultron and Jarvis • Voice assistants • v3.9.1</title>
+<title>Ultron and Jarvis • Voice assistants • v3.9.2</title>
 <defs><linearGradient id="bg"><stop stop-color="#310e1d"/><stop offset=".48" stop-color="#090d19"/><stop offset="1" stop-color="#062836"/></linearGradient>
 <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#ffffff" opacity=".13"/></pattern></defs>
 <style>@keyframes talk{0%,100%{transform:scaleY(.48)}50%{transform:scaleY(1)}}@media (prefers-reduced-motion:no-preference){.bar{animation:talk 1.6s ease-in-out infinite}}</style>
 <rect width="1000" height="270" rx="20" fill="url(#bg)"/><rect width="1000" height="270" rx="20" fill="url(#dots)"/>
-<g font-family="monospace" font-size="16" letter-spacing="3" fill="#c2cfdf"><text x="48" y="50">MRAPRGUILD</text><text x="952" y="50" text-anchor="end">V3.9.1</text></g>
+<g font-family="monospace" font-size="16" letter-spacing="3" fill="#c2cfdf"><text x="48" y="50">MRAPRGUILD</text><text x="952" y="50" text-anchor="end">V3.9.2</text></g>
 <g font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="65" letter-spacing="-2"><text x="43" y="158" fill="#ff6478">ULTRON</text><text x="952" y="158" text-anchor="end" fill="#62e1ff">JARVIS</text></g>
 <path d="M48 226H342 M658 226H952" stroke="#859fb8" opacity=".5"/>
 <text x="500" y="232" text-anchor="middle" font-family="monospace" font-size="17" letter-spacing="4" fill="#dfeafa">VOICE ASSISTANTS</text>
