@@ -712,21 +712,33 @@ async function mintLive(env,locale,b){
  const setup={model:LIVE_MODEL,realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:340}},generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}},systemInstruction:{parts:[{text:'You are Ultron, a professional voice assistant. Use a deep steady male voice. '+language+' '+style+' Start with a concise answer, then add useful details if requested. Acknowledge uncertainty. No live search, saved notes, camera or device controls are connected in this conversation. For those tell the user to switch to Standard. Never claim you performed a device action or feel human emotions.'}]}}
  const now=Date.now()
  const body=JSON.stringify({uses:1,newSessionExpireTime:new Date(now+60000).toISOString(),expireTime:new Date(now+15*60000).toISOString(),bidiGenerateContentSetup:setup})
- let reason='missing'
- for(const key of gemKeys(env)){
+ const keys=gemKeys(env)
+ let reason='missing',i=0
+ // One shared retry budget. Change credentials only on authentication failures.
+ for(let attempt=0;attempt<2&&i<keys.length;attempt++){
+  const remaining=7400-(Date.now()-now)
+  if(remaining<500)break
   try{
-   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},redirect:'error',signal:AbortSignal.timeout(5500),body})
-   if(!r.ok){
-    const invalid=r.status===400&&/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(await r.text())
-    if(r.status!==400)await r.body?.cancel()
-    if(invalid||r.status===401||r.status===403){reason='access';continue}
-    return json({error:r.status===429?'quota':r.status===400||r.status===404?'setup':'service'},r.status===429?429:503)
+   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':keys[i]},
+    redirect:'manual',signal:AbortSignal.timeout(Math.min(remaining,attempt?5000:4000)),body
+   })
+   if(r.status>=300&&r.status<400)return json({error:'redirect'},503)
+   if(r.status===429)return json({error:'quota'},429)
+   if(r.status===401||r.status===403||r.status===400&&/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(await r.text())){
+    i++;reason='access';continue
    }
-   reason='service'
-   const {name}=await r.json()
-   if(typeof name==='string'&&name.length>12&&name.length<16384&&!gemKeys(env).includes(name))return json({token:name,setup})
-   break
-  }catch{reason='service';break}
+   if(r.ok){
+    const {name}=await r.json()
+    if(typeof name==='string'&&name.length>12&&name.length<16384&&!keys.includes(name))return json({token:name,setup})
+    reason='tokenFormat'
+   }else if([408,500,502,503,504].includes(r.status)){
+    reason='tokenBusy'
+   }else return json({error:'setup'},503)
+  }catch(e){
+   reason=['TimeoutError','AbortError'].includes(e.name)?'tokenTimeout':e.name==='SyntaxError'?'tokenFormat':'tokenNetwork'
+  }
+  if(!attempt)await new Promise(resolve=>setTimeout(resolve,150))
  }
  return json({error:reason},503)
 }
@@ -736,7 +748,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),locale=localeOf(req.headers.get('X-Language'))
  const passwordConfigured=!!env.ULTRON_PASSWORD,ready=!!env.AI&&passwordConfigured
  if(url.pathname==='/live-pcm.js'&&req.method==='GET')return new Response(workletSource,{headers:{'content-type':'application/javascript; charset=utf-8','Cache-Control':'no-cache'}})
- if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.8.1',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Orion'},language:'en',tamilVoice:'Charon',model:TTS}})
+ if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.8.2',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Orion'},language:'en',tamilVoice:'Charon',model:TTS}})
  if(url.pathname==='/' && req.method==='GET')return new Response(page,{headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin','Permissions-Policy':'microphone=(self), camera=(self), geolocation=()','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; frame-src 'self' about:; style-src 'unsafe-inline'; connect-src 'self' wss://generativelanguage.googleapis.com; worker-src 'self'; img-src https: data:; media-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}})
  if((url.pathname==='/session'||url.pathname==='/logout')&&req.method==='POST'){
  if(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')!=='application/json')return json({error:'Invalid request'},403)

@@ -35,3 +35,25 @@ assert.equal(attempts,2)
 global.fetch=async()=>Response.json({error:{message:'Bad configuration'}},{status:400})
 assert.deepEqual(await (await call()).json(),{error:'setup'})
 console.log('Live timing, invalid key recovery and configuration error checks passed')
+for(const failure of [503,'TimeoutError','TypeError','invalid']){
+ const used=[]
+ global.fetch=async(url,opts)=>{
+  used.push(opts.headers['x-goog-api-key'])
+  assert.equal(opts.redirect,'manual')
+  if(used.length===2)return Response.json({name:'auth_tokens/recovery'})
+  if(failure===503)return new Response(null,{status:503})
+  if(failure==='invalid')return Response.json({})
+  throw new DOMException('private error',failure)
+ }
+ assert.equal((await call()).status,200)
+ assert.deepEqual(used,['privatetestkey','privatetestkey'])
+}
+let redirects=0
+global.fetch=async()=>{redirects++;return Response.redirect('https://example.invalid')}
+assert.deepEqual(await (await call()).json(),{error:'redirect'})
+assert.equal(redirects,1)
+let busy=0
+global.fetch=async()=>{busy++;return new Response('private data',{status:503})}
+assert.deepEqual(await (await call()).json(),{error:'tokenBusy'})
+assert.equal(busy,2)
+console.log('Transient token recovery, redirect refusal and bounded retries passed')

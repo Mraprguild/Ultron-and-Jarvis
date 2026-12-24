@@ -1,6 +1,6 @@
-![Ultron and Jarvis v3.8.1 with a red and cyan voice waveform](assets/voice.svg)
+![Ultron and Jarvis v3.8.2 with a red and cyan voice waveform](assets/voice.svg)
 
-# Ultron and Jarvis v3.8.1
+# Ultron and Jarvis v3.8.2
 
 Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
 
