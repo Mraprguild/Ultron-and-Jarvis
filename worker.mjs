@@ -174,16 +174,17 @@ function toneFor(assistant,choice,words=''){
  return 'calm'
 }
 async function gemSpeech(env,text,assistant,tone='calm'){
- const style=(isTamil(text)?'Speak natural Indian Tamil, pronouncing English names clearly. ':'')+(assistant==='jarvis'?'Warm and attentive, natural conversational tone, steady pace.':tones[tone]+' Use a deep baritone, precise articulation and steady natural pace.')
- const parts=await generate(env,GVOICE,{contents:[{role:'user',parts:[{text,speechMetadata:{style}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}})
+ const voice=assistant==='jarvis'?'Puck':'Charon'
+ const style=(isTamil(text)?'Speak natural Indian Tamil, pronouncing English names clearly. ':'')+(assistant==='jarvis'?'Warm and attentive male voice, natural conversational tone, steady pace.':tones[tone]+' Use a deep baritone, precise articulation and steady natural pace.')
+ const parts=await generate(env,GVOICE,{contents:[{role:'user',parts:[{text,speechMetadata:{style}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})
  const audio=parts.find(p=>p.inlineData)?.inlineData
  if(!audio?.data)throw gemError()
  const raw=atob(audio.data),bytes=new Uint8Array(raw.length)
  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
  if(/^audio\/(?:x-)?wav/i.test(audio.mimeType||'')&&raw.startsWith('RIFF')&&raw.slice(8,12)==='WAVE'&&bytes.length>44)
-  return new Response(bytes,{headers:{'Content-Type':'audio/wav','X-Voice-Provider':'Charon','Cache-Control':'no-store'}})
+  return new Response(bytes,{headers:{'Content-Type':'audio/wav','X-Voice-Provider':voice,'Cache-Control':'no-store'}})
  if(!/^audio\/(?:L16|pcm)/i.test(audio.mimeType||'')||(/rate=/i.test(audio.mimeType)&&!/rate=24000/i.test(audio.mimeType))||!bytes.length||bytes.length%2)throw gemError()
- return new Response(bytes,{headers:{'Content-Type':'application/octet-stream','X-Audio-Format':'pcm-s16le-24000-mono','X-Voice-Provider':'Charon','Cache-Control':'no-store'}})
+ return new Response(bytes,{headers:{'Content-Type':'application/octet-stream','X-Audio-Format':'pcm-s16le-24000-mono','X-Voice-Provider':voice,'Cache-Control':'no-store'}})
 }
 async function withBackup(env,primary,backup,stage='translation'){
  if(!gemKey(env))return primary()
@@ -306,7 +307,7 @@ async function speech(env,text,assistant,tone='calm',lang='auto'){
  return withBackup(env,()=>auraSpeech(env,text,assistant),()=>gemSpeech(env,text,assistant,tone),'speech')
 }
 async function auraSpeech(env,text,assistant){
- const voice=VOICE
+ const voice=assistant==='jarvis'?'Apollo':VOICE
  const audio=await boundedAI(env,TTS,{text,speaker:voice.toLowerCase(),encoding:'mp3'},12500)
  if(!audio?.getReader)throw Error('Audio missing')
  const reader=audio.getReader()
@@ -748,7 +749,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),locale=localeOf(req.headers.get('X-Language'))
  const passwordConfigured=!!env.ULTRON_PASSWORD,ready=!!env.AI&&passwordConfigured
  if(url.pathname==='/live-pcm.js'&&req.method==='GET')return new Response(workletSource,{headers:{'content-type':'application/javascript; charset=utf-8','Cache-Control':'no-cache'}})
- if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.9.0',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Orion'},language:'en',tamilVoice:'Charon',model:TTS}})
+ if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.9.1',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Apollo'},tamilProfiles:{ultron:'Charon',jarvis:'Puck'},language:'en',tamilVoice:'Charon',model:TTS}})
  if(url.pathname==='/' && req.method==='GET')return new Response(page,{headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin','Permissions-Policy':'microphone=(self), camera=(self), geolocation=()','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; frame-src 'self' about:; style-src 'unsafe-inline'; connect-src 'self' wss://generativelanguage.googleapis.com; worker-src 'self'; img-src https: data:; media-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}})
  if((url.pathname==='/session'||url.pathname==='/logout')&&req.method==='POST'){
  if(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')!=='application/json')return json({error:'Invalid request'},403)

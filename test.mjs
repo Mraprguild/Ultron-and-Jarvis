@@ -7,7 +7,7 @@ let text='What is two plus two?',fail=false
 const env={ULTRON_PASSWORD:'demo',AI:{async run(model,input){
  if(fail)throw Error('4006 daily free allocation exceeded')
  if(model.includes('whisper'))return {text}
- if(model.includes('aura')){assert.ok(['orion'].includes(input.speaker));return new Response('audio').body}
+ if(model.includes('aura')){assert.ok(['orion','apollo'].includes(input.speaker));return new Response('audio').body}
  if(model.includes('scout'))assert.equal(input.messages.at(-1).content[0].type,'image_url')
  return {response:'Four.'}
 }}}
@@ -272,7 +272,7 @@ for(const phrase of ['Clear memory','Remember that I like tea','Sync notes','Rea
 }
 assert.equal(storageCalls,0)
 console.log('Settings-only assistant selection, command routing, replay, paused memory and isolation passed')
-for(const [assistant,voice,persona] of [['jarvis','Orion','personal assistant'],['ultron','Orion','professional assistant']]){
+for(const [assistant,voice,persona] of [['jarvis','Apollo','personal assistant'],['ultron','Orion','professional assistant']]){
  const sample=await send('/voice',{assistant,text:'Hello.'})
  assert.equal(sample.headers.get('X-Voice-Provider'),voice)
  text='How can you help?'

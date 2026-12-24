@@ -1,12 +1,14 @@
-![Ultron and Jarvis v3.9.0 with a red and cyan voice waveform](assets/voice.svg)
+![Ultron and Jarvis v3.9.1 with a red and cyan voice waveform](assets/voice.svg)
 
-# Ultron and Jarvis v3.9.0
+# Ultron and Jarvis v3.9.1
 
 Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
 
 [Setup](#setup) · [Optional services](#optional-services) · [Build and test](#build-and-test) · [Credits](#credits)
 
 ## Voice modes
+
+Selecting an assistant changes the HUD portrait and male voice together. Ultron uses Orion in English and Charon in Tamil. Jarvis uses Apollo in English and Puck in Tamil. If English speech is unavailable, each assistant uses its own multilingual voice.
 
 Choose **Automatic**, **Tamil**, or **English** in Settings. Standard voice supports search, saved notes, camera questions and confirmed device commands. Ask for “Full details” after a search summary. If speech is unavailable, keep this tab open and use Replay. Ultron uses recent response times to choose among suitable models.
 
@@ -31,7 +33,7 @@ Keep secrets in Cloudflare. Enable only the services you plan to use.
 | Feature | Cloudflare settings |
 | --- | --- |
 | Google results through Serper | `SERPER_API_KEY` sends search terms to Serper. |
-| Gemini Live, fallback and multilingual Charon speech | `GEMINI_API_KEY` and an optional second key, `GEMINI_API_KEY_2`, for authentication failures. Service limits apply. |
+| Gemini Live, fallback and multilingual Charon and Puck speech | `GEMINI_API_KEY` and an optional second key, `GEMINI_API_KEY_2`, for authentication failures. Service limits apply. |
 | Jarvis chat | `ORCAROUTER_API_KEY` |
 | NVIDIA for Ultron | `NVIDIA_API_KEY`. Requires an explicit request and session consent under **Data sharing**. |
 | Weather | `OPENWEATHER_API_KEY` |
@@ -53,7 +55,7 @@ python3 build.py
 for test in test*.mjs; do node "$test" || exit 1; done
 ```
 
-The build embeds `ultron-hud.webp` and `aws4fetch.js` in `index.mjs`. Tests use dummy credentials and simulated services. Deployment is a separate step. The project archive contains no production credentials or user data.
+The build embeds `assets/sentinel.webp and assets/aide.webp` and `aws4fetch.js` in `index.mjs`. Tests use dummy credentials and simulated services. Deployment is a separate step. The project archive contains no production credentials or user data.
 
 ## Credits
 
