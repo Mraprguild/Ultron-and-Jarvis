@@ -57,3 +57,4 @@ global.fetch=async()=>{busy++;return new Response('private data',{status:503})}
 assert.deepEqual(await (await call()).json(),{error:'tokenBusy'})
 assert.equal(busy,2)
 console.log('Transient token recovery, redirect refusal and bounded retries passed')
+assert.deepEqual(v.setup.inputAudioTranscription,{})

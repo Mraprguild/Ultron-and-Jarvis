@@ -1,12 +1,14 @@
-![Ultron and Jarvis v3.9.2 with a red and cyan voice waveform](assets/voice.svg)
+![Ultron and Jarvis v3.9.3 with a red and cyan voice waveform](assets/voice.svg)
 
-# Ultron and Jarvis v3.9.2
+# Ultron and Jarvis v3.9.3
 
 Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
 
 [Setup](#setup) · [Optional services](#optional-services) · [Build and test](#build-and-test) · [Credits](#credits)
 
 ## Voice modes
+
+Say “Goodbye” or “குட் பை” to stop listening, camera capture, speech, and the active timer. This clears the current conversation and Replay while preserving saved notes and sign-in. The paused state persists on this browser until you start again. Ultron Live uses Google input transcription for this command.
 
 Settings → Voice emotion → Auto is the default for both assistants. Standard voice selects calm, happy, caring, warm or firm delivery for each reply using the words and conversation context. Manual selections are separate for each assistant until reload. Ultron Live receives ongoing delivery instructions when the session starts. No emotion classifier or extra voice-analysis service is used.
 
