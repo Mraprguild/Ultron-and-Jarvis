@@ -709,28 +709,34 @@ async function mintLive(env,locale,b){
  if(b.assistant!=='ultron')return json({error:'Ultron only'},403)
  const language=locale==='ta-IN'?'Reply in conversational Tamil.':locale==='en'?'Reply in English.':'Reply in Tamil or English to match the most recent utterance. For mixed speech use the dominant language.'
  const style=Object.hasOwn(tones,b.emotion)?tones[b.emotion]:'Adapt warmly to the speaker. Be caring in distress and upbeat for good news.'
- const setup={model:LIVE_MODEL,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}},systemInstruction:{parts:[{text:'You are Ultron, a professional voice assistant. Use a deep steady male voice. '+language+' '+style+' Start with a concise answer, then add useful details if requested. Acknowledge uncertainty. No live search, saved notes, camera or device controls are connected in this conversation. For those tell the user to switch to Standard. Never claim you performed a device action or feel human emotions.'}]}}
+ const setup={model:LIVE_MODEL,realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:340}},generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}},systemInstruction:{parts:[{text:'You are Ultron, a professional voice assistant. Use a deep steady male voice. '+language+' '+style+' Start with a concise answer, then add useful details if requested. Acknowledge uncertainty. No live search, saved notes, camera or device controls are connected in this conversation. For those tell the user to switch to Standard. Never claim you performed a device action or feel human emotions.'}]}}
  const now=Date.now()
  const body=JSON.stringify({uses:1,newSessionExpireTime:new Date(now+60000).toISOString(),expireTime:new Date(now+15*60000).toISOString(),bidiGenerateContentSetup:setup})
+ let reason='missing'
  for(const key of gemKeys(env)){
   try{
    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},redirect:'error',signal:AbortSignal.timeout(5500),body})
-   if(r.status===401||r.status===403){await r.body?.cancel();continue}
-   if(!r.ok){await r.body?.cancel();return json({error:'Live unavailable'},r.status===429?429:503)}
+   if(!r.ok){
+    const invalid=r.status===400&&/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(await r.text())
+    if(r.status!==400)await r.body?.cancel()
+    if(invalid||r.status===401||r.status===403){reason='access';continue}
+    return json({error:r.status===429?'quota':r.status===400||r.status===404?'setup':'service'},r.status===429?429:503)
+   }
+   reason='service'
    const {name}=await r.json()
    if(typeof name==='string'&&name.length>12&&name.length<16384&&!gemKeys(env).includes(name))return json({token:name,setup})
    break
-  }catch{break}
+  }catch{reason='service';break}
  }
- return json({error:'Live unavailable'},503)
+ return json({error:reason},503)
 }
 
-const workletSource="class UltronInput extends AudioWorkletProcessor {\n constructor(){super();this.buf=new Int16Array(640);this.i=0;this.clock=0;this.sum=0;this.count=0}\n process(inputs){\n  const audio=inputs[0][0]\n  if(audio)for(const x of audio){\n   this.sum+=x;this.count++;this.clock+=16000\n   if(this.clock>=sampleRate){\n    this.clock-=sampleRate\n    this.buf[this.i++]=Math.round(Math.max(-1,Math.min(1,this.sum/this.count))*32767)\n    this.count=0;this.sum=0\n    if(this.i===640){this.port.postMessage(this.buf.buffer,[this.buf.buffer]);this.buf=new Int16Array(640);this.i=0}\n   }\n  }\n  return true\n }\n}\nregisterProcessor('ultron-input',UltronInput)\n"
+const workletSource="class UltronInput extends AudioWorkletProcessor {\n constructor(){super();this.buf=new Int16Array(320);this.i=0;this.clock=0;this.sum=0;this.count=0}\n process(inputs){\n  const audio=inputs[0][0]\n  if(audio)for(const x of audio){\n   this.sum+=x;this.count++;this.clock+=16000\n   if(this.clock>=sampleRate){\n    this.clock-=sampleRate\n    this.buf[this.i++]=Math.round(Math.max(-1,Math.min(1,this.sum/this.count))*32767)\n    this.count=0;this.sum=0\n    if(this.i===320){this.port.postMessage(this.buf.buffer,[this.buf.buffer]);this.buf=new Int16Array(320);this.i=0}\n   }\n  }\n  return true\n }\n}\nregisterProcessor('ultron-input',UltronInput)\n"
 export default {async fetch(req,env){
  const url=new URL(req.url),locale=localeOf(req.headers.get('X-Language'))
  const passwordConfigured=!!env.ULTRON_PASSWORD,ready=!!env.AI&&passwordConfigured
  if(url.pathname==='/live-pcm.js'&&req.method==='GET')return new Response(workletSource,{headers:{'content-type':'application/javascript; charset=utf-8','Cache-Control':'no-cache'}})
- if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.8.0',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Orion'},language:'en',tamilVoice:'Charon',model:TTS}})
+ if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.8.1',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Orion'},language:'en',tamilVoice:'Charon',model:TTS}})
  if(url.pathname==='/' && req.method==='GET')return new Response(page,{headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin','Permissions-Policy':'microphone=(self), camera=(self), geolocation=()','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; frame-src 'self' about:; style-src 'unsafe-inline'; connect-src 'self' wss://generativelanguage.googleapis.com; worker-src 'self'; img-src https: data:; media-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}})
  if((url.pathname==='/session'||url.pathname==='/logout')&&req.method==='POST'){
  if(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')!=='application/json')return json({error:'Invalid request'},403)

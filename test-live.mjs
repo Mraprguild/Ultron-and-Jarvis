@@ -23,3 +23,15 @@ assert.ok(!JSON.stringify(v).includes('privatetestkey')&&!v.setup.tools)
 code=429;assert.equal((await call()).status,429);assert.equal(count,2)
 code=403;assert.equal((await call()).status,503);assert.equal(count,4)
 console.log('Session auth, token constraints, quota and spare key checks passed')
+assert.equal(body.bidiGenerateContentSetup.realtimeInputConfig.automaticActivityDetection.silenceDurationMs,340)
+let attempts=0
+global.fetch=async(url,opts)=>{
+ attempts++
+ if(opts.headers['x-goog-api-key']==='privatetestkey')return Response.json({error:{message:'API key not valid'}},{status:400})
+ return Response.json({name:'auth_tokens/spare-test'})
+}
+assert.equal((await call()).status,200)
+assert.equal(attempts,2)
+global.fetch=async()=>Response.json({error:{message:'Bad configuration'}},{status:400})
+assert.deepEqual(await (await call()).json(),{error:'setup'})
+console.log('Live timing, invalid key recovery and configuration error checks passed')
