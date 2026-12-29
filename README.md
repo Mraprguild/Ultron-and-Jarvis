@@ -1,6 +1,6 @@
-![Ultron and Jarvis v3.9.3 with a red and cyan voice waveform](assets/voice.svg)
+![Ultron and Jarvis v3.10.0 with a red and cyan voice waveform](assets/voice.svg)
 
-# Ultron and Jarvis v3.9.3
+# Ultron and Jarvis v3.10.0
 
 Talk to either assistant from your browser. Switch between **Ultron** and **Jarvis** in Settings. The Cloudflare Worker chooses a model and handles fallback automatically.
 
@@ -66,3 +66,9 @@ The build embeds `assets/sentinel.webp and assets/aide.webp` and `aws4fetch.js` 
 The web port draws inspiration from [AbuZar-Ansarii/Ultron](https://github.com/AbuZar-Ansarii/Ultron). See the application credits and `aws4fetch.LICENSE`.
 
 Open Library provides book metadata. OpenWeather provides weather data. This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Solar System Live
+
+In standard voice, ask Ultron or Jarvis “Tell me about Mars”, then “Full details”. Try “செவ்வாய் பற்றி சொல்லுங்கள்”, “Solar wind”, “Kp index”, or “Andromeda galaxy”. Say “Open Solar System Live” and confirm, or tap the Solar System header for the [3D viewer](https://mraprguild-solar-system-live.vercel.app/).
+
+The Worker includes reference descriptions from Solar System Live 3.2. Requests to that site contain only a feed selector, object ID or catalog code. It accepts planetary data up to 20 minutes old and solar wind and Kp data up to 30 minutes old. Readings are given in UTC. Slow or missing feeds trigger an availability notice. The separate Ultron Live conversation does not call these tools.

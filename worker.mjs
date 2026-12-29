@@ -81,6 +81,7 @@ function isGoodbye(words){
 function voiceCommand(words){
  const q=words.trim().replace(/^(?:hey )?(?:ultr[oa]n|jarvis|அல்ட்ரான்|ஜார்விஸ்)[, ]+/i,'').replace(/^please /i,'').replace(/[.!?]+$/,'').trim()
  const clock=q.toLowerCase()
+ if(/^(?:(?:open|launch) (?:the )?solar system(?: live)?|சூரிய குடும்பம் திற)$/.test(clock))return {kind:'link',url:'https://mraprguild-solar-system-live.vercel.app/',label:'Solar System Live'}
  const note=q.match(/^(.+?) (?:என்று )?நினைவில் (?:வை|வைத்துக்கொள்|வைத்துக்கொள்ளுங்கள்)$/)
  if(note)return {kind:'remember',fact:note[1].slice(0,240)}
  if(clock==='நினைவகத்தை அழி')return {kind:'forget'}
@@ -577,6 +578,197 @@ async function newsResults(term,bbc=false){
  }
  return rows.sort((a,b)=>b.ts-a.ts).slice(0,4)
 }
+// Reference data from MRAPRGUILD Solar System Live 3.2, astro.js and galaxy.js
+const solarCatalog=[
+ {
+  "id": "10",
+  "name": "Sun",
+  "ta": "சூரியன்",
+  "description": "The star at the centre of our solar system. Its gravity holds the planets in orbit, and nuclear fusion powers its light and heat.",
+  "tamil": "சூரியன் நமது சூரிய குடும்பத்தின் மைய நட்சத்திரம். அதன் ஈர்ப்பு விசை கோள்களை சுற்றுப்பாதையில் வைத்திருக்கிறது.",
+  "diameter": 1392700,
+  "gravity": 274,
+  "orbit": 0,
+  "rotation": 609.12
+ },
+ {
+  "id": "199",
+  "name": "Mercury",
+  "ta": "புதன்",
+  "description": "Closest planet to the Sun. It has a heavily cratered rocky surface and a very thin exosphere.",
+  "tamil": "புதன் சூரியனுக்கு மிக அருகிலுள்ள பாறைக் கோள்.",
+  "diameter": 4879,
+  "gravity": 3.7,
+  "orbit": 88,
+  "rotation": 1407.6
+ },
+ {
+  "id": "299",
+  "name": "Venus",
+  "ta": "வெள்ளி",
+  "description": "A cloud-covered rocky planet with a thick carbon dioxide atmosphere and intense greenhouse heating.",
+  "tamil": "வெள்ளி அடர்த்தியான வளிமண்டலத்தைக் கொண்ட மிகவும் வெப்பமான கோள்.",
+  "diameter": 12104,
+  "gravity": 8.9,
+  "orbit": 224.7,
+  "rotation": -5832.5
+ },
+ {
+  "id": "399",
+  "name": "Earth",
+  "ta": "பூமி",
+  "description": "Our blue planet, with liquid oceans, a nitrogen-rich atmosphere and the only confirmed life in the universe.",
+  "tamil": "பூமி நமது வாழும் கோள். கடல்கள், வளிமண்டலம் மற்றும் உயிரினங்கள் கொண்டது.",
+  "diameter": 12756,
+  "gravity": 9.8,
+  "orbit": 365.2,
+  "rotation": 23.9
+ },
+ {
+  "id": "499",
+  "name": "Mars",
+  "ta": "செவ்வாய்",
+  "description": "The red planet is a cold desert world with iron-rich dust, towering volcanoes and evidence of ancient rivers.",
+  "tamil": "செவ்வாய் சிவப்பு நிறப் பாறைக் கோள். அங்கு மிகப் பெரிய எரிமலைகள் உள்ளன.",
+  "diameter": 6792,
+  "gravity": 3.7,
+  "orbit": 687,
+  "rotation": 24.6
+ },
+ {
+  "id": "599",
+  "name": "Jupiter",
+  "ta": "வியாழன்",
+  "description": "The largest planet, dominated by hydrogen and helium. Its Great Red Spot is a vast, persistent storm.",
+  "tamil": "வியாழன் சூரிய குடும்பத்தின் மிகப்பெரிய வாயுக் கோள்.",
+  "diameter": 142984,
+  "gravity": 23.1,
+  "orbit": 4331,
+  "rotation": 9.9
+ },
+ {
+  "id": "699",
+  "name": "Saturn",
+  "ta": "சனி",
+  "description": "A gas giant surrounded by spectacular rings composed mostly of water ice with some rock and dust.",
+  "tamil": "சனி பனி மற்றும் பாறைகளால் ஆன அழகிய வளையங்களைக் கொண்ட வாயுக் கோள்.",
+  "diameter": 120536,
+  "gravity": 9,
+  "orbit": 10747,
+  "rotation": 10.7
+ },
+ {
+  "id": "799",
+  "name": "Uranus",
+  "ta": "யுரேனஸ்",
+  "description": "An ice giant with methane-tinted clouds. Its axis is tilted almost sideways relative to its orbit.",
+  "tamil": "யுரேனஸ் பக்கவாட்டில் சாய்ந்து சுழலும் பனிக் கோள்.",
+  "diameter": 51118,
+  "gravity": 8.7,
+  "orbit": 30589,
+  "rotation": -17.2
+ },
+ {
+  "id": "899",
+  "name": "Neptune",
+  "ta": "நெப்டியூன்",
+  "description": "The most distant major planet, a dark blue ice giant with extremely powerful winds.",
+  "tamil": "நெப்டியூன் சூரியனிலிருந்து மிகத் தொலைவிலுள்ள பெரிய கோள்.",
+  "diameter": 49528,
+  "gravity": 11,
+  "orbit": 59800,
+  "rotation": 16.1
+ },
+ {
+  "id": "301",
+  "name": "Moon",
+  "ta": "நிலா",
+  "description": "Earth’s natural satellite, with a rocky, cratered surface. Its synchronous rotation keeps approximately the same face toward Earth.",
+  "tamil": "நிலா பூமியின் இயற்கை துணைக்கோள். அது சுமார் 27.3 நாட்களில் பூமியைச் சுற்றுகிறது.",
+  "diameter": 3475,
+  "gravity": 1.6,
+  "orbit": 27.3,
+  "rotation": 655.7
+ },
+ {
+  "id": "mw",
+  "name": "Milky Way",
+  "ta": "பால்வெளி",
+  "description": "Our home is a barred spiral galaxy. The Solar System lies in the Orion Spur, between the Sagittarius and Perseus arms, and takes roughly 230 million years to orbit the galactic centre.",
+  "tamil": "பால்வெளி நமது விண்மீன் மண்டலம். சூரிய குடும்பம் ஓரியன் கிளையில் உள்ளது. விண்மீன் மண்டலத்தை ஒரு முறை சுற்றுவதற்கு சுமார் 23 கோடி ஆண்டுகள் ஆகும்."
+ }
+]
+const solarHome='https://mraprguild-solar-system-live.vercel.app/'
+function spaceTopic(raw){
+ if(!publicQuery(raw)||/\b(movie|film|song|book|lyrics|news|google|wikipedia|phone|samsung|chocolate|metal|element|poisoning|mercury poisoning|music|launch|open|price|game|stock|zodiac|astrology)\b|படம்|திரைப்பட|விலை|கிழமை|ஜாதகம்/i.test(raw))return
+ const q=raw.toLowerCase().replace(/[?.!,]+$/,'').trim()
+ const full=/details|in detail|விரிவா|முழு|விவர/.test(q)
+ if(/\bsolar wind\b|சூரியக்? காற்ற/.test(q))return {kind:'solar',full}
+ if(/\bkp index\b|\bgeomagnetic activity\b|புவிகாந்த/.test(q))return {kind:'kp',full}
+ if(/\b(andromeda|m\s?31)\b|ஆண்ட்ரோமெடா/.test(q))return {kind:'ned',name:'M31',full}
+ const code=q.match(/\b(ngc|ic|m)\s?(\d{1,5})\b/)
+ if(code&&/galaxy|விண்மீன் மண்டலம்/.test(q))return {kind:'ned',name:code[1].toUpperCase()+code[2],full}
+ const bodies=solarCatalog.filter(b=>new RegExp('\\b'+b.name+'\\b','i').test(q)||q.includes(b.ta)||b.id==='301'&&/சந்திரன்/.test(q))
+ const overview=/solar system|சூரிய(?:க்)? ?குடும்ப|சூரிய மண்டல/.test(q)
+ if(!bodies.length&&overview)return {kind:'system',full}
+ const relative=/from (?:the )?sun|to (?:the )?sun|சூரியனிலிருந்து/.test(q)
+ const targets=relative?bodies.filter(b=>b.id!=='10'):bodies
+ if(targets.length!==1)return
+ const body=targets[0]
+ const live=/\b(live|now|current|currently|today|speed|moving|distance|far|fast|position)\b|இப்போது|தற்போத|வேகம்|தூரம்|நேரடி/.test(q)
+ if(!full&&!live&&!overview&&!/^(?:(?:please |can you )?(?:tell me about|explain|describe|what is|what's|give me information about) )?(?:the )?(?:planet )?(?:sun|moon|milky way|mercury|venus|earth|mars|jupiter|saturn|uranus|neptune)(?: planet| facts| information| galaxy)?$|பற்றி|கிரகம்|கோள்|பால்வெளி/.test(q)&&q!==body.ta)return
+ if(/\b(why|when|who|life|weather|mission|landed|sunrise|sunset|phase|eclipse|moons|rings|sky|compare)\b|எப்போது|ஏன்|வானிலை/.test(q))return
+ return {kind:'body',body,live,full}
+}
+async function solarRead(path){
+ try{
+  const r=await fetch(solarHome+'api/'+path,{redirect:'manual',signal:AbortSignal.timeout(7000)})
+  if(r.ok)return await r.json()
+ }catch{}
+ return null
+}
+function recent(d,minutes){
+ const age=Date.now()-Date.parse(d?.timestamp)
+ return age>=-60000&&age<=minutes*60000
+}
+async function solarReply(t,ta,more){
+ const say=(en,tamil)=>ta?tamil:en, full=more||t.full
+ const fail=say('I could not verify a fresh reading.','புதிய அளவீட்டை உறுதிப்படுத்த முடியவில்லை.')
+ const stamp=d=>new Date(d.timestamp).toISOString().slice(11,16)+' UTC'
+ const round=n=>Number(n.toFixed(3))
+ if(t.kind==='system')return say('Eight planets orbit the Sun. The four inner planets are rocky and the four outer planets are giants.','சூரியனை எட்டு கோள்கள் சுற்றுகின்றன. உள் நான்கு கோள்கள் பாறைக் கோள்கள். வெளிப்புற நான்கும் பெரிய கோள்கள்.')+(full?say(' In order from the Sun they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The asteroid belt lies between Mars and Jupiter.',' சூரியனிலிருந்து வரிசையாக புதன், வெள்ளி, பூமி, செவ்வாய், வியாழன், சனி, யுரேனஸ், நெப்டியூன். செவ்வாய்க்கும் வியாழனுக்கும் இடையில் சிறுகோள் பட்டை உள்ளது.'):say(' Ask about any planet for details.',' எந்தக் கோள் பற்றியும் கேட்கலாம்.'))
+ if(t.kind==='ned'){
+  const g=(await solarRead('galaxies?kind=object&name='+t.name))?.data
+  if(!g||g.name!==t.name||![g.distanceMpc,g.z,g.ra].some(Number.isFinite))return say('The NASA NED record for '+t.name+' is unavailable.','நாசா தரவுத்தளத்தில் '+t.name+' விவரம் கிடைக்கவில்லை.')
+  let out='NASA NED, '+t.name+'. '
+  if(Number.isFinite(g.distanceMpc)&&g.distanceMpc>0)out+=say('Mean distance is about '+round(g.distanceMpc*3.26156)+' million light years. ','சராசரி தூரம் சுமார் '+round(g.distanceMpc*3.26156)+' மில்லியன் ஒளி ஆண்டுகள். ')
+  if(Number.isFinite(g.z))out+=say('Redshift ','சிவப்பு நகர்வு ')+g.z+'. '
+  if((full||!Number.isFinite(g.distanceMpc))&&Number.isFinite(g.ra)&&Number.isFinite(g.dec))out+=say('Right ascension and declination in degrees are ','வானியல் ஒருங்கிணைப்புகள் டிகிரிகளில் ')+round(g.ra)+', '+round(g.dec)+'.'
+  return out
+ }
+ if(t.kind!=='body'){
+  const d=await solarRead('live?kind='+t.kind)
+  if(!recent(d,30)||d.source!=='NOAA SWPC')return fail
+  if(t.kind==='kp')return Number.isFinite(d.kp)&&d.kp>=0&&d.kp<=9?say('NOAA estimated the Kp index at '+d.kp+' out of nine at ','நோவா கணிப்பின்படி ஒன்பதில் கே பி குறியீடு '+d.kp+'. நேரம் ')+stamp(d)+(full?say('. Higher readings indicate stronger geomagnetic disturbances.','. அதிக மதிப்பு அதிக புவிகாந்த மாற்றத்தைக் குறிக்கும்.'):''):fail
+  if(!Number.isFinite(d.speed)||d.speed<=0)return fail
+  return say('NOAA solar wind speed was '+round(d.speed)+' kilometres per second at ','சூரியக் காற்றின் வேகம் வினாடிக்கு '+round(d.speed)+' கிலோமீட்டர். நேரம் ')+stamp(d)+(full&&Number.isFinite(d.density)?say('. Proton density per cubic centimetre was ','. ஒரு கன சென்டிமீட்டரில் புரோட்டான் அடர்த்தி ')+round(d.density):'')
+ }
+ const b=t.body
+ let out=say(b.name+'. '+b.description,b.tamil)
+ if(b.id==='mw')return out+(full?say(' The stellar disk is roughly 100 thousand light years across.',' இதன் விட்டம் சுமார் ஒரு லட்சம் ஒளி ஆண்டுகள்.'):'')
+ if(full){
+  out+=say(' Diameter is about '+b.diameter+' kilometres. Gravity is '+b.gravity+' metres per second squared.',' விட்டம் சுமார் '+b.diameter+' கிலோமீட்டர். ஈர்ப்பு முடுக்கம் வினாடி வர்க்கத்திற்கு '+b.gravity+' மீட்டர்.')
+  if(b.orbit)out+=say(' One orbit takes '+b.orbit+' Earth days.',' சுற்றுக்காலம் '+b.orbit+' பூமி நாட்கள்.')
+ }
+ if((t.live||full)&&b.id!=='10'){
+  const d=await solarRead('live?kind=planet&id='+b.id)
+  if(!recent(d,20)||d.source!=="NASA/JPL Horizons"||d.id!==b.id||!Number.isFinite(d.distanceAU)||!Number.isFinite(d.speedKmS)||d.distanceAU<=0||d.speedKmS<0)return out+' '+fail
+  const km=round(d.distanceAU*149.5978707)
+  out+=say(' JPL estimates at '+stamp(d)+', distance from the Sun '+km+' million kilometres and speed relative to the Sun '+round(d.speedKmS)+' kilometres per second.',' '+stamp(d)+' நிலவரப்படி சூரியனிலிருந்து தூரம் '+km+' மில்லியன் கிலோமீட்டர். சூரியனை ஒப்பிடும் வேகம் வினாடிக்கு '+round(d.speedKmS)+' கிலோமீட்டர்.')
+ }
+ return out
+}
+
 function requestTopic(input){
  const q=input.trim().replace(/^(?:hey |hello )?(?:ultr[oa]n|jarvis)[, ]+/i,'').replace(/^please /i,'').replace(/[.!?]+$/,'').trim()
  if(q.length>180||/@|https?:|password|secret|api key|\d{7,}/i.test(q))return null
@@ -760,7 +952,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),locale=localeOf(req.headers.get('X-Language'))
  const passwordConfigured=!!env.ULTRON_PASSWORD,ready=!!env.AI&&passwordConfigured
  if(url.pathname==='/live-pcm.js'&&req.method==='GET')return new Response(workletSource,{headers:{'content-type':'application/javascript; charset=utf-8','Cache-Control':'no-cache'}})
- if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.9.3',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Apollo'},tamilProfiles:{ultron:'Charon',jarvis:'Puck'},language:'en',tamilVoice:'Charon',model:TTS}})
+ if(url.pathname==='/health')return json({app:'Ultron Tactical Remote',release:'3.10.0',googleSearchConfigured:!!serperKey(env),ultronRouting:{chat:chatModels.length,vision:cameraModels.length,distinct:Object.keys(pool).length},additionalChat:EXTRA_CHAT,bookSearch:'Open Library',nvidiaConfigured:!!nvKey(env),automaticEmotion:true,emotions:['auto',...Object.keys(tones)],languages:'automatic',autoLanguage:true,provider:'Cloudflare Workers AI',geminiLive:!!gemKey(env),liveModel:LIVE_MODEL,geminiConfigured:!!gemKey(env),geminiSpare:gemKeys(env).length===2,geminiModelFallback:true,model:FAST_MODEL,e2Configured:!!e2Config(env),memoryConfigured:memoryReady(env),orcarouterConfigured:!!orcarouterKey(env),weatherConfigured:!!weatherKey(env),tmdbConfigured:!!movieKey(env),vision:{provider:"Cloudflare Workers AI",model:VISION,configured:!!env.AI},ready,passwordConfigured,aiConfigured:!!env.AI,authenticated:await hasSession(req,env),mode:'voice-only',fastVoice:true,automaticMic:true,automaticResponse:true,recognizer:WHISPER,searchProviders:['Wikipedia',...(serperKey(env)?['Google Search via Serper']:[]),'Mwmbl','The Hindu','BBC News'],voice:{configured:!!env.AI,voiceName:VOICE,profiles:{ultron:VOICE,jarvis:'Apollo'},tamilProfiles:{ultron:'Charon',jarvis:'Puck'},language:'en',tamilVoice:'Charon',model:TTS}})
  if(url.pathname==='/' && req.method==='GET')return new Response(page,{headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin','Permissions-Policy':'microphone=(self), camera=(self), geolocation=()','Cross-Origin-Opener-Policy':'same-origin-allow-popups','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; frame-src 'self' about:; style-src 'unsafe-inline'; connect-src 'self' wss://generativelanguage.googleapis.com; worker-src 'self'; img-src https: data:; media-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}})
  if((url.pathname==='/session'||url.pathname==='/logout')&&req.method==='POST'){
  if(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')!=='application/json')return json({error:'Invalid request'},403)
@@ -863,7 +1055,7 @@ export default {async fetch(req,env){
  const followDetails=/^(?:(?:please )?(?:give me |tell me |show me )?(?:the )?(?:full details|all details|more details|tell me more|explain in detail|explain further)|(?:விரிவாக|விவரமாக|முழு விவரங்கள்?|முழு விவரம்|இன்னும் கொஞ்சம்)(?:ப்)?(?: சொல்லு(?:ங்கள்)?| கூறு(?:ங்கள்)?)?)[.!?]*$/iu.test(question)
  if(followDetails&&!nvRequest&&(!photo||b.liveFrame===true)&&history.length>=2){
   const prior=history[history.length-2].replace(/^(?:hey )?(?:ultr[oa]n|jarvis|அல்ட்ரான்|ஜார்விஸ்)[, ]+/i,'').trim()
-  if(publicQuery(prior)&&(namedLookup(prior)||searchIntent(prior))){
+  if(publicQuery(prior)&&(namedLookup(prior)||searchIntent(prior)||spaceTopic(prior))){
    question=prior
    transcript=(ta?'விரிவாக சொல்லுங்கள் — ':'Full details about ')+prior
   }
@@ -895,7 +1087,8 @@ export default {async fetch(req,env){
   if(pages[0]?.ambiguous)return json({transcript,answer:say('Wikipedia lists multiple meanings. Please add a name, place, or field to your question.','விக்கிப்பீடியாவில் பல பொருள்கள் உள்ளன. மேலும் விவரமாகக் கேளுங்கள்.'),locale:replyLocale})
   if(!pages.length)return json({transcript,answer:say('I could not find a Wikipedia entry. Please try a shorter topic.','விக்கிப்பீடியாவில் தகவல் கிடைக்கவில்லை.'),locale:replyLocale})
  }
- const topic=allowLookup&&!book&&!named?requestTopic(question):null
+ const space=allowLookup&&!book&&!named?spaceTopic(question):null
+ const topic=space?{kind:'space'}:allowLookup&&!book&&!named?requestTopic(question):null
  const search=named&&!wiki?{term:named.term,fresh:!!searchIntent(named.term)?.fresh}:allowLookup&&!book&&!wiki&&!topic&&publicQuery(question)?searchIntent(question):null
  let googleUsed=false
  if(search){
@@ -926,8 +1119,8 @@ export default {async fetch(req,env){
  const frame=pages.length||(nvRequest&&!nvRequest[1])?'':photo
  const evidence=pages.length?(book?'Open Library live book metadata':wiki?'Wikipedia':(googleUsed?'Google Search and web sources':'Web sources without Google Search')+' retrieved '+new Date().toISOString())+' '+JSON.stringify(pages.map(p=>[p.title,p.extract,p.ts?'published '+new Date(p.ts).toISOString():'publication date unverified'])):''
  if(pages.length)history=[]
- if(topic)progress(topic.kind==='weather'?'Checking weather':'Looking up TMDB')
- const info=topic?await lookup(topic,env,b.weatherCity):null
+ if(topic)progress(space?'Checking Solar System Live':topic.kind==='weather'?'Checking weather':'Looking up TMDB')
+ const info=space?{answer:await solarReply(space,ta,followDetails),provider:'Solar System Live'}:topic?await lookup(topic,env,b.weatherCity):null
  const jarvisChat=!info&&!frame&&assistant==='jarvis'
  let memoryState
  if(!nvRequest&&persistent&&!info&&!frame&&!pages.length){
@@ -978,12 +1171,13 @@ export default {async fetch(req,env){
   replyLocale=detectLanguage(answer)
   if(replyLocale==='auto')replyLocale='en'
  }
- if((info&&replyLocale!=='en')||(ta&&!isTamil(answer))||(replyLocale==='en'&&isTamil(answer))){
+ if((info&&!space&&replyLocale!=='en')||(ta&&!isTamil(answer))||(replyLocale==='en'&&isTamil(answer))){
   progress('Preparing spoken translation')
   try{answer=await translateSpeech(env,answer,ta,replyLocale)}
   catch{return json({answer:say('I could not prepare the English reply. Please try again.','தமிழில் பதிலைத் தயாரிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'),locale:replyLocale})}
  }
- const result={answer,keepContext:!(assistant==='jarvis'&&!!frame),emotion:tone,memory:memoryState,transcript:pages.length?question:transcript,locale:replyLocale,provider,sources:pages.map(({title,uri})=>({title,uri}))}
+ const result={answer,keepContext:!(assistant==='jarvis'&&!!frame),emotion:tone,memory:memoryState,transcript:pages.length||space?question:transcript,locale:replyLocale,provider,sources:pages.map(({title,uri})=>({title,uri}))}
+ if(space)result.sources=[{title:'Solar System Live',uri:solarHome}]
  if(book)result.provider=provider+' · Open Library'
  if(wiki)result.provider=provider+' · Wikipedia'
  if(search)result.provider=provider+(googleUsed?' · Google Search':' · Web search')
